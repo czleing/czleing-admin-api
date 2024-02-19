@@ -56,7 +56,7 @@ public class SysPostController extends BaseController {
      *
      * @param postId 岗位ID
      */
-    @SaCheckPermission("system:post:query")
+    @SaCheckPermission("system:post:detail")
     @GetMapping(value = "/{postId}")
     public R<SysPost> getInfo(@PathVariable Long postId) {
         return R.ok(postService.selectPostById(postId));
@@ -80,7 +80,7 @@ public class SysPostController extends BaseController {
     /**
      * 修改岗位
      */
-    @SaCheckPermission("system:post:edit")
+    @SaCheckPermission("system:post:update")
     @Log(title = "岗位管理", businessType = BusinessType.UPDATE)
     @PutMapping
     public R<Void> edit(@Validated @RequestBody SysPost post) {
@@ -97,7 +97,7 @@ public class SysPostController extends BaseController {
      *
      * @param postIds 岗位ID串
      */
-    @SaCheckPermission("system:post:remove")
+    @SaCheckPermission("system:post:delete")
     @Log(title = "岗位管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{postIds}")
     public R<Void> remove(@PathVariable Long[] postIds) {

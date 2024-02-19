@@ -49,7 +49,7 @@ public class GenController extends BaseController {
      *
      * @param tableId 表ID
      */
-    @SaCheckPermission("tool:gen:query")
+    @SaCheckPermission("tool:gen:detail")
     @GetMapping(value = "/{tableId}")
     public R<Map<String, Object>> getInfo(@PathVariable Long tableId) {
         GenTable table = genTableService.selectGenTableById(tableId);
@@ -105,7 +105,7 @@ public class GenController extends BaseController {
     /**
      * 修改保存代码生成业务
      */
-    @SaCheckPermission("tool:gen:edit")
+    @SaCheckPermission("tool:gen:update")
     @Log(title = "代码生成", businessType = BusinessType.UPDATE)
     @PutMapping
     public R<Void> editSave(@Validated @RequestBody GenTable genTable) {
@@ -119,7 +119,7 @@ public class GenController extends BaseController {
      *
      * @param tableIds 表ID串
      */
-    @SaCheckPermission("tool:gen:remove")
+    @SaCheckPermission("tool:gen:delete")
     @Log(title = "代码生成", businessType = BusinessType.DELETE)
     @DeleteMapping("/{tableIds}")
     public R<Void> remove(@PathVariable Long[] tableIds) {
@@ -170,7 +170,7 @@ public class GenController extends BaseController {
      *
      * @param tableName 表名
      */
-    @SaCheckPermission("tool:gen:edit")
+    @SaCheckPermission("tool:gen:update")
     @Log(title = "代码生成", businessType = BusinessType.UPDATE)
     @GetMapping("/synchDb/{tableName}")
     public R<Void> synchDb(@PathVariable("tableName") String tableName) {

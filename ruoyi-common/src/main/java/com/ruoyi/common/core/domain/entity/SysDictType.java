@@ -51,11 +51,9 @@ public class SysDictType extends BaseEntity {
     private String dictType;
 
     /**
-     * 状态（0正常 1停用）
+     * 是否启用
      */
-    @ExcelProperty(value = "状态", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys_normal_disable")
-    private String status;
+    private Boolean isEnabled;
 
     /**
      * 备注

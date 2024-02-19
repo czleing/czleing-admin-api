@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.ruoyi.common.constant.CacheNames;
 import com.ruoyi.common.core.domain.PageQuery;
 import com.ruoyi.common.core.domain.entity.SysDictData;
+import com.ruoyi.common.core.domain.entity.SysDictType;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.common.utils.StringUtils;
@@ -33,7 +34,7 @@ public class SysDictDataServiceImpl implements ISysDictDataService {
         LambdaQueryWrapper<SysDictData> lqw = new LambdaQueryWrapper<SysDictData>()
             .eq(StringUtils.isNotBlank(dictData.getDictType()), SysDictData::getDictType, dictData.getDictType())
             .like(StringUtils.isNotBlank(dictData.getDictLabel()), SysDictData::getDictLabel, dictData.getDictLabel())
-            .eq(StringUtils.isNotBlank(dictData.getStatus()), SysDictData::getStatus, dictData.getStatus())
+            .eq(dictData.getIsEnabled() != null, SysDictData::getIsEnabled, dictData.getIsEnabled())
             .orderByAsc(SysDictData::getDictSort);
         Page<SysDictData> page = baseMapper.selectPage(pageQuery.build(), lqw);
         return TableDataInfo.build(page);
@@ -50,7 +51,7 @@ public class SysDictDataServiceImpl implements ISysDictDataService {
         return baseMapper.selectList(new LambdaQueryWrapper<SysDictData>()
             .eq(StringUtils.isNotBlank(dictData.getDictType()), SysDictData::getDictType, dictData.getDictType())
             .like(StringUtils.isNotBlank(dictData.getDictLabel()), SysDictData::getDictLabel, dictData.getDictLabel())
-            .eq(StringUtils.isNotBlank(dictData.getStatus()), SysDictData::getStatus, dictData.getStatus())
+            .eq(dictData.getIsEnabled() != null, SysDictData::getIsEnabled, dictData.getIsEnabled())
             .orderByAsc(SysDictData::getDictSort));
     }
 
@@ -125,6 +126,21 @@ public class SysDictDataServiceImpl implements ISysDictDataService {
             return baseMapper.selectDictDataByType(data.getDictType());
         }
         throw new ServiceException("操作失败");
+    }
+
+    @Override
+    public int toggle(SysDictData dict) {
+        if (dict == null || dict.getDictCode() == null) {
+            throw new ServiceException("字典id不能为空");
+        }
+        SysDictData entity = baseMapper.selectById(dict.getDictCode());
+        if (entity == null) {
+            throw new ServiceException("字典不存在");
+        }
+        SysDictData update = new SysDictData();
+        update.setDictCode(entity.getDictCode());
+        update.setIsEnabled(!entity.getIsEnabled());
+        return baseMapper.updateById(update);
     }
 
 }

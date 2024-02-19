@@ -55,7 +55,7 @@ public class SysOperlogController extends BaseController {
      * @param operIds 日志ids
      */
     @Log(title = "操作日志", businessType = BusinessType.DELETE)
-    @SaCheckPermission("monitor:operlog:remove")
+    @SaCheckPermission("monitor:operlog:delete")
     @DeleteMapping("/{operIds}")
     public R<Void> remove(@PathVariable Long[] operIds) {
         return toAjax(operLogService.deleteOperLogByIds(operIds));
@@ -65,7 +65,7 @@ public class SysOperlogController extends BaseController {
      * 清理操作日志记录
      */
     @Log(title = "操作日志", businessType = BusinessType.CLEAN)
-    @SaCheckPermission("monitor:operlog:remove")
+    @SaCheckPermission("monitor:operlog:delete")
     @DeleteMapping("/clean")
     public R<Void> clean() {
         operLogService.cleanOperLog();

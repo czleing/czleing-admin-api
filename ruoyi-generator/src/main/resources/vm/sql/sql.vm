@@ -7,13 +7,13 @@ insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component,
 values(${table.menuIds[1]}, '新增', ${table.menuIds[0]}, 1,  '#', '', 1, 0, 'F', '0', '0', '${permissionPrefix}:add',          '#', 'admin', sysdate(), '', null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
-values (${table.menuIds[2]}, '删除', ${table.menuIds[0]}, 2,  '#', '', 1, 0, 'F', '0', '0', '${permissionPrefix}:remove',       '#', 'admin', sysdate(), '', null, '');
+values (${table.menuIds[2]}, '删除', ${table.menuIds[0]}, 2,  '#', '', 1, 0, 'F', '0', '0', '${permissionPrefix}:delete',       '#', 'admin', sysdate(), '', null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
-values (${table.menuIds[3]}, '修改', ${table.menuIds[0]}, 3,  '#', '', 1, 0, 'F', '0', '0', '${permissionPrefix}:edit',         '#', 'admin', sysdate(), '', null, '');
+values (${table.menuIds[3]}, '修改', ${table.menuIds[0]}, 3,  '#', '', 1, 0, 'F', '0', '0', '${permissionPrefix}:update',         '#', 'admin', sysdate(), '', null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
-values (${table.menuIds[4]}, '查询', ${table.menuIds[0]}, 4,  '#', '', 1, 0, 'F', '0', '0', '${permissionPrefix}:query',        '#', 'admin', sysdate(), '', null, '');
+values (${table.menuIds[4]}, '查询', ${table.menuIds[0]}, 4,  '#', '', 1, 0, 'F', '0', '0', '${permissionPrefix}:detail',        '#', 'admin', sysdate(), '', null, '');
 
 insert into sys_menu (menu_id, menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
 values (${table.menuIds[5]}, '导出', ${table.menuIds[0]}, 5,  '#', '', 1, 0, 'F', '0', '0', '${permissionPrefix}:export',       '#', 'admin', sysdate(), '', null, '');

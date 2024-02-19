@@ -63,4 +63,6 @@ public interface ISysDictDataService {
      * @return 结果
      */
     List<SysDictData> updateDictData(SysDictData dictData);
+
+    int toggle(SysDictData dict);
 }

@@ -12,6 +12,7 @@ import com.ruoyi.common.constant.UserConstants;
 import com.ruoyi.common.core.domain.PageQuery;
 import com.ruoyi.common.core.domain.entity.SysDictData;
 import com.ruoyi.common.core.domain.entity.SysDictType;
+import com.ruoyi.common.core.domain.entity.SysMenu;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.core.service.DictService;
 import com.ruoyi.common.exception.ServiceException;
@@ -48,7 +49,7 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService, DictService 
         Map<String, Object> params = dictType.getParams();
         LambdaQueryWrapper<SysDictType> lqw = new LambdaQueryWrapper<SysDictType>()
             .like(StringUtils.isNotBlank(dictType.getDictName()), SysDictType::getDictName, dictType.getDictName())
-            .eq(StringUtils.isNotBlank(dictType.getStatus()), SysDictType::getStatus, dictType.getStatus())
+            .eq(dictType.getIsEnabled() != null, SysDictType::getIsEnabled, dictType.getIsEnabled())
             .like(StringUtils.isNotBlank(dictType.getDictType()), SysDictType::getDictType, dictType.getDictType())
             .between(params.get("beginTime") != null && params.get("endTime") != null,
                 SysDictType::getCreateTime, params.get("beginTime"), params.get("endTime"));
@@ -67,7 +68,7 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService, DictService 
         Map<String, Object> params = dictType.getParams();
         return baseMapper.selectList(new LambdaQueryWrapper<SysDictType>()
             .like(StringUtils.isNotBlank(dictType.getDictName()), SysDictType::getDictName, dictType.getDictName())
-            .eq(StringUtils.isNotBlank(dictType.getStatus()), SysDictType::getStatus, dictType.getStatus())
+            .eq(dictType.getIsEnabled() != null, SysDictType::getIsEnabled, dictType.getIsEnabled())
             .like(StringUtils.isNotBlank(dictType.getDictType()), SysDictType::getDictType, dictType.getDictType())
             .between(params.get("beginTime") != null && params.get("endTime") != null,
                 SysDictType::getCreateTime, params.get("beginTime"), params.get("endTime")));
@@ -146,7 +147,7 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService, DictService 
     @Override
     public void loadingDictCache() {
         List<SysDictData> dictDataList = dictDataMapper.selectList(
-            new LambdaQueryWrapper<SysDictData>().eq(SysDictData::getStatus, UserConstants.DICT_NORMAL));
+            new LambdaQueryWrapper<SysDictData>().eq(SysDictData::getIsEnabled, true));
         Map<String, List<SysDictData>> dictDataMap = StreamUtils.groupByKey(dictDataList, SysDictData::getDictType);
         dictDataMap.forEach((k,v) -> {
             List<SysDictData> dictList = StreamUtils.sorted(v, Comparator.comparing(SysDictData::getDictSort));
@@ -221,6 +222,21 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService, DictService 
             .eq(SysDictType::getDictType, dict.getDictType())
             .ne(ObjectUtil.isNotNull(dict.getDictId()), SysDictType::getDictId, dict.getDictId()));
         return !exist;
+    }
+
+    @Override
+    public int toggle(SysDictType dict) {
+        if (dict == null || dict.getDictId() == null) {
+            throw new ServiceException("字典id不能为空");
+        }
+        SysDictType entity = baseMapper.selectById(dict.getDictId());
+        if (entity == null) {
+            throw new ServiceException("字典不存在");
+        }
+        SysDictType update = new SysDictType();
+        update.setDictId(entity.getDictId());
+        update.setIsEnabled(!entity.getIsEnabled());
+        return baseMapper.updateById(update);
     }
 
     /**

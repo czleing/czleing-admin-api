@@ -72,7 +72,7 @@ public class SysDictData extends BaseEntity {
     /**
      * 表格字典样式
      */
-    private String listClass;
+    private String tagType;
 
     /**
      * 是否默认（Y是 N否）
@@ -82,11 +82,9 @@ public class SysDictData extends BaseEntity {
     private String isDefault;
 
     /**
-     * 状态（0正常 1停用）
+     * 是否启用
      */
-    @ExcelProperty(value = "状态", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys_normal_disable")
-    private String status;
+    private Boolean isEnabled;
 
     /**
      * 备注

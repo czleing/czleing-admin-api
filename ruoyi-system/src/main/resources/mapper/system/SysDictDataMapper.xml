@@ -11,7 +11,7 @@
         <result property="dictValue" column="dict_value"/>
         <result property="dictType" column="dict_type"/>
         <result property="cssClass" column="css_class"/>
-        <result property="listClass" column="list_class"/>
+        <result property="tagType" column="tag_type"/>
         <result property="isDefault" column="is_default"/>
         <result property="status" column="status"/>
         <result property="createBy" column="create_by"/>
@@ -20,4 +20,4 @@
         <result property="updateTime" column="update_time"/>
     </resultMap>
 
-</mapper> 
+</mapper>

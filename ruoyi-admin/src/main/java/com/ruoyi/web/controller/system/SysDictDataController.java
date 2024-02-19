@@ -7,6 +7,7 @@ import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.PageQuery;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.domain.entity.SysDictData;
+import com.ruoyi.common.core.domain.entity.SysDictType;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.common.utils.poi.ExcelUtil;
@@ -38,8 +39,8 @@ public class SysDictDataController extends BaseController {
      * 查询字典数据列表
      */
     @SaCheckPermission("system:dict:list")
-    @GetMapping("/list")
-    public TableDataInfo<SysDictData> list(SysDictData dictData, PageQuery pageQuery) {
+    @PostMapping("/list")
+    public TableDataInfo<SysDictData> list(@RequestBody SysDictData dictData, @RequestBody PageQuery pageQuery) {
         return dictDataService.selectPageDictDataList(dictData, pageQuery);
     }
 
@@ -49,7 +50,7 @@ public class SysDictDataController extends BaseController {
     @Log(title = "字典数据", businessType = BusinessType.EXPORT)
     @SaCheckPermission("system:dict:export")
     @PostMapping("/export")
-    public void export(SysDictData dictData, HttpServletResponse response) {
+    public void export(@RequestBody SysDictData dictData, HttpServletResponse response) {
         List<SysDictData> list = dictDataService.selectDictDataList(dictData);
         ExcelUtil.exportExcel(list, "字典数据", SysDictData.class, response);
     }
@@ -57,12 +58,12 @@ public class SysDictDataController extends BaseController {
     /**
      * 查询字典数据详细
      *
-     * @param dictCode 字典code
+     * @param id 字典code
      */
-    @SaCheckPermission("system:dict:query")
-    @GetMapping(value = "/{dictCode}")
-    public R<SysDictData> getInfo(@PathVariable Long dictCode) {
-        return R.ok(dictDataService.selectDictDataById(dictCode));
+    @SaCheckPermission("system:dict:detail")
+    @PostMapping(value = "/detail/{id}")
+    public R<SysDictData> getInfo(@PathVariable Long id) {
+        return R.ok(dictDataService.selectDictDataById(id));
     }
 
     /**
@@ -70,7 +71,7 @@ public class SysDictDataController extends BaseController {
      *
      * @param dictType 字典类型
      */
-    @GetMapping(value = "/type/{dictType}")
+    @PostMapping(value = "/type/{dictType}")
     public R<List<SysDictData>> dictType(@PathVariable String dictType) {
         List<SysDictData> data = dictTypeService.selectDictDataByType(dictType);
         if (ObjectUtil.isNull(data)) {
@@ -84,7 +85,7 @@ public class SysDictDataController extends BaseController {
      */
     @SaCheckPermission("system:dict:add")
     @Log(title = "字典数据", businessType = BusinessType.INSERT)
-    @PostMapping
+    @PostMapping("/add")
     public R<Void> add(@Validated @RequestBody SysDictData dict) {
         dictDataService.insertDictData(dict);
         return R.ok();
@@ -93,9 +94,9 @@ public class SysDictDataController extends BaseController {
     /**
      * 修改保存字典类型
      */
-    @SaCheckPermission("system:dict:edit")
+    @SaCheckPermission("system:dict:update")
     @Log(title = "字典数据", businessType = BusinessType.UPDATE)
-    @PutMapping
+    @PostMapping("/update")
     public R<Void> edit(@Validated @RequestBody SysDictData dict) {
         dictDataService.updateDictData(dict);
         return R.ok();
@@ -106,11 +107,21 @@ public class SysDictDataController extends BaseController {
      *
      * @param dictCodes 字典code串
      */
-    @SaCheckPermission("system:dict:remove")
-    @Log(title = "字典类型", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{dictCodes}")
-    public R<Void> remove(@PathVariable Long[] dictCodes) {
+    @SaCheckPermission("system:dict:delete")
+    @Log(title = "字典数据", businessType = BusinessType.DELETE)
+    @PostMapping("/delete/{dictCodes}")
+    public R<Void> delete(@PathVariable Long[] dictCodes) {
         dictDataService.deleteDictDataByIds(dictCodes);
         return R.ok();
+    }
+
+    /**
+     * 启/禁用
+     */
+    @SaCheckPermission("system:dict:toggle")
+    @Log(title = "字典数据", businessType = BusinessType.UPDATE)
+    @PostMapping("/toggle")
+    public R<Void> toggle(@RequestBody SysDictData dict) {
+        return toAjax(dictDataService.toggle(dict));
     }
 }

@@ -40,7 +40,7 @@ public class SysLogininfor implements Serializable {
     private String userName;
 
     /**
-     * 登录状态 0成功 1失败
+     * 登录状态
      */
     @ExcelProperty(value = "登录状态", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "sys_common_status")

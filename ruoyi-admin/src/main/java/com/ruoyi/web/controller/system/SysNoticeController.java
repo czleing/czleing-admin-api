@@ -42,7 +42,7 @@ public class SysNoticeController extends BaseController {
      *
      * @param noticeId 公告ID
      */
-//    @SaCheckPermission("system:notice:query")
+//    @SaCheckPermission("system:notice:detail")
     @SaIgnore
     @GetMapping(value = "/{noticeId}")
     public R<SysNotice> getInfo(@PathVariable Long noticeId) {
@@ -62,7 +62,7 @@ public class SysNoticeController extends BaseController {
     /**
      * 修改通知公告
      */
-    @SaCheckPermission("system:notice:edit")
+    @SaCheckPermission("system:notice:update")
     @Log(title = "通知公告", businessType = BusinessType.UPDATE)
     @PutMapping
     public R<Void> edit(@Validated @RequestBody SysNotice notice) {
@@ -74,7 +74,7 @@ public class SysNoticeController extends BaseController {
      *
      * @param noticeIds 公告ID串
      */
-    @SaCheckPermission("system:notice:remove")
+    @SaCheckPermission("system:notice:delete")
     @Log(title = "通知公告", businessType = BusinessType.DELETE)
     @DeleteMapping("/{noticeIds}")
     public R<Void> remove(@PathVariable Long[] noticeIds) {

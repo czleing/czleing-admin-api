@@ -66,7 +66,7 @@ public class SysRoleController extends BaseController {
      *
      * @param roleId 角色ID
      */
-    @SaCheckPermission("system:role:query")
+    @SaCheckPermission("system:role:detail")
     @GetMapping(value = "/{roleId}")
     public R<SysRole> getInfo(@PathVariable Long roleId) {
         roleService.checkRoleDataScope(roleId);
@@ -92,7 +92,7 @@ public class SysRoleController extends BaseController {
     /**
      * 修改保存角色
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission("system:role:update")
     @Log(title = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping
     public R<Void> edit(@Validated @RequestBody SysRole role) {
@@ -114,7 +114,7 @@ public class SysRoleController extends BaseController {
     /**
      * 修改保存数据权限
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission("system:role:update")
     @Log(title = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/dataScope")
     public R<Void> dataScope(@RequestBody SysRole role) {
@@ -126,7 +126,7 @@ public class SysRoleController extends BaseController {
     /**
      * 状态修改
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission("system:role:update")
     @Log(title = "角色管理", businessType = BusinessType.UPDATE)
     @PutMapping("/changeStatus")
     public R<Void> changeStatus(@RequestBody SysRole role) {
@@ -140,7 +140,7 @@ public class SysRoleController extends BaseController {
      *
      * @param roleIds 角色ID串
      */
-    @SaCheckPermission("system:role:remove")
+    @SaCheckPermission("system:role:delete")
     @Log(title = "角色管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{roleIds}")
     public R<Void> remove(@PathVariable Long[] roleIds) {
@@ -150,7 +150,7 @@ public class SysRoleController extends BaseController {
     /**
      * 获取角色选择框列表
      */
-    @SaCheckPermission("system:role:query")
+    @SaCheckPermission("system:role:detail")
     @GetMapping("/optionselect")
     public R<List<SysRole>> optionselect() {
         return R.ok(roleService.selectRoleAll());
@@ -177,7 +177,7 @@ public class SysRoleController extends BaseController {
     /**
      * 取消授权用户
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission("system:role:update")
     @Log(title = "角色管理", businessType = BusinessType.GRANT)
     @PutMapping("/authUser/cancel")
     public R<Void> cancelAuthUser(@RequestBody SysUserRole userRole) {
@@ -190,7 +190,7 @@ public class SysRoleController extends BaseController {
      * @param roleId  角色ID
      * @param userIds 用户ID串
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission("system:role:update")
     @Log(title = "角色管理", businessType = BusinessType.GRANT)
     @PutMapping("/authUser/cancelAll")
     public R<Void> cancelAuthUserAll(Long roleId, Long[] userIds) {
@@ -203,7 +203,7 @@ public class SysRoleController extends BaseController {
      * @param roleId  角色ID
      * @param userIds 用户ID串
      */
-    @SaCheckPermission("system:role:edit")
+    @SaCheckPermission("system:role:update")
     @Log(title = "角色管理", businessType = BusinessType.GRANT)
     @PutMapping("/authUser/selectAll")
     public R<Void> selectAuthUserAll(Long roleId, Long[] userIds) {

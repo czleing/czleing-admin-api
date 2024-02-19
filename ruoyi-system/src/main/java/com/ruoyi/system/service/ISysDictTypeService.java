@@ -101,4 +101,6 @@ public interface ISysDictTypeService {
      * @return 结果
      */
     boolean checkDictTypeUnique(SysDictType dictType);
+
+    int toggle(SysDictType dict);
 }

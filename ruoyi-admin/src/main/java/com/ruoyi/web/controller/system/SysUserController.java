@@ -60,8 +60,8 @@ public class SysUserController extends BaseController {
      * 获取用户列表
      */
     @SaCheckPermission("system:user:list")
-    @GetMapping("/list")
-    public TableDataInfo<SysUser> list(SysUser user, PageQuery pageQuery) {
+    @PostMapping("/list")
+    public TableDataInfo<SysUser> list(@RequestBody SysUser user, @RequestBody PageQuery pageQuery) {
         return userService.selectPageUserList(user, pageQuery);
     }
 
@@ -69,8 +69,8 @@ public class SysUserController extends BaseController {
      * 查询用户列表，用于用户选择场景
      */
     @SaCheckLogin
-    @GetMapping("/selectUser")
-    public TableDataInfo<SysUser> selectUser(SysUser user, PageQuery pageQuery) {
+    @PostMapping("/selectUser")
+    public TableDataInfo<SysUser> selectUser(@RequestBody SysUser user, @RequestBody PageQuery pageQuery) {
         return userService.selectPageUserList(user, pageQuery);
     }
 
@@ -80,7 +80,7 @@ public class SysUserController extends BaseController {
     @Log(title = "用户管理", businessType = BusinessType.EXPORT)
     @SaCheckPermission("system:user:export")
     @PostMapping("/export")
-    public void export(SysUser user, HttpServletResponse response) {
+    public void export(@RequestBody SysUser user, HttpServletResponse response) {
         List<SysUser> list = userService.selectUserList(user);
         List<SysUserExportVo> listVo = BeanUtil.copyToList(list, SysUserExportVo.class);
         for (int i = 0; i < list.size(); i++) {
@@ -102,7 +102,7 @@ public class SysUserController extends BaseController {
      */
     @Log(title = "用户管理", businessType = BusinessType.IMPORT)
     @SaCheckPermission("system:user:import")
-    @PostMapping(value = "/importData", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public R<Void> importData(@RequestPart("file") MultipartFile file, boolean updateSupport) throws Exception {
         ExcelResult<SysUserImportVo> result = ExcelUtil.importExcel(file.getInputStream(), SysUserImportVo.class, new SysUserImportListener(updateSupport));
         return R.ok(result.getAnalysis());
@@ -119,20 +119,20 @@ public class SysUserController extends BaseController {
     /**
      * 根据用户编号获取详细信息
      *
-     * @param userId 用户ID
+     * @param id 用户ID
      */
-    @SaCheckPermission("system:user:query")
-    @GetMapping(value = {"/", "/{userId}"})
-    public R<Map<String, Object>> getInfo(@PathVariable(value = "userId", required = false) Long userId) {
-        userService.checkUserDataScope(userId);
+    @SaCheckPermission("system:user:detail")
+    @PostMapping("/detail/{id}")
+    public R<Map<String, Object>> getInfo(@PathVariable(value = "id", required = false) Long id) {
+        userService.checkUserDataScope(id);
         Map<String, Object> ajax = new HashMap<>();
         List<SysRole> roles = roleService.selectRoleAll();
-        ajax.put("roles", LoginHelper.isAdmin(userId) ? roles : StreamUtils.filter(roles, r -> !r.isAdmin()));
+        ajax.put("roles", LoginHelper.isAdmin(id) ? roles : StreamUtils.filter(roles, r -> !r.isAdmin()));
         ajax.put("posts", postService.selectPostAll());
-        if (ObjectUtil.isNotNull(userId)) {
-            SysUser sysUser = userService.selectUserById(userId);
+        if (ObjectUtil.isNotNull(id)) {
+            SysUser sysUser = userService.selectUserById(id);
             ajax.put("user", sysUser);
-            ajax.put("postIds", postService.selectPostListByUserId(userId));
+            ajax.put("postIds", postService.selectPostListByUserId(id));
             ajax.put("roleIds", StreamUtils.toList(sysUser.getRoles(), SysRole::getRoleId));
         }
         return R.ok(ajax);
@@ -143,7 +143,7 @@ public class SysUserController extends BaseController {
      */
     @SaCheckPermission("system:user:add")
     @Log(title = "用户管理", businessType = BusinessType.INSERT)
-    @PostMapping
+    @PostMapping("/add")
     public R<Void> add(@Validated @RequestBody SysUser user) {
         if (!userService.checkUserNameUnique(user)) {
             return R.fail("新增用户'" + user.getUserName() + "'失败，登录账号已存在");
@@ -159,10 +159,10 @@ public class SysUserController extends BaseController {
     /**
      * 修改用户
      */
-    @SaCheckPermission("system:user:edit")
+    @SaCheckPermission("system:user:update")
     @Log(title = "用户管理", businessType = BusinessType.UPDATE)
-    @PutMapping
-    public R<Void> edit(@Validated @RequestBody SysUser user) {
+    @PostMapping("/update")
+    public R<Void> update(@Validated @RequestBody SysUser user) {
         userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
         if (!userService.checkUserNameUnique(user)) {
@@ -178,16 +178,16 @@ public class SysUserController extends BaseController {
     /**
      * 删除用户
      *
-     * @param userIds 角色ID串
+     * @param ids 角色ID串
      */
-    @SaCheckPermission("system:user:remove")
+    @SaCheckPermission("system:user:delete")
     @Log(title = "用户管理", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{userIds}")
-    public R<Void> remove(@PathVariable Long[] userIds) {
-        if (ArrayUtil.contains(userIds, getUserId())) {
+    @PostMapping("/delete/{ids}")
+    public R<Void> delete(@PathVariable Long[] ids) {
+        if (ArrayUtil.contains(ids, getUserId())) {
             return R.fail("当前用户不能删除");
         }
-        return toAjax(userService.deleteUserByIds(userIds));
+        return toAjax(userService.deleteUserByIds(ids));
     }
 
     /**
@@ -195,7 +195,7 @@ public class SysUserController extends BaseController {
      */
     @SaCheckPermission("system:user:resetPwd")
     @Log(title = "用户管理", businessType = BusinessType.UPDATE)
-    @PutMapping("/resetPwd")
+    @PostMapping("/resetPwd")
     public R<Void> resetPwd(@RequestBody SysUser user) {
         userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
@@ -206,9 +206,9 @@ public class SysUserController extends BaseController {
     /**
      * 状态修改
      */
-    @SaCheckPermission("system:user:edit")
+    @SaCheckPermission("system:user:update")
     @Log(title = "用户管理", businessType = BusinessType.UPDATE)
-    @PutMapping("/changeStatus")
+    @PostMapping("/changeStatus")
     public R<Void> changeStatus(@RequestBody SysUser user) {
         userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
@@ -220,8 +220,8 @@ public class SysUserController extends BaseController {
      *
      * @param userId 用户ID
      */
-    @SaCheckPermission("system:user:query")
-    @GetMapping("/authRole/{userId}")
+    @SaCheckPermission("system:user:detail")
+    @PostMapping("/authRole/{userId}")
     public R<Map<String, Object>> authRole(@PathVariable Long userId) {
         SysUser user = userService.selectUserById(userId);
         List<SysRole> roles = roleService.selectRolesByUserId(userId);
@@ -237,9 +237,9 @@ public class SysUserController extends BaseController {
      * @param userId  用户Id
      * @param roleIds 角色ID串
      */
-    @SaCheckPermission("system:user:edit")
+    @SaCheckPermission("system:user:update")
     @Log(title = "用户管理", businessType = BusinessType.GRANT)
-    @PutMapping("/authRole")
+    @PostMapping("/authRole")
     public R<Void> insertAuthRole(Long userId, Long[] roleIds) {
         userService.checkUserDataScope(userId);
         userService.insertUserAuth(userId, roleIds);
@@ -250,8 +250,8 @@ public class SysUserController extends BaseController {
      * 获取部门树列表
      */
     @SaCheckPermission("system:user:list")
-    @GetMapping("/deptTree")
-    public R<List<Tree<Long>>> deptTree(SysDept dept) {
+    @PostMapping("/deptTree")
+    public R<List<Tree<Long>>> deptTree(@RequestBody SysDept dept) {
         return R.ok(deptService.selectDeptTreeList(dept));
     }
 

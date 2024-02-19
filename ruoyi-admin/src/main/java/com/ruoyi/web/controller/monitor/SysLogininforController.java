@@ -56,7 +56,7 @@ public class SysLogininforController extends BaseController {
      * 批量删除登录日志
      * @param infoIds 日志ids
      */
-    @SaCheckPermission("monitor:logininfor:remove")
+    @SaCheckPermission("monitor:logininfor:delete")
     @Log(title = "登录日志", businessType = BusinessType.DELETE)
     @DeleteMapping("/{infoIds}")
     public R<Void> remove(@PathVariable Long[] infoIds) {
@@ -66,7 +66,7 @@ public class SysLogininforController extends BaseController {
     /**
      * 清理系统访问记录
      */
-    @SaCheckPermission("monitor:logininfor:remove")
+    @SaCheckPermission("monitor:logininfor:delete")
     @Log(title = "登录日志", businessType = BusinessType.CLEAN)
     @DeleteMapping("/clean")
     public R<Void> clean() {
