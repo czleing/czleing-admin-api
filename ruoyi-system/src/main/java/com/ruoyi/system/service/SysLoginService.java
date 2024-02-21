@@ -209,12 +209,12 @@ public class SysLoginService {
 
     private SysUser loadUserByUsername(String username) {
         SysUser user = userMapper.selectOne(new LambdaQueryWrapper<SysUser>()
-            .select(SysUser::getUserName, SysUser::getEnabled)
+            .select(SysUser::getUserName, SysUser::getIsEnabled)
             .eq(SysUser::getUserName, username));
         if (ObjectUtil.isNull(user)) {
             log.info("登录用户：{} 不存在.", username);
             throw new UserException("user.not.exists", username);
-        } else if (!user.getEnabled()) {
+        } else if (!user.getIsEnabled()) {
             log.info("登录用户：{} 已被禁用.", username);
             throw new UserException("user.blocked", username);
         }
@@ -223,12 +223,12 @@ public class SysLoginService {
 
     private SysUser loadUserByPhonenumber(String phonenumber) {
         SysUser user = userMapper.selectOne(new LambdaQueryWrapper<SysUser>()
-            .select(SysUser::getPhonenumber, SysUser::getEnabled)
+            .select(SysUser::getPhonenumber, SysUser::getIsEnabled)
             .eq(SysUser::getPhonenumber, phonenumber));
         if (ObjectUtil.isNull(user)) {
             log.info("登录用户：{} 不存在.", phonenumber);
             throw new UserException("user.not.exists", phonenumber);
-        } else if (!user.getEnabled()) {
+        } else if (!user.getIsEnabled()) {
             log.info("登录用户：{} 已被禁用.", phonenumber);
             throw new UserException("user.blocked", phonenumber);
         }
@@ -237,12 +237,12 @@ public class SysLoginService {
 
     private SysUser loadUserByEmail(String email) {
         SysUser user = userMapper.selectOne(new LambdaQueryWrapper<SysUser>()
-            .select(SysUser::getPhonenumber, SysUser::getEnabled)
+            .select(SysUser::getPhonenumber, SysUser::getIsEnabled)
             .eq(SysUser::getEmail, email));
         if (ObjectUtil.isNull(user)) {
             log.info("登录用户：{} 不存在.", email);
             throw new UserException("user.not.exists", email);
-        } else if (!user.getEnabled()) {
+        } else if (!user.getIsEnabled()) {
             log.info("登录用户：{} 已被停用.", email);
             throw new UserException("user.blocked", email);
         }
@@ -256,7 +256,7 @@ public class SysLoginService {
         if (ObjectUtil.isNull(user)) {
             log.info("登录用户：{} 不存在.", openid);
             // todo 用户不存在 业务逻辑自行实现
-        } else if (!user.getEnabled()) {
+        } else if (!user.getIsEnabled()) {
             log.info("登录用户：{} 已被禁用.", openid);
             // todo 用户已被停用 业务逻辑自行实现
         }

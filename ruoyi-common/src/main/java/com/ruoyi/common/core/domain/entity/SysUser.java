@@ -37,6 +37,12 @@ public class SysUser extends BaseEntity {
     private Long userId;
 
     /**
+     * ids，按勾选导出时使用
+     */
+    @TableField(exist = false)
+    private Long[] ids;
+
+    /**
      * 部门ID
      */
     private Long deptId;
@@ -104,13 +110,13 @@ public class SysUser extends BaseEntity {
     /**
      * 是否启用
      */
-    private Boolean enabled;
+    private Boolean isEnabled;
 
     /**
      * 删除标志
      */
     @TableLogic(value = "false", delval = "true")
-    private Boolean deleted;
+    private Boolean isDeleted;
 
     /**
      * 最后登录IP

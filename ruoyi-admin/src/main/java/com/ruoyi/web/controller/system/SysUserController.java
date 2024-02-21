@@ -129,7 +129,7 @@ public class SysUserController extends BaseController {
         List<SysRole> roles = roleService.selectRoleAll();
         ajax.put("roles", LoginHelper.isAdmin(id) ? roles : StreamUtils.filter(roles, r -> !r.isAdmin()));
         ajax.put("posts", postService.selectPostAll());
-        if (ObjectUtil.isNotNull(id)) {
+        if (ObjectUtil.isNotNull(id) && id > 0) {
             SysUser sysUser = userService.selectUserById(id);
             ajax.put("user", sysUser);
             ajax.put("postIds", postService.selectPostListByUserId(id));
@@ -253,6 +253,17 @@ public class SysUserController extends BaseController {
     @PostMapping("/deptTree")
     public R<List<Tree<Long>>> deptTree(@RequestBody SysDept dept) {
         return R.ok(deptService.selectDeptTreeList(dept));
+    }
+
+
+    /**
+     * 启/禁用
+     */
+    @SaCheckPermission("system:user:toggle")
+    @Log(title = "用户管理", businessType = BusinessType.UPDATE)
+    @PostMapping("/toggle")
+    public R<Void> toggle(@RequestBody SysUser user) {
+        return toAjax(userService.toggle(user));
     }
 
 }

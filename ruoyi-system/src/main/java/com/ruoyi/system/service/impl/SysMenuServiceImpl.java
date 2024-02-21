@@ -310,7 +310,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
         }
         SysMenu entity = baseMapper.selectById(menu.getMenuId());
         if (entity == null) {
-            throw new ServiceException("菜单id不能为空");
+            throw new ServiceException("菜单不存在");
         }
         SysMenu update = new SysMenu();
         update.setMenuId(entity.getMenuId());

@@ -1,6 +1,8 @@
 package com.ruoyi.system.domain.vo;
 
+import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.excel.annotation.ExcelProperty;
+import com.alibaba.excel.annotation.write.style.ColumnWidth;
 import com.ruoyi.common.annotation.ExcelDictFormat;
 import com.ruoyi.common.convert.ExcelDictConvert;
 import lombok.Data;
@@ -42,12 +44,14 @@ public class SysUserExportVo implements Serializable {
      * 用户邮箱
      */
     @ExcelProperty(value = "用户邮箱")
+    @ColumnWidth(value = 20)
     private String email;
 
     /**
      * 手机号码
      */
     @ExcelProperty(value = "手机号码")
+    @ColumnWidth(value = 20)
     private String phonenumber;
 
     /**
@@ -58,28 +62,45 @@ public class SysUserExportVo implements Serializable {
     private String sex;
 
     /**
-     * 帐号状态（0正常 1停用）
+     * 是否启用
      */
-    @ExcelProperty(value = "帐号状态", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys_normal_disable")
-    private String status;
+    @ExcelIgnore
+    private Boolean isEnabled;
+
+    /**
+     * 是否启用
+     */
+    @ExcelProperty(value = "是否启用")
+    @ColumnWidth(value = 20)
+    private String isEnabledDesc;
+
+    public String getIsEnabledDesc() {
+        if (this.isEnabled) {
+            return "是";
+        } else {
+            return "否";
+        }
+    }
 
     /**
      * 最后登录IP
      */
     @ExcelProperty(value = "最后登录IP")
+    @ColumnWidth(value = 25)
     private String loginIp;
 
     /**
      * 最后登录时间
      */
     @ExcelProperty(value = "最后登录时间")
+    @ColumnWidth(value = 25)
     private Date loginDate;
 
     /**
      * 部门名称
      */
     @ExcelProperty(value = "部门名称")
+    @ColumnWidth(value = 20)
     private String deptName;
 
     /**

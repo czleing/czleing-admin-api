@@ -208,4 +208,5 @@ public interface ISysUserService {
      */
     int deleteUserByIds(Long[] userIds);
 
+    int toggle(SysUser user);
 }
