@@ -55,8 +55,8 @@ public class SysMenuController extends BaseController {
     /**
      * 获取菜单下拉树列表
      */
-    @PostMapping("/treeselect")
-    public R<List<Tree<Long>>> treeselect(@RequestBody SysMenu menu) {
+    @PostMapping("/tree")
+    public R<List<Tree<Long>>> tree(@RequestBody SysMenu menu) {
         List<SysMenu> menus = menuService.selectMenuList(menu, getUserId());
         return R.ok(menuService.buildMenuTreeSelect(menus));
     }

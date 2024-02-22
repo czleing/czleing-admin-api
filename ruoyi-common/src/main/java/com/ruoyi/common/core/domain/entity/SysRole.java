@@ -47,18 +47,17 @@ public class SysRole extends BaseEntity {
     private String roleName;
 
     /**
-     * 角色权限
+     * 角色标识
      */
-    @ExcelProperty(value = "角色权限")
-    @NotBlank(message = "权限字符不能为空")
-    @Size(min = 0, max = 100, message = "权限字符长度不能超过{max}个字符")
+    @ExcelProperty(value = "角色标识")
+    @NotBlank(message = "角色标识不能为空")
+    @Size(min = 0, max = 20, message = "角色标识长度不能超过{max}个字符")
     private String roleKey;
 
     /**
      * 角色排序
      */
     @ExcelProperty(value = "角色排序")
-    @NotNull(message = "显示顺序不能为空")
     private Integer roleSort;
 
     /**
@@ -83,13 +82,13 @@ public class SysRole extends BaseEntity {
      */
     @ExcelProperty(value = "角色状态", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "sys_normal_disable")
-    private String status;
+    private Boolean isEnabled;
 
     /**
      * 删除标志（0代表存在 2代表删除）
      */
     @TableLogic
-    private String delFlag;
+    private Boolean isDeleted;
 
     /**
      * 备注

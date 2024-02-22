@@ -79,8 +79,8 @@ public class SysMenuServiceImpl implements ISysMenuService {
             if (menu.getMenuType() != null) {
                 wrapper.in(menu.getMenuType() != null, "m.menu_type", menu.getMenuType().split(","));
             }
-            wrapper.eq(menu.getIsHidden() != null, "m.hidden", menu.getIsHidden());
-            wrapper.eq(menu.getIsEnabled() != null, "m.enabled", menu.getIsEnabled());
+            wrapper.eq(menu.getIsHidden() != null, "m.is_hidden", menu.getIsHidden());
+            wrapper.eq(menu.getIsEnabled() != null, "m.is_enabled", menu.getIsEnabled());
             wrapper.orderByAsc("m.parent_id");
             wrapper.orderByAsc("m.sort");
             menuList = baseMapper.selectMenuListByUserId(wrapper);

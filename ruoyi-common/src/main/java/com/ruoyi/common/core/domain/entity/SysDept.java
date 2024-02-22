@@ -40,8 +40,7 @@ public class SysDept extends TreeEntity<SysDept> {
     /**
      * 显示顺序
      */
-    @NotNull(message = "显示顺序不能为空")
-    private Integer orderNum;
+    private Integer sort;
 
     /**
      * 负责人
@@ -62,15 +61,15 @@ public class SysDept extends TreeEntity<SysDept> {
     private String email;
 
     /**
-     * 部门状态:0正常,1停用
+     * 是否启用
      */
-    private String status;
+    private Boolean isEnabled;
 
     /**
-     * 删除标志（0代表存在 2代表删除）
+     * 是否删除
      */
     @TableLogic
-    private String delFlag;
+    private Boolean isDeleted;
 
     /**
      * 祖级列表

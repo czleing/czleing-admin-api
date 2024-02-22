@@ -75,11 +75,10 @@ public class SysDictData extends BaseEntity {
     private String tagType;
 
     /**
-     * 是否默认（Y是 N否）
+     * 是否默认
      */
-    @ExcelProperty(value = "是否默认", converter = ExcelDictConvert.class)
-    @ExcelDictFormat(dictType = "sys_yes_no")
-    private String isDefault;
+    @ExcelProperty(value = "是否默认")
+    private Boolean isDefault;
 
     /**
      * 是否启用
@@ -90,9 +89,5 @@ public class SysDictData extends BaseEntity {
      * 备注
      */
     private String remark;
-
-    public boolean getDefault() {
-        return UserConstants.YES.equals(this.isDefault);
-    }
 
 }

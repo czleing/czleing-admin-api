@@ -115,7 +115,7 @@ public class SysUser extends BaseEntity {
     /**
      * 删除标志
      */
-    @TableLogic(value = "false", delval = "true")
+    @TableLogic
     private Boolean isDeleted;
 
     /**
