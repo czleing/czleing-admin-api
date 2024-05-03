@@ -109,7 +109,14 @@ CREATE TABLE `sys_dict_type` (
 --
 -- 初始字典类型表数据
 --
-INSERT INTO `sys_dict_type` VALUES (1,'用户性别','sys_user_sex',1,'admin','2023-11-23 11:34:54','admin','2024-02-17 17:56:22','用户性别列表'),(7,'通知类型','sys_notice_type',1,'admin','2023-11-23 11:34:54','admin','2024-02-19 10:09:16','通知类型列表'),(9,'操作类型','sys_oper_type',1,'admin','2023-11-23 11:34:54','admin','2024-02-19 10:09:19','操作类型列表'),(10,'成功状态','sys_common_status',1,'admin','2023-11-23 11:34:55','admin','2024-02-19 10:19:46','成功、失败');
+INSERT INTO sys_dict_type VALUES
+	 (1,'用户性别','sys_user_sex',1,'admin','2023-11-23 11:34:54','admin','2024-02-17 17:56:22','用户性别列表'),
+	 (7,'通知类型','sys_notice_type',1,'admin','2023-11-23 11:34:54','admin','2024-02-19 10:09:16','通知类型列表'),
+	 (9,'操作类型','sys_oper_type',1,'admin','2023-11-23 11:34:54','admin','2024-02-19 10:09:19','操作类型列表'),
+	 (10,'成功状态','sys_common_status',1,'admin','2023-11-23 11:34:55','admin','2024-02-19 10:19:46','成功、失败'),
+	 (11,'字典标签类型','sys_tag_type',1,'admin','2024-03-13 22:31:48','admin','2024-03-13 22:31:48','显示的颜色'),
+	 (12,'代码生成状态','gen_status',1,'admin','2024-04-05 16:26:27','admin','2024-04-05 16:26:27','0：未生成，1：已生成');
+
 
 --
 -- 5、字典数据表
@@ -135,7 +142,31 @@ CREATE TABLE `sys_dict_data` (
 --
 -- 初始化字典数据表数据
 --
-INSERT INTO `sys_dict_data` VALUES (1,1,'男','1','sys_user_sex','','',1,1,'admin','2023-11-23 11:34:55','admin','2024-02-17 17:57:39','性别男'),(2,2,'女','2','sys_user_sex','','',0,1,'admin','2023-11-23 11:34:55','admin','2024-02-17 17:57:43','性别女'),(3,3,'未知','0','sys_user_sex','','',0,1,'admin','2023-11-23 11:34:55','admin','2024-02-17 17:57:46','性别未知'),(14,1,'通知','1','sys_notice_type','','warning',1,0,'admin','2023-11-23 11:34:55','',NULL,'通知'),(15,2,'公告','2','sys_notice_type','','success',0,0,'admin','2023-11-23 11:34:55','',NULL,'公告'),(18,1,'新增','1','sys_oper_type','','info',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:07:49','新增操作'),(19,2,'修改','2','sys_oper_type','','info',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:07:53','修改操作'),(20,3,'删除','3','sys_oper_type','','danger',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:08:35','删除操作'),(21,4,'授权','4','sys_oper_type','','primary',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:08:38','授权操作'),(22,5,'导出','5','sys_oper_type','','warning',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:08:41','导出操作'),(23,6,'导入','6','sys_oper_type','','warning',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:08:44','导入操作'),(24,7,'强退','7','sys_oper_type','','danger',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:08:47','强退操作'),(25,8,'生成代码','8','sys_oper_type','','warning',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:08:50','生成操作'),(26,9,'清空数据','9','sys_oper_type','','danger',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:08:53','清空操作'),(27,1,'成功','1','sys_common_status','','primary',0,0,'admin','2023-11-23 11:34:56','',NULL,'正常状态'),(28,2,'失败','0','sys_common_status','','danger',0,0,'admin','2023-11-23 11:34:56','',NULL,'停用状态'),(29,99,'其他','0','sys_oper_type','','info',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:08:56','其他操作');
+INSERT INTO sys_dict_data VALUES
+	 (1,1,'男','1','sys_user_sex','','',1,1,'admin','2023-11-23 11:34:55','admin','2024-02-17 17:57:39','性别男'),
+	 (2,2,'女','2','sys_user_sex','','',0,1,'admin','2023-11-23 11:34:55','admin','2024-02-17 17:57:43','性别女'),
+	 (3,3,'未知','0','sys_user_sex','','',0,1,'admin','2023-11-23 11:34:55','admin','2024-02-17 17:57:46','性别未知'),
+	 (14,1,'通知','1','sys_notice_type','','warning',1,0,'admin','2023-11-23 11:34:55','',NULL,'通知'),
+	 (15,2,'公告','2','sys_notice_type','','success',0,0,'admin','2023-11-23 11:34:55','',NULL,'公告'),
+	 (18,1,'新增','1','sys_oper_type','','processing',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:55:15','新增操作'),
+	 (19,2,'修改','2','sys_oper_type','','processing',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:55:03','修改操作'),
+	 (20,3,'删除','3','sys_oper_type','','error',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:55:23','删除操作'),
+	 (21,4,'授权','4','sys_oper_type','','warning',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:55:32','授权操作'),
+	 (22,5,'导出','5','sys_oper_type','','warning',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:08:41','导出操作'),
+	 (23,6,'导入','6','sys_oper_type','','warning',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:08:44','导入操作'),
+	 (24,7,'强退','7','sys_oper_type','','error',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:55:46','强退操作'),
+	 (25,8,'生成代码','8','sys_oper_type','','warning',0,1,'admin','2023-11-23 11:34:56','admin','2024-02-19 10:08:50','生成操作'),
+	 (26,9,'清空数据','9','sys_oper_type','','error',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:55:55','清空操作'),
+	 (27,1,'成功','1','sys_common_status','','success',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:47:11','正常状态'),
+	 (28,2,'失败','0','sys_common_status','','error',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:47:19','停用状态'),
+	 (29,99,'其他','0','sys_oper_type','','default',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:56:02','其他操作'),
+	 (30,2,'进行中','processing','sys_tag_type',NULL,'processing',0,1,'admin','2024-03-13 22:32:33','admin','2024-03-13 22:51:42',NULL),
+	 (31,3,'成功','success','sys_tag_type',NULL,'success',0,1,'admin','2024-03-13 22:33:09','admin','2024-03-13 22:51:57',NULL),
+	 (32,5,'错误','error','sys_tag_type',NULL,'error',0,1,'admin','2024-03-13 22:39:07','admin','2024-03-13 22:54:03',NULL),
+	 (33,4,'警告','warning','sys_tag_type',NULL,'warning',0,1,'admin','2024-03-13 22:39:30','admin','2024-03-13 22:53:56',NULL),
+	 (34,1,'默认','default','sys_tag_type',NULL,'default',0,1,'admin','2024-03-13 22:41:57','admin','2024-03-13 22:51:32',NULL),
+	 (35,1,'未生成','0','gen_status',NULL,'processing',0,1,'admin','2024-04-05 16:43:25','admin','2024-04-05 16:43:25',NULL),
+	 (36,2,'已生成','1','gen_status',NULL,'success',0,1,'admin','2024-04-05 16:45:12','admin','2024-04-05 16:45:12',NULL);
 
 
 --
@@ -325,7 +356,7 @@ CREATE TABLE `sys_post` (
   `post_code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '岗位编码',
   `post_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '岗位名称',
   `post_sort` int NOT NULL COMMENT '显示顺序',
-  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '状态（0正常 1停用）',
+  `is_enabled` tinyint(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '是否启用',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '创建者',
   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '更新者',
@@ -380,7 +411,7 @@ CREATE TABLE `gen_table` (
   `function_author` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '生成功能作者',
   `parent_menu_id` bigint DEFAULT NULL,
   `gen_type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '1' COMMENT '生成代码方式（0zip压缩包 1自定义路径）',
-  `gen_path` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '/' COMMENT '生成路径（不填默认项目路径）',
+  `gen_path` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '/' COMMENT '后端生成路径',
   `options` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '其它生成选项',
   `status` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '0' COMMENT '状态（0：未生成；1：已生成）',
   `menu_ids_json` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
@@ -389,6 +420,11 @@ CREATE TABLE `gen_table` (
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '更新者',
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '备注',
+  `gen_ui_path` varchar(200) COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '前端代码生成路径，前端项目根目录',
+  `gen_controller` int DEFAULT '1' COMMENT '是否生成controller',
+  `gen_service` int DEFAULT '1' COMMENT '是否生成service',
+  `gen_page` int DEFAULT '1' COMMENT '是否生成页面',
+  `gen_menu` int DEFAULT '1' COMMENT '是否生成菜单',
   PRIMARY KEY (`table_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='代码生成业务表';
 
@@ -413,7 +449,7 @@ CREATE TABLE `gen_table_column` (
   `is_query` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '是否查询字段（1是）',
   `query_type` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT 'EQ' COMMENT '查询方式（等于、不等于、大于、小于、范围）',
   `html_type` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
-  `dict_type` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '字典类型',
+  `dict_type` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '字典类型',
   `sort` int DEFAULT NULL COMMENT '排序',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '创建者',
   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
