@@ -131,17 +131,17 @@ public class VelocityUtils {
      */
     public static List<String> getTemplateList(String tplCategory, GenTable table) {
         List<String> templates = new ArrayList<String>();
-        templates.add("vm/java/domain.java.vm");
-        templates.add("vm/java/vo.java.vm");
-        templates.add("vm/java/bo.java.vm");
-        templates.add("vm/java/mapper.java.vm");
         if (Integer.valueOf(1).equals(table.getGenService())) {
+            templates.add("vm/java/domain.java.vm");
+            templates.add("vm/java/vo.java.vm");
+            templates.add("vm/java/bo.java.vm");
+            templates.add("vm/java/mapper.java.vm");
             templates.add("vm/java/service.java.vm");
+            templates.add("vm/xml/mapper.xml.vm");
         }
         if (Integer.valueOf(1).equals(table.getGenController())) {
             templates.add("vm/java/controller.java.vm");
         }
-        templates.add("vm/xml/mapper.xml.vm");
         if (Integer.valueOf(1).equals(table.getGenMenu())) {
             if (DataBaseHelper.isOracle()) {
                 templates.add("vm/sql/oracle/sql.vm");
@@ -178,7 +178,7 @@ public class VelocityUtils {
 
         String javaPath = PROJECT_PATH + StringUtils.replace(packageName, ".", "/");
         String mybatisPath = MYBATIS_PATH + moduleName;
-        String vuePath = "vue";
+        String vuePath = genTable.getGenUiPath();
 
         if (template.contains("domain.java.vm")) {
             fileName = StringUtils.format("{}/domain/{}.java", javaPath, className);
@@ -194,19 +194,15 @@ public class VelocityUtils {
         } else if (template.contains("mapper.java.vm")) {
             fileName = StringUtils.format("{}/mapper/{}Mapper.java", javaPath, className);
         } else if (template.contains("service.java.vm")) {
-            fileName = StringUtils.format("{}/service/impl/{}Service.java", javaPath, className);
+            fileName = StringUtils.format("{}/service/{}Service.java", javaPath, className);
         } else if (template.contains("controller.java.vm")) {
             fileName = StringUtils.format("{}/controller/{}Controller.java", javaPath, className);
         } else if (template.contains("mapper.xml.vm")) {
             fileName = StringUtils.format("{}/{}Mapper.xml", mybatisPath, className);
         } else if (template.contains("sql.vm")) {
             fileName = businessName + "Menu.sql";
-        } else if (template.contains("api.js.vm")) {
-            fileName = StringUtils.format("{}/api/{}/{}.js", vuePath, moduleName, businessName);
         } else if (template.contains("index.vue.vm")) {
-            fileName = StringUtils.format("{}/views/{}/{}/index.vue", vuePath, moduleName, businessName);
-        } else if (template.contains("index-tree.vue.vm")) {
-            fileName = StringUtils.format("{}/views/{}/{}/index.vue", vuePath, moduleName, businessName);
+            fileName = StringUtils.format("{}/src/views/modules/{}/{}/index.vue", vuePath, moduleName, businessName);
         }
         return fileName;
     }
@@ -381,7 +377,7 @@ public class VelocityUtils {
         // 业务名称
         String businessName = genTable.getBusinessName();
 
-        String controllerPath = PROJECT_PATH +  "com/ruoyi/web/controller/" + moduleName;
+        String controllerPath = PROJECT_PATH +  "com/admin/web/controller/" + moduleName;
         String servicePath = PROJECT_PATH + StringUtils.replace(packageName, ".", "/");
         String mybatisPath = MYBATIS_PATH + moduleName;
 
@@ -402,21 +398,15 @@ public class VelocityUtils {
         } else if (template.contains("mapper.java.vm")) {
             fileName = StringUtils.format("{}/mapper/{}Mapper.java", servicePath, className);
         } else if (template.contains("service.java.vm")) {
-            fileName = StringUtils.format("{}/service/I{}Service.java", servicePath, className);
-        } else if (template.contains("service.java.vm")) {
-            fileName = StringUtils.format("{}/service/impl/{}ServiceImpl.java", servicePath, className);
+            fileName = StringUtils.format("{}/service/{}Service.java", servicePath, className);
         } else if (template.contains("controller.java.vm")) {
             fileName = StringUtils.format("{}/{}Controller.java", controllerPath, className);
         } else if (template.contains("mapper.xml.vm")) {
             fileName = StringUtils.format("{}/{}Mapper.xml", mybatisPath, className);
         } else if (template.contains("sql.vm")) {
             fileName = businessName + "Menu.sql";
-        } else if (template.contains("api.js.vm")) {
-            fileName = StringUtils.format("src/api/{}/{}.js", moduleName, businessName);
         } else if (template.contains("index.vue.vm")) {
-            fileName = StringUtils.format("src/views/{}/{}/index.vue", moduleName, businessName);
-        } else if (template.contains("index-tree.vue.vm")) {
-            fileName = StringUtils.format("src/views/{}/{}/index.vue", moduleName, businessName);
+            fileName = StringUtils.format("src/views/modules/{}/{}/index.vue", moduleName, businessName);
         }
         return fileName;
     }

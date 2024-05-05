@@ -24,10 +24,7 @@ import com.admin.common.utils.poi.ExcelUtil;
 import com.admin.system.domain.vo.SysUserExportVo;
 import com.admin.system.domain.vo.SysUserImportVo;
 import com.admin.system.listener.SysUserImportListener;
-import com.admin.system.service.ISysDeptService;
-import com.admin.system.service.ISysPostService;
-import com.admin.system.service.ISysRoleService;
-import com.admin.system.service.ISysUserService;
+import com.admin.system.service.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
@@ -53,7 +50,7 @@ public class SysUserController extends BaseController {
 
     private final ISysUserService userService;
     private final ISysRoleService roleService;
-    private final ISysPostService postService;
+    private final SysPostService postService;
     private final ISysDeptService deptService;
 
     /**

@@ -3,6 +3,9 @@ package ${packageName}.domain.bo;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import javax.validation.constraints.*;
+import com.admin.common.core.domain.*;
+import com.admin.common.core.validate.*;
+
 
 #foreach ($import in $importList)
 import ${import};

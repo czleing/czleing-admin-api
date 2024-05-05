@@ -9,7 +9,7 @@ import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
 import com.admin.common.utils.poi.ExcelUtil;
 import com.admin.system.domain.SysPost;
-import com.admin.system.service.ISysPostService;
+import com.admin.system.service.SysPostService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -28,14 +28,14 @@ import java.util.List;
 @RequestMapping("/system/post")
 public class SysPostController extends BaseController {
 
-    private final ISysPostService postService;
+    private final SysPostService postService;
 
     /**
      * 获取岗位列表
      */
     @SaCheckPermission("system:post:list")
-    @GetMapping("/list")
-    public TableDataInfo<SysPost> list(SysPost post, PageQuery pageQuery) {
+    @PostMapping("/list")
+    public TableDataInfo<SysPost> list(@RequestBody  SysPost post, PageQuery pageQuery) {
         return postService.selectPagePostList(post, pageQuery);
     }
 
@@ -45,7 +45,7 @@ public class SysPostController extends BaseController {
     @Log(title = "岗位管理", businessType = BusinessType.EXPORT)
     @SaCheckPermission("system:post:export")
     @PostMapping("/export")
-    public void export(SysPost post, HttpServletResponse response) {
+    public void export(@RequestBody SysPost post, HttpServletResponse response) {
         List<SysPost> list = postService.selectPostList(post);
         ExcelUtil.exportExcel(list, "岗位数据", SysPost.class, response);
     }
@@ -56,7 +56,7 @@ public class SysPostController extends BaseController {
      * @param postId 岗位ID
      */
     @SaCheckPermission("system:post:detail")
-    @GetMapping(value = "/{postId}")
+    @PostMapping(value = "/detail/{postId}")
     public R<SysPost> getInfo(@PathVariable Long postId) {
         return R.ok(postService.selectPostById(postId));
     }
@@ -66,7 +66,7 @@ public class SysPostController extends BaseController {
      */
     @SaCheckPermission("system:post:add")
     @Log(title = "岗位管理", businessType = BusinessType.INSERT)
-    @PostMapping
+    @PostMapping("/add")
     public R<Void> add(@Validated @RequestBody SysPost post) {
         if (!postService.checkPostNameUnique(post)) {
             return R.fail("新增岗位'" + post.getPostName() + "'失败，岗位名称已存在");
@@ -81,7 +81,7 @@ public class SysPostController extends BaseController {
      */
     @SaCheckPermission("system:post:update")
     @Log(title = "岗位管理", businessType = BusinessType.UPDATE)
-    @PutMapping
+    @PostMapping("/update")
     public R<Void> edit(@Validated @RequestBody SysPost post) {
         if (!postService.checkPostNameUnique(post)) {
             return R.fail("修改岗位'" + post.getPostName() + "'失败，岗位名称已存在");
@@ -98,7 +98,7 @@ public class SysPostController extends BaseController {
      */
     @SaCheckPermission("system:post:delete")
     @Log(title = "岗位管理", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{postIds}")
+    @PostMapping("/delete/{postIds}")
     public R<Void> remove(@PathVariable Long[] postIds) {
         return toAjax(postService.deletePostByIds(postIds));
     }
@@ -106,7 +106,7 @@ public class SysPostController extends BaseController {
     /**
      * 获取岗位选择框列表
      */
-    @GetMapping("/optionselect")
+    @PostMapping("/optionselect")
     public R<List<SysPost>> optionselect() {
         List<SysPost> posts = postService.selectPostAll();
         return R.ok(posts);

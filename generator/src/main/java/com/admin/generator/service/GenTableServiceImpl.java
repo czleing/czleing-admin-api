@@ -299,7 +299,7 @@ public class GenTableServiceImpl implements IGenTableService {
                 Template tpl = Velocity.getTemplate(template, Constants.UTF8);
                 tpl.merge(context, sw);
                 String path = null;
-                if (StringUtils.containsAny(template, "api.js.vm", "index.vue.vm", "index-tree.vue.vm")) {
+                if (StringUtils.containsAny(template,  "index.vue.vm")) {
                     path = (pagePath + "/").replace("//", "/") + VelocityUtils.getFilePath(template, table);
                 } else if (template.contains("sql.vm")) {
                     if (table.getParentMenuId() != null) {
@@ -543,12 +543,12 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param template 模板文件路径
      * @return 生成地址
      */
-    public static String getGenPath(GenTable table, String template) {
-        String genPath = table.getGenPath();
-        if (StringUtils.equals(genPath, "/")) {
-            return System.getProperty("user.dir") + File.separator + "src" + File.separator + VelocityUtils.getFileName(template, table);
-        }
-        return genPath + File.separator + VelocityUtils.getFileName(template, table);
-    }
+//    public static String getGenPath(GenTable table, String template) {
+//        String genPath = table.getGenPath();
+//        if (StringUtils.equals(genPath, "/")) {
+//            return System.getProperty("user.dir") + File.separator + "src" + File.separator + VelocityUtils.getFileName(template, table);
+//        }
+//        return genPath + File.separator + VelocityUtils.getFileName(template, table);
+//    }
 }
 

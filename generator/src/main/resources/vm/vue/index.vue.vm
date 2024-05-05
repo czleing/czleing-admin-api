@@ -1,270 +1,274 @@
 <!-- ${functionName} -->
 <template>
-    <CPage
-        hasImport
-        hasExport
-        primary-key="${pkColumn.javaField}"
-        :filter-config="filterConfig"
-        :tools-config="toolsConfig"
-        :before-search="beforeSearch"
-        :after-search="afterSearch"
-        :before-submit="beforeSubmit"
-        :after-open-modal="afterOpenModal"
-        :transform-detail="transformDetail"
-        :table-config="tableConfig"
-        :modal-config="modalConfig"
-    />
+  <CPage
+    hasExport
+    primary-key="${pkColumn.javaField}"
+    :filter-config="filterConfig"
+    :tools-config="toolsConfig"
+    :before-search="beforeSearch"
+    :after-search="afterSearch"
+    :before-submit="beforeSubmit"
+    :after-open-modal="afterOpenModal"
+    :transform-detail="transformDetail"
+    :table-config="tableConfig"
+    :modal-config="modalConfig"
+  />
 </template>
 
 <script setup>
-    import { h, computed, resolveComponent } from 'vue'
-    import CPage from '@/components/crud/c-page.vue'
-    import { EControlType, EIsEnabled } from '@/enum/index.js'
+  import { h, computed, resolveComponent } from 'vue'
+  import CPage from '@/components/crud/c-page.vue'
+  import { EControlType, EIsEnabled } from '@/enum/index.js'
 #if($tplCategory == "tree")
-    import { listToTree } from '@/utils/index.js'
+  import { listToTree } from '@/utils/index.js'
 #end
 
-    /** 查询条件配置 */
-    const filterConfig = {
-        fields: [
+  /** 查询条件配置 */
+  const filterConfig = {
+    fields: [
 #foreach($column in $columns)
-    #set($dictType=$column.dictType)
-    #if($column.query)
-            {
-                label: '${column.columnComment}',
-                fieldName: '${column.javaField}',
-                type: EControlType.${column.htmlType},
-                props: {
-                    #if($column.dictType && "" != $column.dictType)
-                    dictType: '${column.dictType}',
-                    #end
-                    #if($column.htmlType == "eDateRange")
-                    fieldNames: ['${column.javaField}Start', '${column.javaField}End']
-                    #end
-                }
-            },
-    #end
+  #set($dictType=$column.dictType)
+  #if($column.query)
+      {
+        label: '${column.columnComment}',
+        fieldName: '${column.javaField}',
+        #if($column.javaField == "isEnabled")
+        type: EControlType.eSelect,
+        #else
+        type: EControlType.${column.htmlType},
+        #end
+        props: {
+          #if($column.dictType && "" != $column.dictType)
+          dictType: '${column.dictType}',
+          #end
+          #if($column.htmlType == "eDateRange")
+          fieldNames: ['${column.javaField}Start', '${column.javaField}End']
+          #end
+          #if($column.javaField == "isEnabled")
+          options: EIsEnabled._list
+          #end
+        }
+      },
+  #end
 #end
-        ]
-    }
-    /** 数据列表配置 */
-    const tableConfig = computed(() => ({
-        columns: [
+    ]
+  }
+  /** 数据列表配置 */
+  const tableConfig = computed(() => ({
+    columns: [
 #foreach($column in $columns)
-    #set($dictType=$column.dictType)
-    #if($column.list)
+  #set($dictType=$column.dictType)
+  #if($column.list)
+      {
+        title: '${column.columnComment}',
+        dataIndex: '${column.javaField}',
+      #if($column.dictType && "" != $column.dictType)
+        dictType: '${column.dictType}',
+      #end
+      #if($column.javaField == "isEnabled")
+        type: 'isEnabled'
+      #end
+      },
+  #end
+#end
+      {
+        title: '操作',
+        actionShowNum: 2, // 展示操作按钮数量，剩余的将收进更多里
+        action: ({ record }) => {
+          const btns = [
+            // 预设：edit, detail, delete, toggle
             {
+              name: '详情',
+              callback: 'detail'
+            },
+            {
+              name: '编辑',
+              callback: 'edit'
+            },
+            {
+              name: '删除',
+              callback: 'delete' // 删除操作默认带确认框
+            },
+            {
+              name: record.isEnabled ? '启用' : '禁用',
+              confirm: true,
+              callback: 'toggle'
+            }
+          ]
+          return btns
+        }
+      }
+    ]
+  }))
+  /**
+   * 新增、修改、详情弹窗配置
+   */
+  const modalConfig = computed(() => ({
+    title: '${functionName}', // 弹窗标题，会自动根据类型拼上新增、编辑、详情关键字
+    width: 700, // 弹窗宽度，默认 600
+    mode: 'modal', // 弹窗模式, modal 或 drawer
+    buttonConfig: ({ isAdd, isEdit, isView }) => ({
+      confirmText: isEdit ? '确认修改' : '确认提交', // 默认是确定
+    }),
+    // 表单配置 Object || ({ isAdd, isEdit, isView, detail }) => Object
+    formConfig: ({ isAdd, isEdit, isView, detail }) => ({
+      labelCol: { span: 8 },
+      wrapperCol: { span: 16 },
+      colSize: 2, // 一行显示几列
+      // 表单字段
+      fields: [
+    #foreach($column in $columns)
+      #set($dictType=$column.dictType)
+      #if(($column.insert || $column.edit) && !$column.pk)
+        {
+          label: '${column.columnComment}',
+          fieldName: '${column.javaField}',
+          type: EControlType.${column.htmlType},
+          required: ${column.required},
+        #if($column.insert && !$column.edit)
+          none: isEdit,
+        #end
+        #if($column.edit && !$column.insert)
+          none: isAdd,
+        #end
+        #if($column.htmlType == "eTable" || $column.htmlType == "eTextarea")
+          singleLine: true,
+          labelCol: { span: 4 },
+          wrapperCol: { span: 20 },
+        #end
+          props: {
+        #if($column.dictType && "" != $column.dictType)
+            dictType: '${column.dictType}',
+        #end
+        #if($column.htmlType == "eDateRange")
+            fieldNames: ['${column.javaField}Start', '${column.javaField}End'],
+        #end
+        #if($column.htmlType == "eNumber")
+            precision: 0,
+            min: 1,
+            max: 100,
+        #end
+        #if($column.htmlType == "eTreeSelect")
+            remote: {
+              url: '/xx/xx',
+              params: {}
+            },
+            fieldNames: {
+              value: 'id',
+              title: 'label',
+              children: 'children'
+            }
+        #end
+        #if($column.htmlType == "eTable")
+            columns: [
+              {
+                title: '字段2',
+                dataIndex: 'field2',
+                type: EControlType.eSelect,
+                props: {
+                  useAll: true,
+                  options: [{id: 1, name: 1}]
+                }
+              }
+            ]
+        #end
+          }
+        },
+      #end
+    #end
+    #if($table.sub)
+    // 子表信息
+        {
+          label: '${subTable.functionName}信息',
+          fieldName: '${subclassName}List',
+          type: EControlType.eTable,
+          props: {
+            columns: [
+            #foreach($column in $subTable.columns)
+              {
                 title: '${column.columnComment}',
                 dataIndex: '${column.javaField}',
-            #if($column.dictType && "" != $column.dictType)
-                dictType: '${column.dictType}',
-            #end
-            #if($column.javaField == "isEnabled")
-                type: 'isEnabled'
-            #end
-            },
-    #end
-#end
-            {
-                title: '操作',
-                actionShowNum: 2, // 展示操作按钮数量，剩余的将收进更多里
-                action: ({ record }) => {
-                    const btns = [
-                        // 预设：edit, detail, delete, toggle
-                        {
-                            name: '详情',
-                            callback: 'detail'
-                        },
-                        {
-                            name: '编辑',
-                            callback: 'edit'
-                        },
-                        {
-                            name: '删除',
-                            callback: 'delete' // 删除操作默认带确认框
-                        },
-                        {
-                            name: record.isEnabled ? '启用' : '禁用',
-                            confirm: true,
-                            callback: 'toggle'
-                        }
-                    ]
-                    return btns
+                type: EControlType.${column.htmlType},
+                props: {
+                #if($column.dictType && "" != $column.dictType)
+                  dictType: '${column.dictType}',
+                #end
+                #if($column.htmlType == "eDateRange")
+                  fieldNames: ['${column.javaField}Start', '${column.javaField}End'],
+                #end
+                #if($column.htmlType == "eNumber")
+                  precision: 0,
+                  min: 1,
+                  max: 100,
+                #end
+                #if($column.htmlType == "eTreeSelect")
+                  remote: {
+                    url: '/xx/xx',
+                    params: {}
+                  },
+                  fieldNames: {
+                    value: 'id',
+                    title: 'label',
+                    children: 'children'
+                  }
+                #end
                 }
-            }
-        ]
-    }))
-    /**
-     * 新增、修改、详情弹窗配置
-     */
-    const modalConfig = computed(() => ({
-        title: '${functionName}', // 弹窗标题，会自动根据类型拼上新增、编辑、详情关键字
-        width: 700, // 弹窗宽度，默认 600
-        mode: 'modal', // 弹窗模式, modal 或 drawer
-        buttonConfig: ({ isAdd, isEdit, isView }) => ({
-            confirmText: isEdit ? '确认修改' : '确认提交', // 默认是确定
-        }),
-        // 表单配置 Object || ({ isAdd, isEdit, isView, detail }) => Object
-        formConfig: ({ isAdd, isEdit, isView, detail }) => ({
-            labelCol: { span: 8 },
-            wrapperCol: { span: 16 },
-            colSize: 2, // 一行显示几列
-            // 表单字段
-            fields: [
-        #foreach($column in $columns)
-            #set($dictType=$column.dictType)
-            #if(($column.insert || $column.edit) && !$column.pk)
-                {
-                    label: '${column.columnComment}',
-                    fieldName: '${column.javaField}',
-                    type: EControlType.${column.htmlType},
-                    required: ${column.required},
-                #if($column.insert && !$column.edit)
-                    none: isEdit,
-                #end
-                #if($column.edit && !$column.insert)
-                    none: isAdd,
-                #end
-                #if($column.htmlType == "eTable" || $column.htmlType == "eTextarea")
-                    singleLine: true,
-                    labelCol: { span: 4 },
-                    wrapperCol: { span: 20 },
-                #end
-                    props: {
-                        #if($column.dictType && "" != $column.dictType)
-                            dictType: '${column.dictType}',
-                        #end
-                        #if($column.htmlType == "eDateRange")
-                            fieldNames: ['${column.javaField}Start', '${column.javaField}End'],
-                        #end
-                        #if($column.htmlType == "eNumber")
-                            precision: 0,
-                            min: 1,
-                            max: 100,
-                        #end
-                        #if($column.htmlType == "eTreeSelect") {
-                            remote: {
-                                url: '/xx/xx',
-                                params: {}
-                            },
-                            fieldNames: {
-                                value: 'id',
-                                title: 'label',
-                                children: 'children'
-                            }
-                        }
-                        #end
-                        #if($column.htmlType == "eTable")
-                            columns: [
-                                {
-                                    title: '字段2',
-                                    dataIndex: 'field2',
-                                    type: EControlType.eSelect,
-                                    props: {
-                                        useAll: true,
-                                        options: [{id: 1, name: 1}]
-                                    }
-                                }
-                            ]
-                        #end
-                    }
-                },
+              }
             #end
-        #end
-        // 子表信息
-        #if($table.sub)
-                {
-                    label: '${subTable.functionName}信息',
-                    fieldName: '${subclassName}List',
-                    type: EControlType.eTable,
-                    props: {
-                        columns: [
-                        #foreach($column in $subTable.columns)
-                            {
-                                title: '${column.columnComment}',
-                                dataIndex: '${column.javaField}',
-                                type: EControlType.${column.htmlType},
-                                props: {
-                                #if($column.dictType && "" != $column.dictType)
-                                    dictType: '${column.dictType}',
-                                #end
-                                #if($column.htmlType == "eDateRange")
-                                    fieldNames: ['${column.javaField}Start', '${column.javaField}End'],
-                                #end
-                                #if($column.htmlType == "eNumber")
-                                    precision: 0,
-                                    min: 1,
-                                    max: 100,
-                                #end
-                                #if($column.htmlType == "eTreeSelect") {
-                                    remote: {
-                                        url: '/xx/xx',
-                                        params: {}
-                                    },
-                                    fieldNames: {
-                                        value: 'id',
-                                        title: 'label',
-                                        children: 'children'
-                                    }
-                                }
-                                #end
-                                }
-                            }
-                        #end
-                        ]
-                    }
-                }
-        #end
             ]
-        })
-    }))
+          }
+        }
+    #end
+      ]
+    })
+  }))
 
-    /**
-     * 查询前修改查询参数
-     * @param {Object} searchParams 查询参数
-     */
-    function beforeSearch (searchParams) {
-        return searchParams
-    }
+  /**
+   * 查询前修改查询参数
+   * @param {Object} searchParams 查询参数
+   */
+  function beforeSearch (searchParams) {
+    return searchParams
+  }
 
-    /**
-     * 查询后修改查询结果
-     * @param {Array} list 查询结果列表
-     */
-    function afterSearch (list) {
+  /**
+   * 查询后修改查询结果
+   * @param {Array} list 查询结果列表
+   */
+  function afterSearch (list) {
 #if($tplCategory == "tree")
-        const tree = listToTree(list, 0, '${pkColumn.javaField}')
-        return tree
+    const tree = listToTree(list, 0, '${pkColumn.javaField}')
+    return tree
 #end
 #if($tplCategory == "crud")
-        return list
+    return list
 #end
-    }
+  }
 
-    /**
-     * 提交表单数据前处理
-     * @param {Object} submitData 提交的数据
-     * @param {Object} param 其他参数
-     */
-    function beforeSubmit (submitData, { isAdd, isEdit, isView, detail }) {
-        return submitData
-    }
+  /**
+   * 提交表单数据前处理
+   * @param {Object} submitData 提交的数据
+   * @param {Object} param 其他参数
+   */
+  function beforeSubmit (submitData, { isAdd, isEdit, isView, detail }) {
+    return submitData
+  }
 
-    /**
-     * 弹窗(新增、修改、详情弹窗)后执行
-     * @param {Object} param 其他参数
-     */
-    function afterOpenModal ({ isAdd, isEdit, isView, options }) {
-    }
+  /**
+   * 弹窗(新增、修改、详情弹窗)后执行
+   * @param {Object} param 其他参数
+   */
+  function afterOpenModal ({ isAdd, isEdit, isView, options }) {
+  }
 
-    /**
-     * 编辑、详情时，对详情数据修改
-     * @param {Object} detail 详情数据
-     * @param {Object} param 其他参数
-     */
-    function transformDetail (detail, { isEdit, isView }) {
-        return detail
-    }
+  /**
+   * 编辑、详情时，对详情数据修改
+   * @param {Object} detail 详情数据
+   * @param {Object} param 其他参数
+   */
+  function transformDetail (detail, { isEdit, isView }) {
+    return detail
+  }
 </script>
 
 <style lang="scss" scoped>
