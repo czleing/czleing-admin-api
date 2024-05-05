@@ -109,7 +109,7 @@ public class GenTableColumn extends BaseEntity {
     private String queryType;
 
     /**
-     * 显示类型（input文本框、textarea文本域、select下拉框、checkbox复选框、radio单选框、datetime日期控件、image图片上传控件、upload文件上传控件、editor富文本控件）
+     * 显示类型，对应前端的控件类型
      */
     private String htmlType;
 

@@ -1,7 +1,7 @@
-package com.ruoyi.common.encrypt.encryptor;
+package com.admin.common.encrypt.encryptor;
 
-import com.ruoyi.common.encrypt.EncryptContext;
-import com.ruoyi.common.encrypt.IEncryptor;
+import com.admin.common.encrypt.EncryptContext;
+import com.admin.common.encrypt.IEncryptor;
 
 /**
  * 所有加密执行者的基类

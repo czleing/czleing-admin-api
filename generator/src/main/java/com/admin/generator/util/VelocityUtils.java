@@ -153,13 +153,7 @@ public class VelocityUtils {
         }
         if (Integer.valueOf(1).equals(table.getGenPage())) {
 //            templates.add("vm/js/api.js.vm");
-            if (GenConstants.TPL_CRUD.equals(tplCategory)) {
-                templates.add("vm/vue/index.vue.vm");
-            } else if (GenConstants.TPL_TREE.equals(tplCategory)) {
-                templates.add("vm/vue/index-tree.vue.vm");
-            } else if (GenConstants.TPL_SUB.equals(tplCategory)) {
-                templates.add("vm/vue/index.vue.vm");
-            }
+            templates.add("vm/vue/index.vue.vm");
         }
         if (GenConstants.TPL_SUB.equals(tplCategory)) {
             templates.add("vm/java/sub-domain.java.vm");
@@ -200,9 +194,7 @@ public class VelocityUtils {
         } else if (template.contains("mapper.java.vm")) {
             fileName = StringUtils.format("{}/mapper/{}Mapper.java", javaPath, className);
         } else if (template.contains("service.java.vm")) {
-            fileName = StringUtils.format("{}/service/I{}Service.java", javaPath, className);
-        } else if (template.contains("service.java.vm")) {
-            fileName = StringUtils.format("{}/service/impl/{}ServiceImpl.java", javaPath, className);
+            fileName = StringUtils.format("{}/service/impl/{}Service.java", javaPath, className);
         } else if (template.contains("controller.java.vm")) {
             fileName = StringUtils.format("{}/controller/{}Controller.java", javaPath, className);
         } else if (template.contains("mapper.xml.vm")) {

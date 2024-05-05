@@ -148,9 +148,12 @@ public class GenTableServiceImpl implements IGenTableService {
         genTable.setPackageName(GenConfig.getPackageName());
         int row = baseMapper.updateById(genTable);
         if (row > 0) {
-            for (GenTableColumn cenTableColumn : genTable.getColumns()) {
-                genTableColumnMapper.updateById(cenTableColumn);
-            }
+            // 改成批量更新
+            genTableColumnMapper.updateBatchById(genTable.getColumns());
+            // 一条一条更新太慢
+//            for (GenTableColumn cenTableColumn : genTable.getColumns()) {
+//                genTableColumnMapper.updateById(cenTableColumn);
+//            }
         }
     }
 

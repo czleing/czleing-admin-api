@@ -104,52 +104,78 @@ public interface GenConstants {
     /**
      * 文本框
      */
-    String HTML_INPUT = "input";
+    String HTML_INPUT = "eInput";
+
+    /**
+     * 数字框
+     */
+    String HTML_NUMBER = "eNumber";
 
     /**
      * 文本域
      */
-    String HTML_TEXTAREA = "textarea";
-
-    /**
-     * 下拉框
-     */
-    String HTML_SELECT = "select";
-
-    /**
-     * 开关
-     */
-    String HTML_SWITCH = "switch";
+    String HTML_TEXTAREA = "eTextarea";
 
     /**
      * 单选框
      */
-    String HTML_RADIO = "radio";
+    String HTML_RADIO = "eRadio";
 
     /**
      * 复选框
      */
-    String HTML_CHECKBOX = "checkbox";
+    String HTML_CHECKBOX = "eCheckbox";
+
+    /**
+     * 下拉框
+     */
+    String HTML_SELECT = "eSelect";
 
     /**
      * 日期控件
      */
-    String HTML_DATETIME = "datetime";
+    String HTML_DATE = "eDate";
+
+    /**
+     * 日期范围控件
+     */
+    String HTML_DATE_RANGE = "eDateRange";
+
+    /**
+     * 开关
+     */
+    String HTML_SWITCH = "eSwitch";
+
 
     /**
      * 图片上传控件
      */
-    String HTML_IMAGE_UPLOAD = "imageUpload";
+    String HTML_IMAGE_UPLOAD = "eImageUpload";
 
     /**
      * 文件上传控件
      */
-    String HTML_FILE_UPLOAD = "fileUpload";
+    String HTML_FILE_UPLOAD = "eFileUpload";
 
     /**
      * 富文本控件
      */
-    String HTML_EDITOR = "editor";
+    String HTML_EDITOR = "eEditor";
+
+    /**
+     * 树形选择
+     */
+    String HTML_TREE_SELECT = "eTreeSelect";
+
+    /**
+     * 动态表格
+     */
+    String HTML_TABLE = "eTable";
+
+    /**
+     * 自定义控件
+     */
+    String HTML_CUSTOM = "eCustom";
 
     /**
      * 字符串类型
