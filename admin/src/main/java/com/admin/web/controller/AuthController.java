@@ -1,18 +1,16 @@
-package com.admin.web.controller.system;
+package com.admin.web.controller;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import com.admin.common.constant.Constants;
 import com.admin.common.core.domain.R;
 import com.admin.common.core.domain.entity.SysMenu;
 import com.admin.common.core.domain.entity.SysUser;
-import com.admin.common.core.domain.model.EmailLoginBody;
-import com.admin.common.core.domain.model.LoginBody;
-import com.admin.common.core.domain.model.LoginUser;
-import com.admin.common.core.domain.model.SmsLoginBody;
+import com.admin.common.core.domain.model.*;
 import com.admin.common.helper.LoginHelper;
+import com.admin.system.service.ISysConfigService;
 import com.admin.system.service.ISysMenuService;
 import com.admin.system.service.ISysUserService;
-import com.admin.system.service.SysLoginService;
+import com.admin.system.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,11 +31,25 @@ import java.util.Map;
 @Validated
 @RequiredArgsConstructor
 @RestController
-public class SysLoginController {
+public class AuthController {
 
-    private final SysLoginService loginService;
+    private final AuthService loginService;
     private final ISysMenuService menuService;
     private final ISysUserService userService;
+    private final ISysConfigService configService;
+
+    /**
+     * 注册
+     */
+    @SaIgnore
+    @PostMapping("/register")
+    public R<Void> register(@Validated @RequestBody RegisterBody user) {
+        if (!("true".equals(configService.selectConfigByKey("sys.account.registerUser")))) {
+            return R.fail("当前系统没有开启注册功能！");
+        }
+        loginService.register(user);
+        return R.ok();
+    }
 
     /**
      * 登录方法

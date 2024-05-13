@@ -1,4 +1,4 @@
-package com.admin.web.controller.monitor;
+package com.admin.system.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.admin.common.annotation.Log;
@@ -10,8 +10,8 @@ import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
 import com.admin.common.utils.poi.ExcelUtil;
 import com.admin.common.utils.redis.RedisUtils;
-import com.admin.system.domain.SysLogininfor;
-import com.admin.system.service.ISysLogininforService;
+import com.admin.system.domain.SysLoginLog;
+import com.admin.system.service.ISysLoginLogService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -27,17 +27,17 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/monitor/logininfor")
-public class SysLogininforController extends BaseController {
+@RequestMapping("/monitor/loginlog")
+public class SysLoginlogController extends BaseController {
 
-    private final ISysLogininforService logininforService;
+    private final ISysLoginLogService logininforService;
 
     /**
      * 获取系统访问记录列表
      */
     @SaCheckPermission("monitor:logininfor:list")
     @GetMapping("/list")
-    public TableDataInfo<SysLogininfor> list(SysLogininfor logininfor, PageQuery pageQuery) {
+    public TableDataInfo<SysLoginLog> list(SysLoginLog logininfor, PageQuery pageQuery) {
         return logininforService.selectPageLogininforList(logininfor, pageQuery);
     }
 
@@ -47,9 +47,9 @@ public class SysLogininforController extends BaseController {
     @Log(title = "登录日志", businessType = BusinessType.EXPORT)
     @SaCheckPermission("monitor:logininfor:export")
     @PostMapping("/export")
-    public void export(SysLogininfor logininfor, HttpServletResponse response) {
-        List<SysLogininfor> list = logininforService.selectLogininforList(logininfor);
-        ExcelUtil.exportExcel(list, "登录日志", SysLogininfor.class, response);
+    public void export(SysLoginLog logininfor, HttpServletResponse response) {
+        List<SysLoginLog> list = logininforService.selectLogininforList(logininfor);
+        ExcelUtil.exportExcel(list, "登录日志", SysLoginLog.class, response);
     }
 
     /**

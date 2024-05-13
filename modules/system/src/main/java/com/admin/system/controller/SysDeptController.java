@@ -1,4 +1,4 @@
-package com.admin.web.controller.system;
+package com.admin.system.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.hutool.core.convert.Convert;

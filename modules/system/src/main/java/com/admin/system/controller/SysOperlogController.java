@@ -1,4 +1,4 @@
-package com.admin.web.controller.monitor;
+package com.admin.system.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.admin.common.annotation.Log;

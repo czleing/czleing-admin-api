@@ -1,4 +1,4 @@
-package com.admin.web.controller.system;
+package com.admin.web.controller;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import com.admin.common.config.RuoYiConfig;
@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RequiredArgsConstructor
 @RestController
-public class SysIndexController {
+public class IndexController {
 
     /**
      * 系统基础配置

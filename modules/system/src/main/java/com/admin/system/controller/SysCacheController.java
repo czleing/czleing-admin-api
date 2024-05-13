@@ -1,4 +1,4 @@
-package com.admin.web.controller.monitor;
+package com.admin.system.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.hutool.core.collection.CollUtil;
@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/monitor/cache")
-public class CacheController {
+public class SysCacheController {
 
     private final RedissonConnectionFactory connectionFactory;
 

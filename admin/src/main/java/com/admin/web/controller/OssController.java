@@ -1,4 +1,4 @@
-package com.admin.web.controller.common;
+package com.admin.web.controller;
 
 
 import cn.dev33.satoken.annotation.SaIgnore;
