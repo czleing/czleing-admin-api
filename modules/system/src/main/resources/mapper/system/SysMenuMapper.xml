@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
-        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.admin.system.mapper.SysMenuMapper">
 
-    <resultMap type="SysMenu" id="SysMenuResult">
+    <resultMap type="com.admin.common.core.domain.entity.SysMenu" id="SysMenuResult">
         <id property="menuId" column="menu_id"/>
         <result property="menuName" column="menu_name"/>
         <result property="parentName" column="parent_name"/>
@@ -28,7 +26,7 @@
         <result property="remark" column="remark"/>
     </resultMap>
 
-    <select id="selectMenuListByUserId" parameterType="SysMenu" resultMap="SysMenuResult">
+    <select id="selectMenuListByUserId" parameterType="com.admin.common.core.domain.entity.SysMenu" resultMap="SysMenuResult">
         select distinct m.menu_id, m.parent_id, m.menu_name, m.path, m.component, m.query_param, m.is_hidden, m.is_enabled,
         m.need_login, m.permission, m.is_frame, m.is_cache, m.menu_type, m.icon, m.sort, m.create_time
         from sys_menu m
@@ -62,9 +60,9 @@
         left join sys_role ro on sur.role_id = ro.role_id
         left join sys_user u on sur.user_id = u.user_id
         where u.user_id = #{userId}
-            and m.menu_type in ('M', 'C')
-            and m.is_enabled = 1
-            and ro.status = '0'
+        and m.menu_type in ('M', 'C')
+        and m.is_enabled = 1
+        and ro.status = '0'
         order by m.parent_id, m.sort
     </select>
 
@@ -74,8 +72,11 @@
         left join sys_role_menu rm on m.menu_id = rm.menu_id
         where rm.role_id = #{roleId}
         <if test="menuCheckStrictly">
-            and m.menu_id not in (select m.parent_id from sys_menu m inner join sys_role_menu rm on m.menu_id =
-            rm.menu_id and rm.role_id = #{roleId})
+            and m.menu_id not in (
+                select m.parent_id
+                from sys_menu m
+                inner join sys_role_menu rm on m.menu_id = rm.menu_id and rm.role_id = #{roleId}
+            )
         </if>
         order by m.parent_id, m.sort
     </select>
@@ -83,25 +84,25 @@
     <select id="selectMenuPerms" resultType="String">
         select distinct m.permission
         from sys_menu m
-                 left join sys_role_menu rm on m.menu_id = rm.menu_id
-                 left join sys_user_role sur on rm.role_id = sur.role_id
+        left join sys_role_menu rm on m.menu_id = rm.menu_id
+        left join sys_user_role sur on rm.role_id = sur.role_id
     </select>
 
     <select id="selectMenuPermsByUserId" parameterType="Long" resultType="String">
         select distinct m.permission
         from sys_menu m
-                 left join sys_role_menu rm on m.menu_id = rm.menu_id
-                 left join sys_user_role sur on rm.role_id = sur.role_id
-                 left join sys_role r on r.role_id = sur.role_id
+        left join sys_role_menu rm on m.menu_id = rm.menu_id
+        left join sys_user_role sur on rm.role_id = sur.role_id
+        left join sys_role r on r.role_id = sur.role_id
         where m.is_enabled = 1
-          and r.status = '0'
-          and sur.user_id = #{userId}
+        and r.status = '0'
+        and sur.user_id = #{userId}
     </select>
 
     <select id="selectMenuPermsByRoleId" parameterType="Long" resultType="String">
         select distinct m.permission
         from sys_menu m
-                 left join sys_role_menu rm on m.menu_id = rm.menu_id
+        left join sys_role_menu rm on m.menu_id = rm.menu_id
         where m.is_enabled = 1 and rm.role_id = #{roleId}
     </select>
 
