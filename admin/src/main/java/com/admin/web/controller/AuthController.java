@@ -7,10 +7,10 @@ import com.admin.common.core.domain.entity.SysMenu;
 import com.admin.common.core.domain.entity.SysUser;
 import com.admin.common.core.domain.model.*;
 import com.admin.common.helper.LoginHelper;
-import com.admin.modules.system.service.ISysConfigService;
-import com.admin.modules.system.service.ISysMenuService;
-import com.admin.modules.system.service.ISysUserService;
-import com.admin.modules.system.service.AuthService;
+import com.admin.system.service.SysConfigService;
+import com.admin.system.service.SysMenuService;
+import com.admin.system.service.SysUserService;
+import com.admin.system.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,9 +34,9 @@ import java.util.Map;
 public class AuthController {
 
     private final AuthService loginService;
-    private final ISysMenuService menuService;
-    private final ISysUserService userService;
-    private final ISysConfigService configService;
+    private final SysMenuService menuService;
+    private final SysUserService userService;
+    private final SysConfigService configService;
 
     /**
      * 注册

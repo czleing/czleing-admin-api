@@ -281,7 +281,8 @@
     <modules>
         <module>admin</module>
         <module>common</module>
-        <module>modules</module>
+        <module>demo</module>
+        <module>generator</module>
     </modules>
 
     <build>

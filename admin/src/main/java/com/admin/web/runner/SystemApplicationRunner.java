@@ -1,9 +1,9 @@
 package com.admin.web.runner;
 
 import com.admin.common.config.RuoYiConfig;
-import com.admin.modules.system.service.ISysConfigService;
-import com.admin.modules.system.service.ISysDictTypeService;
-import com.admin.modules.system.service.ISysOssConfigService;
+import com.admin.system.service.SysConfigService;
+import com.admin.system.service.SysDictTypeService;
+import com.admin.system.service.SysOssConfigService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
@@ -21,9 +21,9 @@ import org.springframework.stereotype.Component;
 public class SystemApplicationRunner implements ApplicationRunner {
 
     private final RuoYiConfig ruoyiConfig;
-    private final ISysConfigService configService;
-    private final ISysDictTypeService dictTypeService;
-    private final ISysOssConfigService ossConfigService;
+    private final SysConfigService configService;
+    private final SysDictTypeService dictTypeService;
+    private final SysOssConfigService ossConfigService;
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
