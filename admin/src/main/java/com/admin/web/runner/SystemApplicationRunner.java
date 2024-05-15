@@ -1,9 +1,9 @@
 package com.admin.web.runner;
 
 import com.admin.common.config.RuoYiConfig;
-import com.admin.system.service.ISysConfigService;
-import com.admin.system.service.ISysDictTypeService;
-import com.admin.system.service.ISysOssConfigService;
+import com.admin.modules.system.service.ISysConfigService;
+import com.admin.modules.system.service.ISysDictTypeService;
+import com.admin.modules.system.service.ISysOssConfigService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;

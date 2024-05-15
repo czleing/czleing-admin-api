@@ -218,7 +218,7 @@ springdoc:
     - group: 1.系统入口
       packages-to-scan: com.admin.web
     - group: 2.系统模块
-      packages-to-scan: com.admin.system
+      packages-to-scan: com.admin.modules
     - group: 3.代码生成模块
       packages-to-scan: com.admin.generator
     - group: 4.演示模块

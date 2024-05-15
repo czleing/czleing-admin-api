@@ -16,7 +16,7 @@ import com.admin.common.utils.email.MailUtils;
 import com.admin.common.utils.redis.RedisUtils;
 import com.admin.common.utils.reflect.ReflectUtils;
 import com.admin.common.utils.spring.SpringUtils;
-import com.admin.system.service.ISysConfigService;
+import com.admin.modules.system.service.ISysConfigService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.dromara.sms4j.api.SmsBlend;

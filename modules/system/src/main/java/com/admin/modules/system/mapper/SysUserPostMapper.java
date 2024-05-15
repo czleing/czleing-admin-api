@@ -1,0 +1,13 @@
+package com.admin.modules.system.mapper;
+
+import com.admin.common.core.mapper.BaseMapperPlus;
+import com.admin.modules.system.domain.SysUserPost;
+
+/**
+ * 用户与岗位关联表 数据层
+ *
+ * @author Lion Li
+ */
+public interface SysUserPostMapper extends BaseMapperPlus<SysUserPostMapper, SysUserPost, SysUserPost> {
+
+}
