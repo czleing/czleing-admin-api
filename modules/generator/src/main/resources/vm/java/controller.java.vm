@@ -1,4 +1,4 @@
-package com.admin.web.controller.${moduleName};
+package com.admin.modules.${moduleName}.controller;
 
 import java.util.List;
 import java.util.Arrays;
