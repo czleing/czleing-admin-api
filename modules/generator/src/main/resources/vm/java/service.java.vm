@@ -1,4 +1,4 @@
-package ${packageName}.service;
+package ${packageName}.${moduleName}.service;
 
 import cn.hutool.core.bean.BeanUtil;
     #if($table.crud || $table.sub)
@@ -10,10 +10,10 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import ${packageName}.domain.bo.${ClassName}Bo;
-import ${packageName}.domain.vo.${ClassName}Vo;
-import ${packageName}.domain.${ClassName};
-import ${packageName}.mapper.${ClassName}Mapper;
+import ${packageName}.${moduleName}.domain.bo.${ClassName}Bo;
+import ${packageName}.${moduleName}.domain.vo.${ClassName}Vo;
+import ${packageName}.${moduleName}.domain.${ClassName};
+import ${packageName}.${moduleName}.mapper.${ClassName}Mapper;
 import com.admin.common.utils.StringUtils;
 
 import java.util.List;

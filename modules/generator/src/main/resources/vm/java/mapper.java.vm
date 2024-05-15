@@ -1,7 +1,7 @@
-package ${packageName}.mapper;
+package ${packageName}.${moduleName}.mapper;
 
-import ${packageName}.domain.${ClassName};
-import ${packageName}.domain.vo.${ClassName}Vo;
+import ${packageName}.${moduleName}.domain.${ClassName};
+import ${packageName}.${moduleName}.domain.vo.${ClassName}Vo;
 import com.admin.common.core.mapper.BaseMapperPlus;
 
 /**

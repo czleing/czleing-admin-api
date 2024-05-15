@@ -1,4 +1,4 @@
-package ${packageName}.domain.vo;
+package ${packageName}.${moduleName}.domain.vo;
 
 #foreach ($import in $importList)
 import ${import};

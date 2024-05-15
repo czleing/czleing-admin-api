@@ -1,4 +1,4 @@
-package ${packageName}.domain.bo;
+package ${packageName}.${moduleName}.domain.bo;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;

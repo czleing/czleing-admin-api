@@ -1,4 +1,4 @@
-package ${packageName}.domain;
+package ${packageName}.${moduleName}.domain;
 
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
