@@ -1,4 +1,4 @@
-package com.admin.system.service;
+package com.admin.auth.service;
 
 import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.secure.BCrypt;
@@ -8,6 +8,9 @@ import cn.hutool.core.util.ObjectUtil;
 import com.admin.common.core.domain.model.RegisterBody;
 import com.admin.common.enums.UserType;
 import com.admin.system.mapper.SysUserMapper;
+import com.admin.system.service.SysConfigService;
+import com.admin.system.service.SysPermissionService;
+import com.admin.system.service.SysUserService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.admin.common.constant.CacheConstants;
 import com.admin.common.constant.Constants;

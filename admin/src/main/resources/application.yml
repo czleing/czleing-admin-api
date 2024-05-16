@@ -215,13 +215,11 @@ springdoc:
     persistAuthorization: true
   #这里定义了两个分组，可定义多个，也可以不定义
   group-configs:
-    - group: 1.系统入口
-      packages-to-scan: com.admin.web
-    - group: 2.系统模块
-      packages-to-scan: com.admin.modules
-    - group: 3.代码生成模块
+    - group: 1.系统模块
+      packages-to-scan: com.admin
+    - group: 2.代码生成模块
       packages-to-scan: com.admin.generator
-    - group: 4.演示模块
+    - group: 3.演示模块
       packages-to-scan: com.admin.demo
 
 # 防止XSS攻击

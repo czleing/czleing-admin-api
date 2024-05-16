@@ -1,4 +1,4 @@
-package com.admin.web.controller;
+package com.admin.common.controller;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import com.admin.common.config.RuoYiConfig;

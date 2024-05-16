@@ -38,11 +38,6 @@
 
         <dependency>
             <groupId>com.admin</groupId>
-            <artifactId>system</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.admin</groupId>
             <artifactId>generator</artifactId>
         </dependency>
 

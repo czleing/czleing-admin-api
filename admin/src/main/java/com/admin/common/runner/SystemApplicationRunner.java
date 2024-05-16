@@ -1,4 +1,4 @@
-package com.admin.web.runner;
+package com.admin.common.runner;
 
 import com.admin.common.config.RuoYiConfig;
 import com.admin.system.service.SysConfigService;

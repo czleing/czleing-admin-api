@@ -1,4 +1,4 @@
-package com.admin.web.listener;
+package com.admin.common.listener;
 
 import cn.dev33.satoken.config.SaTokenConfig;
 import cn.dev33.satoken.listener.SaTokenListener;

@@ -1,4 +1,4 @@
-package com.admin.web.controller;
+package com.admin.auth.controller;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import com.admin.common.constant.Constants;
@@ -10,7 +10,7 @@ import com.admin.common.helper.LoginHelper;
 import com.admin.system.service.SysConfigService;
 import com.admin.system.service.SysMenuService;
 import com.admin.system.service.SysUserService;
-import com.admin.system.service.AuthService;
+import com.admin.auth.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
