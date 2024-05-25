@@ -448,6 +448,7 @@ public class SysUserService implements UserService {
         userPostMapper.delete(new LambdaQueryWrapper<SysUserPost>().in(SysUserPost::getUserId, ids));
         return baseMapper.deleteBatchIds(ids);
     }
+
     public int toggle(SysUser user) {
         if (user == null || user.getUserId() == null) {
             throw new ServiceException("用户id不能为空");
@@ -462,6 +463,7 @@ public class SysUserService implements UserService {
         return baseMapper.updateById(update);
     }
 
+    @Override
     @Cacheable(cacheNames = CacheNames.SYS_USER_NAME, key = "#userId")
     public String selectUserNameById(Long userId) {
         SysUser sysUser = baseMapper.selectOne(new LambdaQueryWrapper<SysUser>()
@@ -469,6 +471,7 @@ public class SysUserService implements UserService {
         return ObjectUtil.isNull(sysUser) ? null : sysUser.getUserName();
     }
 
+    @Override
     @Cacheable(cacheNames = CacheNames.SYS_NICK_NAME, key = "#userId")
     public String selectNickNameById(Long userId) {
         SysUser sysUser = baseMapper.selectOne(new LambdaQueryWrapper<SysUser>()

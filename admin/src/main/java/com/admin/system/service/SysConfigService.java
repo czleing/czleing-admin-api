@@ -205,6 +205,7 @@ public class SysConfigService implements ConfigService {
      * @param configKey 参数 key
      * @return 参数值
      */
+    @Override
     public String getConfigValue(String configKey) {
         return SpringUtils.getAopProxy(this).selectConfigByKey(configKey);
     }

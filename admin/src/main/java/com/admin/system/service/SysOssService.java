@@ -59,6 +59,8 @@ public class SysOssService implements OssService {
         }
         return list;
     }
+
+    @Override
     public String selectUrlByIds(String ossIds) {
         List<String> list = new ArrayList<>();
         for (Long id : StringUtils.splitTo(ossIds, Convert::toLong)) {
