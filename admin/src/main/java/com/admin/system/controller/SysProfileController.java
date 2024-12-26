@@ -40,7 +40,7 @@ public class SysProfileController extends BaseController {
     /**
      * 个人信息
      */
-    @GetMapping
+    @PostMapping("/info")
     public R<Map<String, Object>> profile() {
         SysUser user = userService.selectUserById(getUserId());
         Map<String, Object> ajax = new HashMap<>();
@@ -54,7 +54,7 @@ public class SysProfileController extends BaseController {
      * 修改用户
      */
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
-    @PutMapping
+    @PostMapping("/update")
     public R<Void> updateProfile(@RequestBody SysUser user) {
         if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(user)) {
             return R.fail("修改用户'" + user.getUserName() + "'失败，手机号码已存在");
@@ -65,7 +65,6 @@ public class SysProfileController extends BaseController {
         user.setUserId(getUserId());
         user.setUserName(null);
         user.setPassword(null);
-        user.setAvatar(null);
         user.setDeptId(null);
         if (userService.updateUserProfile(user) > 0) {
             return R.ok();
@@ -74,14 +73,15 @@ public class SysProfileController extends BaseController {
     }
 
     /**
-     * 重置密码
+     * 修改我的密码
      *
-     * @param newPassword 旧密码
-     * @param oldPassword 新密码
+     * { newPassword, oldPassword }
      */
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
-    @PutMapping("/updatePwd")
-    public R<Void> updatePwd(String oldPassword, String newPassword) {
+    @PostMapping("/updatePassword")
+    public R<Void> updatePwd(@RequestBody Map<String, String> requestBody) {
+        String newPassword = requestBody.get("newPassword");
+        String oldPassword = requestBody.get("oldPassword");
         SysUser user = userService.selectUserById(LoginHelper.getUserId());
         String userName = user.getUserName();
         String password = user.getPassword();
