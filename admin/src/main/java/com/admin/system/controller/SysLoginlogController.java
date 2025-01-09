@@ -27,7 +27,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/loginlog")
+@RequestMapping("/system/log/login-log")
 public class SysLoginlogController extends BaseController {
 
     private final SysLoginLogService logininforService;
@@ -36,7 +36,7 @@ public class SysLoginlogController extends BaseController {
      * 获取系统访问记录列表
      */
     @SaCheckPermission("system:loginlog:list")
-    @GetMapping("/list")
+    @PostMapping("/list")
     public TableDataInfo<SysLoginLog> list(@RequestBody SysLoginLog logininfor, @RequestBody PageQuery pageQuery) {
         return logininforService.selectPageLogininforList(logininfor, pageQuery);
     }
