@@ -27,7 +27,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/monitor/loginlog")
+@RequestMapping("/system/loginlog")
 public class SysLoginlogController extends BaseController {
 
     private final SysLoginLogService logininforService;
@@ -35,9 +35,9 @@ public class SysLoginlogController extends BaseController {
     /**
      * 获取系统访问记录列表
      */
-    @SaCheckPermission("monitor:logininfor:list")
+    @SaCheckPermission("system:loginlog:list")
     @GetMapping("/list")
-    public TableDataInfo<SysLoginLog> list(SysLoginLog logininfor, PageQuery pageQuery) {
+    public TableDataInfo<SysLoginLog> list(@RequestBody SysLoginLog logininfor, @RequestBody PageQuery pageQuery) {
         return logininforService.selectPageLogininforList(logininfor, pageQuery);
     }
 
@@ -45,38 +45,38 @@ public class SysLoginlogController extends BaseController {
      * 导出系统访问记录列表
      */
     @Log(title = "登录日志", businessType = BusinessType.EXPORT)
-    @SaCheckPermission("monitor:logininfor:export")
+    @SaCheckPermission("system:loginlog:export")
     @PostMapping("/export")
-    public void export(SysLoginLog logininfor, HttpServletResponse response) {
+    public void export(@RequestBody SysLoginLog logininfor, HttpServletResponse response) {
         List<SysLoginLog> list = logininforService.selectLogininforList(logininfor);
         ExcelUtil.exportExcel(list, "登录日志", SysLoginLog.class, response);
     }
 
     /**
      * 批量删除登录日志
-     * @param infoIds 日志ids
+     * @param ids 日志ids
      */
-    @SaCheckPermission("monitor:logininfor:delete")
+    @SaCheckPermission("system:loginlog:delete")
     @Log(title = "登录日志", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{infoIds}")
-    public R<Void> remove(@PathVariable Long[] infoIds) {
-        return toAjax(logininforService.deleteLogininforByIds(infoIds));
+    @PostMapping("/delete/{ids}")
+    public R<Void> remove(@PathVariable Long[] ids) {
+        return toAjax(logininforService.deleteLogininforByIds(ids));
     }
 
     /**
      * 清理系统访问记录
      */
-    @SaCheckPermission("monitor:logininfor:delete")
+    @SaCheckPermission("system:loginlog:delete")
     @Log(title = "登录日志", businessType = BusinessType.CLEAN)
-    @DeleteMapping("/clean")
+    @PostMapping("/clean")
     public R<Void> clean() {
         logininforService.cleanLogininfor();
         return R.ok();
     }
 
-    @SaCheckPermission("monitor:logininfor:unlock")
+    @SaCheckPermission("system:loginlog:unlock")
     @Log(title = "账户解锁", businessType = BusinessType.OTHER)
-    @GetMapping("/unlock/{userName}")
+    @PostMapping("/unlock/{userName}")
     public R<Void> unlock(@PathVariable("userName") String userName) {
         String loginName = CacheConstants.PWD_ERR_CNT_KEY + userName;
         if (RedisUtils.hasKey(loginName)) {

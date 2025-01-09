@@ -25,7 +25,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/monitor/operlog")
+@RequestMapping("/system/operlog")
 public class SysOperlogController extends BaseController {
 
     private final SysOperLogService operLogService;
@@ -33,9 +33,9 @@ public class SysOperlogController extends BaseController {
     /**
      * 获取操作日志记录列表
      */
-    @SaCheckPermission("monitor:operlog:list")
-    @GetMapping("/list")
-    public TableDataInfo<SysOperLog> list(SysOperLog operLog, PageQuery pageQuery) {
+    @SaCheckPermission("system:operlog:list")
+    @PostMapping("/list")
+    public TableDataInfo<SysOperLog> list(@RequestBody SysOperLog operLog, @RequestBody PageQuery pageQuery) {
         return operLogService.selectPageOperLogList(operLog, pageQuery);
     }
 
@@ -43,30 +43,30 @@ public class SysOperlogController extends BaseController {
      * 导出操作日志记录列表
      */
     @Log(title = "操作日志", businessType = BusinessType.EXPORT)
-    @SaCheckPermission("monitor:operlog:export")
+    @SaCheckPermission("system:operlog:export")
     @PostMapping("/export")
-    public void export(SysOperLog operLog, HttpServletResponse response) {
+    public void export(@RequestBody SysOperLog operLog, HttpServletResponse response) {
         List<SysOperLog> list = operLogService.selectOperLogList(operLog);
         ExcelUtil.exportExcel(list, "操作日志", SysOperLog.class, response);
     }
 
     /**
      * 批量删除操作日志记录
-     * @param operIds 日志ids
+     * @param ids 日志ids
      */
     @Log(title = "操作日志", businessType = BusinessType.DELETE)
-    @SaCheckPermission("monitor:operlog:delete")
-    @DeleteMapping("/{operIds}")
-    public R<Void> remove(@PathVariable Long[] operIds) {
-        return toAjax(operLogService.deleteOperLogByIds(operIds));
+    @SaCheckPermission("system:operlog:delete")
+    @PostMapping("/delete/{ids}")
+    public R<Void> remove(@PathVariable Long[] ids) {
+        return toAjax(operLogService.deleteOperLogByIds(ids));
     }
 
     /**
      * 清理操作日志记录
      */
     @Log(title = "操作日志", businessType = BusinessType.CLEAN)
-    @SaCheckPermission("monitor:operlog:delete")
-    @DeleteMapping("/clean")
+    @SaCheckPermission("system:operlog:delete")
+    @PostMapping("/clean")
     public R<Void> clean() {
         operLogService.cleanOperLog();
         return R.ok();
