@@ -52,6 +52,37 @@
 #end
     ]
   }
+
+  /** 自定义工具栏按钮配置 */
+  const toolsConfig = {
+      // addBtnText: '新增',
+      // backBtnText: '返回',
+      // otherToolsBtns: [
+      //     {
+      //         name: '自定义按钮',
+      //         permission: 'system:user:diy',
+      //         props: {
+      //             type: 'link',
+      //             icon: 'EditOutlined',
+      //             disabled: ({ selectedIds, selectedObjs, pagination }) => selectedObjs.some(item => item.status === 1),
+      //             onClick ({ selectedIds, selectedObjs, pagination }) {
+      //                 // console.log('我被点击了')
+      //                 // Modal.confirm({
+      //                 //   title: '温馨提示',
+      //                 //   content: '确认要xxx？',
+      //                 //   async onOk () {
+      //                 //     await axios.post(`/xx/xx`, {...})
+      //                 //     message.success('xx成功！')
+      //                 //     cPage.value.refresh()
+      //                 //     cPage.value.clearSelect()
+      //                 //   }
+      //                 // })
+      //             }
+      //         }
+      //     }
+      // ]
+  }
+
   /** 数据列表配置 */
   const tableConfig = computed(() => ({
     columns: [
