@@ -25,7 +25,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/operlog")
+@RequestMapping("/system/log/operate")
 public class SysOperlogController extends BaseController {
 
     private final SysOperLogService operLogService;
@@ -37,6 +37,15 @@ public class SysOperlogController extends BaseController {
     @PostMapping("/list")
     public TableDataInfo<SysOperLog> list(@RequestBody SysOperLog operLog, @RequestBody PageQuery pageQuery) {
         return operLogService.selectPageOperLogList(operLog, pageQuery);
+    }
+
+    /**
+     * 获取操作日志详情
+     */
+    @SaCheckPermission("system:operlog:detail")
+    @PostMapping("/detail/{id}")
+    public R<SysOperLog> list(@PathVariable Long id) {
+        return R.ok(operLogService.selectOperLogById(id));
     }
 
     /**

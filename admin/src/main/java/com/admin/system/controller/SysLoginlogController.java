@@ -27,7 +27,7 @@ import java.util.List;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/system/log/login-log")
+@RequestMapping("/system/log/login")
 public class SysLoginlogController extends BaseController {
 
     private final SysLoginLogService logininforService;

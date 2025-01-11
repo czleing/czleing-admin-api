@@ -284,7 +284,7 @@ INSERT INTO `sys_notice` VALUES (1,'温馨提醒：2018-07-01 新版本发布啦
 CREATE TABLE `sys_oper_log` (
   `oper_id` bigint NOT NULL COMMENT '日志主键',
   `title` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '模块标题',
-  `business_type` int DEFAULT '0' COMMENT '业务类型（0其它 1新增 2修改 3删除）',
+  `business_type` varchar(10) DEFAULT '0' COMMENT '业务类型（字典 sys_oper_type）',
   `method` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '方法名称',
   `request_method` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '请求方式',
   `operator_type` int DEFAULT '0' COMMENT '操作类别（0其它 1后台用户 2手机端用户）',

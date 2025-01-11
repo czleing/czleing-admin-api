@@ -41,11 +41,11 @@ public class SysOperLog implements Serializable {
     private String title;
 
     /**
-     * 业务类型（0其它 1新增 2修改 3删除）
+     * 业务类型（字典 sys_oper_type）
      */
     @ExcelProperty(value = "业务类型", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "sys_oper_type")
-    private Integer businessType;
+    private String businessType;
 
     /**
      * 业务类型数组
@@ -119,7 +119,7 @@ public class SysOperLog implements Serializable {
      */
     @ExcelProperty(value = "状态", converter = ExcelDictConvert.class)
     @ExcelDictFormat(dictType = "sys_common_status")
-    private Integer status;
+    private String status;
 
     /**
      * 错误消息
