@@ -265,7 +265,7 @@ public class GenTableServiceImpl implements IGenTableService {
         // 查询表信息
         GenTable table = baseMapper.selectGenTableByName(tableName);
         table.setPackageName(table.getPackageName() + "." + table.getModuleName());
-        if (table.getStatus() == "1") {
+        if (table.getStatus() == Constants.SUCCESS) {
             throw new ServiceException("代码已生成");
         }
         if (StringUtils.isBlank(table.getMenuIdsJson())) {
@@ -287,9 +287,10 @@ public class GenTableServiceImpl implements IGenTableService {
         VelocityContext context = VelocityUtils.prepareContext(table);
 
         // /Users/xxxx/xxx/xxx/base/base-backend-api
-        String controllerPath = System.getProperty("user.dir").replace("\\", "/") + "/admin";
-        String servicePath = System.getProperty("user.dir").replace("\\", "/") + "/services";
+        String codePath = System.getProperty("user.dir").replace("\\", "/") + "/admin";
+        System.out.println("codePath::::::::" + codePath);
         String pagePath = table.getGenUiPath().replace("\\", "/");
+        System.out.println("pagePath::::::::" + pagePath);
         // 获取模板列表
         List<String> templates = VelocityUtils.getTemplateList(table.getTplCategory(), table);
         // 改造后
@@ -299,19 +300,19 @@ public class GenTableServiceImpl implements IGenTableService {
                 Template tpl = Velocity.getTemplate(template, Constants.UTF8);
                 tpl.merge(context, sw);
                 String path = null;
-                if (StringUtils.containsAny(template,  "index.vue.vm")) {
+                if (StringUtils.contains(template,  "index.vue.vm")) {
                     path = (pagePath + "/").replace("//", "/") + VelocityUtils.getFilePath(template, table);
                 } else if (template.contains("sql.vm")) {
                     if (table.getParentMenuId() != null) {
                         baseMapper.deleteByMenuIds(table.getMenuIds());
                         baseMapper.genMenu(sw.toString());
+                        continue;
                     }
-                } else if (template.contains("controller.java.vm")) {
-                    path = (controllerPath + "/").replace("//", "/") + VelocityUtils.getFilePath(template, table);
                 } else {
-                    path = (servicePath + "/").replace("//", "/") + VelocityUtils.getFilePath(template, table);
+                    path = (codePath + "/").replace("//", "/") + VelocityUtils.getFilePath(template, table);
                 }
                 if (StringUtils.isNotBlank(path)) {
+                    System.out.println("template-path::::::::" + template + "===" + path);
                     FileUtils.writeUtf8String(sw.toString(), path);
                 }
             } catch (Exception e) {
@@ -319,25 +320,9 @@ public class GenTableServiceImpl implements IGenTableService {
                 throw new ServiceException("渲染模板失败，表名：" + table.getTableName());
             }
         }
-        table.setStatus("1");
+        table.setStatus(Constants.SUCCESS);
         table.setPackageName(GenConfig.getPackageName());
         baseMapper.updateById(table);
-
-        //改造前
-        //for (String template : templates) {
-        //    if (!StringUtils.containsAny(template, "sql.vm", "api.js.vm", "index.vue.vm", "index-tree.vue.vm")) {
-        //        // 渲染模板
-        //        StringWriter sw = new StringWriter();
-        //        Template tpl = Velocity.getTemplate(template, Constants.UTF8);
-        //        tpl.merge(context, sw);
-        //        try {
-        //            String path = getGenPath(table, template);
-        //            FileUtils.writeUtf8String(sw.toString(), path);
-        //        } catch (Exception e) {
-        //            throw new ServiceException("渲染模板失败，表名：" + table.getTableName());
-        //        }
-        //    }
-        //}
     }
 
     /**

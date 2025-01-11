@@ -377,30 +377,29 @@ public class VelocityUtils {
         // 业务名称
         String businessName = genTable.getBusinessName();
 
-        String controllerPath = PROJECT_PATH +  "com/admin/web/controller/" + moduleName;
-        String servicePath = PROJECT_PATH + StringUtils.replace(packageName, ".", "/");
+        String codePath = PROJECT_PATH + StringUtils.replace(packageName, ".", "/");
         String mybatisPath = MYBATIS_PATH + moduleName;
 
         if (template.contains("domain.java.vm")) {
-            fileName = StringUtils.format("{}/domain/{}.java", servicePath, className);
+            fileName = StringUtils.format("{}/domain/{}.java", codePath, className);
         }
         if (template.contains("bo.java.vm")) {
-            fileName = StringUtils.format("{}/domain/bo/{}Bo.java", servicePath, className);
+            fileName = StringUtils.format("{}/domain/bo/{}Bo.java", codePath, className);
         }
         if (template.contains("vo.java.vm")) {
-            fileName = StringUtils.format("{}/domain/vo/{}Vo.java", servicePath, className);
+            fileName = StringUtils.format("{}/domain/vo/{}Vo.java", codePath, className);
         }
         if (template.contains("query.java.vm")) {
-            fileName = StringUtils.format("{}/domain/vo/{}Query.java", servicePath, className);
+            fileName = StringUtils.format("{}/domain/vo/{}Query.java", codePath, className);
         }
         if (template.contains("sub-domain.java.vm") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory())) {
-            fileName = StringUtils.format("{}/domain/{}.java", servicePath, genTable.getSubTable().getClassName());
+            fileName = StringUtils.format("{}/domain/{}.java", codePath, genTable.getSubTable().getClassName());
         } else if (template.contains("mapper.java.vm")) {
-            fileName = StringUtils.format("{}/mapper/{}Mapper.java", servicePath, className);
+            fileName = StringUtils.format("{}/mapper/{}Mapper.java", codePath, className);
         } else if (template.contains("service.java.vm")) {
-            fileName = StringUtils.format("{}/service/{}Service.java", servicePath, className);
+            fileName = StringUtils.format("{}/service/{}Service.java", codePath, className);
         } else if (template.contains("controller.java.vm")) {
-            fileName = StringUtils.format("{}/{}Controller.java", controllerPath, className);
+            fileName = StringUtils.format("{}/controller/{}Controller.java", codePath, className);
         } else if (template.contains("mapper.xml.vm")) {
             fileName = StringUtils.format("{}/{}Mapper.xml", mybatisPath, className);
         } else if (template.contains("sql.vm")) {
