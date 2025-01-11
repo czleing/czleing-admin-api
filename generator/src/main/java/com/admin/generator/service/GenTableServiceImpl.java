@@ -265,7 +265,7 @@ public class GenTableServiceImpl implements IGenTableService {
         // 查询表信息
         GenTable table = baseMapper.selectGenTableByName(tableName);
         table.setPackageName(table.getPackageName() + "." + table.getModuleName());
-        if (table.getStatus() == Constants.SUCCESS) {
+        if (Constants.SUCCESS.equals(table.getStatus())) {
             throw new ServiceException("代码已生成");
         }
         if (StringUtils.isBlank(table.getMenuIdsJson())) {
@@ -288,9 +288,7 @@ public class GenTableServiceImpl implements IGenTableService {
 
         // /Users/xxxx/xxx/xxx/base/base-backend-api
         String codePath = System.getProperty("user.dir").replace("\\", "/") + "/admin";
-        System.out.println("codePath::::::::" + codePath);
         String pagePath = table.getGenUiPath().replace("\\", "/");
-        System.out.println("pagePath::::::::" + pagePath);
         // 获取模板列表
         List<String> templates = VelocityUtils.getTemplateList(table.getTplCategory(), table);
         // 改造后
@@ -312,7 +310,6 @@ public class GenTableServiceImpl implements IGenTableService {
                     path = (codePath + "/").replace("//", "/") + VelocityUtils.getFilePath(template, table);
                 }
                 if (StringUtils.isNotBlank(path)) {
-                    System.out.println("template-path::::::::" + template + "===" + path);
                     FileUtils.writeUtf8String(sw.toString(), path);
                 }
             } catch (Exception e) {

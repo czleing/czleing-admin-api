@@ -35,7 +35,6 @@ public class ${ClassName}Service {
     /**
      * 查询${functionName}
      */
-    @Override
     public ${ClassName}Vo queryById(${pkColumn.javaType} ${pkColumn.javaField}){
         return baseMapper.selectVoById(${pkColumn.javaField});
     }

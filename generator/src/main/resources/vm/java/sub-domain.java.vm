@@ -1,5 +1,6 @@
 package ${packageName}.domain;
 
+import com.admin.common.core.domain.*;
 #foreach ($import in $subImportList)
 import ${import};
 #end
