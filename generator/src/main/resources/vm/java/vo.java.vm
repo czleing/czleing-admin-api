@@ -7,6 +7,7 @@ import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.admin.common.annotation.ExcelDictFormat;
 import com.admin.common.convert.ExcelDictConvert;
+import com.admin.common.core.domain.*;
 import lombok.Data;
 
 
@@ -16,9 +17,15 @@ import lombok.Data;
  * @author ${author}
  * @date ${datetime}
  */
+#if($table.crud || $table.sub)
+    #set($Entity="BaseEntity")
+#elseif($table.tree)
+    #set($Entity="TreeEntity<${ClassName}Bo>")
+#end
+
 @Data
 @ExcelIgnoreUnannotated
-public class ${ClassName}Vo {
+public class ${ClassName}Vo extends ${Entity} {
 
     private static final long serialVersionUID = 1L;
 
