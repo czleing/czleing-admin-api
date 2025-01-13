@@ -102,6 +102,18 @@ public class ${ClassName}Controller extends BaseController {
         return toAjax(${service}.updateByBo(bo));
     }
 
+    #if($hasToggle)
+    /**
+     * 启/禁用${functionName}
+     */
+    @SaCheckPermission("${permissionPrefix}:toggle")
+    @Log(title = "${functionName}", businessType = BusinessType.UPDATE)
+    @PostMapping("/toggle")
+    public R<Void> toggle(@RequestBody ${ClassName} entity) {
+        return toAjax(${service}.toggle(entity));
+    }
+
+    #end
     /**
      * 删除${functionName}
      *

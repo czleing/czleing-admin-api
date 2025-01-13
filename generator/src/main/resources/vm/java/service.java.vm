@@ -115,6 +115,26 @@ public class ${ClassName}Service {
         //TODO 做一些数据校验,如唯一约束
     }
 
+    #if($hasToggle)
+    /**
+     * 启/禁用${functionName}
+     */
+    public int toggle(${ClassName} entity) {
+        #set($pk=$pkColumn.javaField.substring(0,1).toUpperCase() + ${pkColumn.javaField.substring(1)})
+        if (entity == null || entity.get${$pk}() == null) {
+            throw new ServiceException("${functionName}id不能为空");
+        }
+        ${ClassName} dbEntity = baseMapper.selectById(entity.get${$pk}());
+        if (dbEntity == null) {
+            throw new ServiceException("${functionName}不存在");
+        }
+        ${ClassName} update = new ${ClassName}();
+        update.set${$pk}(dbEntity.get${$pk}());
+        update.setIsEnabled(!dbEntity.getIsEnabled());
+        return baseMapper.updateById(update);
+    }
+    
+    #end
     /**
      * 批量删除${functionName}
      */

@@ -78,6 +78,14 @@ public class VelocityUtils {
         if (GenConstants.TPL_SUB.equals(tplCategory)) {
             setSubVelocityContext(velocityContext, genTable);
         }
+        boolean hasToggle = false;
+        for (GenTableColumn column : genTable.getColumns()) {
+            if ("is_enabled".equals(column.getColumnName())) {
+                hasToggle = true;
+                break;
+            }
+        }
+        velocityContext.put("hasToggle", hasToggle);
         return velocityContext;
     }
 
@@ -231,6 +239,9 @@ public class VelocityUtils {
         if (ObjectUtil.isNotNull(subGenTable)) {
             importList.add("java.util.List");
         }
+//        if (GenConstants.TPL_TREE.equals(genTable.getTplCategory())) {
+//            importList.add("com.admin.common.core.domain.TreeEntity");
+//        }
         for (GenTableColumn column : columns) {
             if (!column.isSuperColumn() && GenConstants.TYPE_DATE.equals(column.getJavaType())) {
                 importList.add("java.util.Date");
