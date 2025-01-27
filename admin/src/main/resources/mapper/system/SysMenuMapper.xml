@@ -62,7 +62,7 @@
         where u.user_id = #{userId}
         and m.menu_type in ('M', 'C')
         and m.is_enabled = 1
-        and ro.status = '0'
+        and ro.is_enabled = 1
         order by m.parent_id, m.sort
     </select>
 
@@ -95,7 +95,7 @@
         left join sys_user_role sur on rm.role_id = sur.role_id
         left join sys_role r on r.role_id = sur.role_id
         where m.is_enabled = 1
-        and r.status = '0'
+        and r.is_enabled = 1
         and sur.user_id = #{userId}
     </select>
 
