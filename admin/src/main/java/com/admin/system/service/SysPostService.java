@@ -161,4 +161,19 @@ public class SysPostService {
     public int updatePost(SysPost post) {
         return baseMapper.updateById(post);
     }
+
+
+    public int toggle(SysPost post) {
+        if (post == null || post.getPostId() == null) {
+            throw new ServiceException("岗位id不能为空");
+        }
+        SysPost entity = baseMapper.selectById(post.getPostId());
+        if (entity == null) {
+            throw new ServiceException("岗位不存在");
+        }
+        SysPost update = new SysPost();
+        update.setPostId(entity.getPostId());
+        update.setIsEnabled(!entity.getIsEnabled());
+        return baseMapper.updateById(update);
+    }
 }

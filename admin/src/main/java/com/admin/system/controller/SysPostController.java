@@ -111,4 +111,14 @@ public class SysPostController extends BaseController {
         List<SysPost> posts = postService.selectPostAll();
         return R.ok(posts);
     }
+
+    /**
+     * 启/禁用
+     */
+    @SaCheckPermission("system:post:toggle")
+    @Log(title = "岗位管理", businessType = BusinessType.UPDATE)
+    @PostMapping("/toggle")
+    public R<Void> toggle(@RequestBody SysPost post) {
+        return toAjax(postService.toggle(post));
+    }
 }
