@@ -436,8 +436,8 @@ CREATE TABLE `sys_post` (
   `post_id` bigint NOT NULL COMMENT '岗位ID',
   `post_code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '岗位编码',
   `post_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '岗位名称',
-  `post_sort` int NOT NULL COMMENT '显示顺序',
-  `is_enabled` tinyint(1) NOT NULL COMMENT '是否启用',
+  `post_sort` int COMMENT '显示顺序',
+  `is_enabled` tinyint(1) NOT NULL DEFAULT 1 COMMENT '是否启用',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '创建者',
   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '更新者',
@@ -449,8 +449,7 @@ CREATE TABLE `sys_post` (
 --
 -- 初始化岗位信息表
 --
-INSERT INTO `sys_post` VALUES (1,'ceo','董事长',1,'0','admin','2023-11-23 11:34:38','',NULL,''),(2,'se','项目经理',2,'0','admin','2023-11-23 11:34:38','',NULL,''),(3,'hr','人力资源',3,'0','admin','2023-11-23 11:34:38','',NULL,''),(4,'user','普通员工',4,'0','admin','2023-11-23 11:34:39','',NULL,'');
-
+INSERT INTO `sys_post` VALUES (1,'ceo','董事长',1,1,'admin','2023-11-23 11:34:38','',NULL,''),(2,'se','项目经理',2,1,'admin','2023-11-23 11:34:38','',NULL,''),(3,'hr','人力资源',3,1,'admin','2023-11-23 11:34:38','',NULL,''),(4,'user','普通员工',4,1,'admin','2023-11-23 11:34:39','',NULL,'');
 --
 -- 16、用户与岗位关联表
 --
