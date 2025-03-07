@@ -36,7 +36,7 @@
         ${ew.getCustomSqlSegment}
     </select>
 
-    <select id="selectMenuTreeByUserId" parameterType="Long" resultMap="SysMenuResult">
+    <select id="selectMenuTreeOldByUserId" parameterType="Long" resultMap="SysMenuResult">
         select
             m.menu_id,
             m.parent_id,
@@ -66,6 +66,61 @@
         order by m.parent_id, m.sort
     </select>
 
+    <select id="selectMenuTreeByUserId" parameterType="Long" resultMap="SysMenuResult">
+        select
+            mu.menu_id,
+            mu.parent_id,
+            mu.menu_name,
+            mu.path,
+            mu.component,
+            mu.query_param,
+            mu.is_hidden,
+            mu.is_enabled,
+            mu.need_login,
+            mu.permission,
+            mu.is_frame,
+            mu.is_cache,
+            mu.menu_type,
+            mu.icon,
+            mu.sort,
+            mu.create_time
+        from sys_menu mu
+        where mu.menu_type in ('M', 'C')
+        and mu.is_enabled = 1
+        and mu.menu_id in(
+            select
+                distinct rm.menu_id
+            from sys_role_menu rm
+            left join sys_user_role sur on rm.role_id = sur.role_id
+            left join sys_role ro on sur.role_id = ro.role_id and ro.is_enabled = 1
+            where sur.user_id = #{userId}
+
+            union all
+
+            select
+                distinct m.parent_id as menu_id
+            from sys_menu m
+            left join sys_role_menu rm on m.menu_id = rm.menu_id
+            left join sys_user_role sur on rm.role_id = sur.role_id
+            left join sys_role ro on sur.role_id = ro.role_id and ro.is_enabled = 1
+            where sur.user_id = #{userId}
+            and m.menu_type='F'
+
+            union all
+
+            select
+                distinct p.parent_id as menu_id
+            from sys_menu p
+            left join sys_menu m on m.parent_id=p.menu_id
+            left join sys_role_menu rm on m.menu_id = rm.menu_id
+            left join sys_user_role sur on rm.role_id = sur.role_id
+            left join sys_role ro on sur.role_id = ro.role_id and ro.is_enabled = 1
+            where sur.user_id = #{userId}
+            and m.menu_type='F'
+        )
+        order by mu.parent_id, mu.sort
+    </select>
+
     <select id="selectMenuListByRoleId" resultType="Long">
         select m.menu_id
         from sys_menu m
@@ -73,9 +128,9 @@
         where rm.role_id = #{roleId}
         <if test="menuCheckStrictly">
             and m.menu_id not in (
-                select m.parent_id
-                from sys_menu m
-                inner join sys_role_menu rm on m.menu_id = rm.menu_id and rm.role_id = #{roleId}
+            select m.parent_id
+            from sys_menu m
+            inner join sys_role_menu rm on m.menu_id = rm.menu_id and rm.role_id = #{roleId}
             )
         </if>
         order by m.parent_id, m.sort
@@ -88,7 +143,7 @@
         left join sys_user_role sur on rm.role_id = sur.role_id
     </select>
 
-    <select id="selectMenuPermsByUserId" parameterType="Long" resultType="String">
+    <select id="selectMenuPermsOldByUserId" parameterType="Long" resultType="String">
         select distinct m.permission
         from sys_menu m
         left join sys_role_menu rm on m.menu_id = rm.menu_id
@@ -96,6 +151,29 @@
         left join sys_role r on r.role_id = sur.role_id
         where m.is_enabled = 1
         and r.is_enabled = 1
+        and sur.user_id = #{userId}
+    </select>
+
+    <select id="selectMenuPermsByUserId" parameterType="Long" resultType="String">
+        select
+            distinct m.permission
+        from sys_menu m
+        left join sys_role_menu rm on m.menu_id = rm.menu_id
+        left join sys_user_role sur on rm.role_id = sur.role_id
+        left join sys_role r on r.role_id = sur.role_id and r.is_enabled = 1
+        where m.is_enabled = 1
+        and sur.user_id = #{userId}
+
+        union
+
+        select
+            distinct p.permission
+        from sys_menu p
+        left join sys_menu m on m.parent_id=p.menu_id
+        left join sys_role_menu rm on m.menu_id = rm.menu_id
+        left join sys_user_role sur on rm.role_id = sur.role_id
+        left join sys_role r on r.role_id = sur.role_id and r.is_enabled = 1
+        where p.is_enabled = 1
         and sur.user_id = #{userId}
     </select>
 
