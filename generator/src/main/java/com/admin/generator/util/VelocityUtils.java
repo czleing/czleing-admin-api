@@ -61,6 +61,7 @@ public class VelocityUtils {
         velocityContext.put("moduleName", genTable.getModuleName());
         velocityContext.put("BusinessName", StringUtils.capitalize(genTable.getBusinessName()));
         velocityContext.put("businessName", genTable.getBusinessName());
+        velocityContext.put("business_name", genTable.getBusinessName().replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase());
         velocityContext.put("basePackage", getPackagePrefix(packageName));
         velocityContext.put("packageName", packageName);
         velocityContext.put("author", genTable.getFunctionAuthor());
@@ -385,8 +386,10 @@ public class VelocityUtils {
         String moduleName = genTable.getModuleName();
         // 大写类名
         String className = genTable.getClassName();
-        // 业务名称
+        // 业务名称 xxxXxx
         String businessName = genTable.getBusinessName();
+        // 前端业务名称 xxx-xxx
+        String business_name = businessName.replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase();
 
         String codePath = PROJECT_PATH + StringUtils.replace(packageName, ".", "/");
         String mybatisPath = MYBATIS_PATH + moduleName;
@@ -416,7 +419,7 @@ public class VelocityUtils {
         } else if (template.contains("sql.vm")) {
             fileName = businessName + "Menu.sql";
         } else if (template.contains("index.vue.vm")) {
-            fileName = StringUtils.format("src/views/modules/{}/{}/index.vue", moduleName, businessName);
+            fileName = StringUtils.format("src/views/modules/{}/{}/index.vue", moduleName, business_name);
         }
         return fileName;
     }

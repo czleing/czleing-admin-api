@@ -270,7 +270,7 @@ public class GenTableServiceImpl implements IGenTableService {
         }
         if (StringUtils.isBlank(table.getMenuIdsJson())) {
             List<Long> menuIds = new ArrayList<>();
-            for (int i = 0; i < 6; i++) {
+            for (int i = 0; i < 7; i++) {
                 menuIds.add(identifierGenerator.nextId(null).longValue());
             }
             table.setMenuIds(menuIds);

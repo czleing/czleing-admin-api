@@ -1,6 +1,7 @@
 <!-- ${functionName} -->
 <template>
   <CPage
+    ref="cPage"
     hasExport
     primary-key="${pkColumn.javaField}"
     :filter-config="filterConfig"
@@ -22,6 +23,7 @@
   import { listToTree } from '@/utils/index.js'
 #end
 
+  const cPage = ref()
   /** 查询条件配置 */
   const filterConfig = {
     fields: [

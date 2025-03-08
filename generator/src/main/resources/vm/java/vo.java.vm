@@ -3,6 +3,9 @@ package ${packageName}.domain.vo;
 #foreach ($import in $importList)
 import ${import};
 #end
+#if($table.tree)
+import com.admin.basic.domain.bo.${ClassName}Bo;
+#end
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.admin.common.annotation.ExcelDictFormat;

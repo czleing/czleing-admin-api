@@ -36,7 +36,7 @@ import com.admin.common.core.page.TableDataInfo;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/${moduleName}/${businessName}")
+@RequestMapping("/${moduleName}/${business_name}")
 public class ${ClassName}Controller extends BaseController {
 
     #set($service="$ClassName.substring(0, 1).toLowerCase()${ClassName.substring(1)}Service")

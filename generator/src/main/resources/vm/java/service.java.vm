@@ -1,11 +1,12 @@
 package ${packageName}.service;
 
 import cn.hutool.core.bean.BeanUtil;
-    #if($table.crud || $table.sub)
+#if($table.crud || $table.sub)
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.core.domain.PageQuery;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 #end
+import com.admin.common.exception.ServiceException;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
@@ -133,7 +134,7 @@ public class ${ClassName}Service {
         update.setIsEnabled(!dbEntity.getIsEnabled());
         return baseMapper.updateById(update);
     }
-    
+
     #end
     /**
      * 批量删除${functionName}

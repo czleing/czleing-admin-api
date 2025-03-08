@@ -25,7 +25,7 @@ public class GenUtils {
     public static void initTable(GenTable genTable, String operName) {
         genTable.setClassName(convertClassName(genTable.getTableName()));
         genTable.setPackageName(GenConfig.getPackageName());
-        genTable.setModuleName(getModuleName(GenConfig.getPackageName()));
+//        genTable.setModuleName(getModuleName(GenConfig.getPackageName()));
         genTable.setBusinessName(getBusinessName(genTable.getTableName()));
         genTable.setFunctionName(replaceText(genTable.getTableComment()));
         genTable.setFunctionAuthor(GenConfig.getAuthor());
@@ -62,15 +62,19 @@ public class GenUtils {
             String[] str = StringUtils.split(StringUtils.substringBetween(column.getColumnType(), "(", ")"), StringUtils.SEPARATOR);
             if (str != null && str.length == 2 && Integer.parseInt(str[1]) > 0) {
                 column.setJavaType(GenConstants.TYPE_BIGDECIMAL);
-            } else if (str != null && str.length == 1 && Integer.parseInt(str[0]) <= 10) {
-                if (dataType.equalsIgnoreCase("tinyint") && str[0] == "1") {
+            } else if (str != null && str.length == 1 && Integer.parseInt(str[0]) <= 10) { // tinyint(1) => str: ['1']
+                if (dataType.equalsIgnoreCase("tinyint") && "1".equals(str[0])) {
                     // boolean 类型
                     column.setHtmlType(GenConstants.HTML_SWITCH);
                     column.setJavaType(GenConstants.TYPE_BOOLEAN);
                 } else {
                     // 如果是整形
+                    column.setHtmlType(GenConstants.HTML_NUMBER);
                     column.setJavaType(GenConstants.TYPE_INTEGER);
                 }
+            } else if ("int".equals(column.getColumnType()) && (str == null || str.length == 0)) { // 只写了 int，没有括号
+                column.setHtmlType(GenConstants.HTML_NUMBER);
+                column.setJavaType(GenConstants.TYPE_INTEGER);
             } else {
                 // 长整形
                 column.setJavaType(GenConstants.TYPE_LONG);
