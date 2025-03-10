@@ -207,10 +207,16 @@ public class SysDeptService implements DeptService {
      * @return 结果
      */
     public int insertDept(SysDept dept) {
-        SysDept info = baseMapper.selectById(dept.getParentId());
-        // 如果父节点不为正常状态,则不允许新增子节点
-        if (!info.getIsEnabled()) {
-            throw new ServiceException("部门停用，不允许新增");
+        if (dept.getParentId() != null && !dept.getParentId().equals(0L)) {
+            SysDept info = baseMapper.selectById(dept.getParentId());
+            if (info == null) {
+                throw new ServiceException("父级部门不存在，不允许新增");
+            }
+            // 如果父节点不为正常状态,则不允许新增子节点
+            if (!info.getIsEnabled()) {
+                throw new ServiceException("父级部门停用，不允许新增");
+            }
+            dept.setAncestors(info.getAncestors() + StringUtils.SEPARATOR + dept.getParentId());
         }
         dept.setAncestors(info.getAncestors() + StringUtils.SEPARATOR + dept.getParentId());
         return baseMapper.insert(dept);
