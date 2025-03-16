@@ -218,7 +218,6 @@ public class SysDeptService implements DeptService {
             }
             dept.setAncestors(info.getAncestors() + StringUtils.SEPARATOR + dept.getParentId());
         }
-        dept.setAncestors(info.getAncestors() + StringUtils.SEPARATOR + dept.getParentId());
         return baseMapper.insert(dept);
     }
 
