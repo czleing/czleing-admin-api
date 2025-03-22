@@ -2,13 +2,7 @@ package com.admin.system.service;
 
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.ObjectUtil;
-import com.admin.system.domain.SysOss;
-import com.admin.system.mapper.SysOssMapper;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.admin.common.constant.CacheNames;
-import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.core.service.OssService;
 import com.admin.common.exception.ServiceException;
@@ -16,8 +10,13 @@ import com.admin.common.utils.BeanCopyUtils;
 import com.admin.common.utils.StringUtils;
 import com.admin.common.utils.file.FileUtils;
 import com.admin.common.utils.spring.SpringUtils;
+import com.admin.system.domain.SysOss;
 import com.admin.system.domain.bo.SysOssBo;
 import com.admin.system.domain.vo.SysOssVo;
+import com.admin.system.mapper.SysOssMapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.MediaType;
@@ -29,7 +28,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -42,9 +40,9 @@ import java.util.stream.Collectors;
 public class SysOssService implements OssService {
 
     private final SysOssMapper baseMapper;
-    public TableDataInfo<SysOssVo> queryPageList(SysOssBo bo, PageQuery pageQuery) {
+    public TableDataInfo<SysOssVo> queryPageList(SysOssBo bo) {
         LambdaQueryWrapper<SysOss> lqw = buildQueryWrapper(bo);
-        Page<SysOssVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        Page<SysOssVo> result = baseMapper.selectVoPage(bo.getPage().build(), lqw);
         List<SysOssVo> filterResult = result.getRecords().stream().map(this::matchingUrl).collect(Collectors.toList());
         result.setRecords(filterResult);
         return TableDataInfo.build(result);
@@ -73,14 +71,13 @@ public class SysOssService implements OssService {
     }
 
     private LambdaQueryWrapper<SysOss> buildQueryWrapper(SysOssBo bo) {
-        Map<String, Object> params = bo.getParams();
         LambdaQueryWrapper<SysOss> lqw = Wrappers.lambdaQuery();
         lqw.like(StringUtils.isNotBlank(bo.getFileName()), SysOss::getFileName, bo.getFileName());
         lqw.like(StringUtils.isNotBlank(bo.getOriginalName()), SysOss::getOriginalName, bo.getOriginalName());
         lqw.eq(StringUtils.isNotBlank(bo.getFileSuffix()), SysOss::getFileSuffix, bo.getFileSuffix());
         lqw.eq(StringUtils.isNotBlank(bo.getUrl()), SysOss::getUrl, bo.getUrl());
-        lqw.between(params.get("beginCreateTime") != null && params.get("endCreateTime") != null,
-            SysOss::getCreateTime, params.get("beginCreateTime"), params.get("endCreateTime"));
+        lqw.between(bo.getBeginTime() != null && bo.getEndTime() != null,
+            SysOss::getCreateTime, bo.getBeginTime(), bo.getEndTime());
         lqw.eq(StringUtils.isNotBlank(bo.getCreateBy()), SysOss::getCreateBy, bo.getCreateBy());
         lqw.eq(StringUtils.isNotBlank(bo.getService()), SysOss::getService, bo.getService());
         return lqw;

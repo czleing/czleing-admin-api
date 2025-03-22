@@ -1,16 +1,15 @@
 package com.admin.system.service;
 
 import cn.hutool.core.util.ObjectUtil;
+import com.admin.common.core.page.TableDataInfo;
+import com.admin.common.exception.ServiceException;
+import com.admin.common.utils.StringUtils;
 import com.admin.system.domain.SysPost;
 import com.admin.system.domain.SysUserPost;
 import com.admin.system.mapper.SysPostMapper;
 import com.admin.system.mapper.SysUserPostMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.admin.common.core.domain.PageQuery;
-import com.admin.common.core.page.TableDataInfo;
-import com.admin.common.exception.ServiceException;
-import com.admin.common.utils.StringUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -29,12 +28,12 @@ public class SysPostService {
     private final SysPostMapper baseMapper;
     private final SysUserPostMapper userPostMapper;
 
-    public TableDataInfo<SysPost> selectPagePostList(SysPost post, PageQuery pageQuery) {
+    public TableDataInfo<SysPost> selectPagePostList(SysPost post) {
         LambdaQueryWrapper<SysPost> lqw = new LambdaQueryWrapper<SysPost>()
             .like(StringUtils.isNotBlank(post.getPostCode()), SysPost::getPostCode, post.getPostCode())
             .eq(post.getIsEnabled() != null, SysPost::getIsEnabled, post.getIsEnabled())
             .like(StringUtils.isNotBlank(post.getPostName()), SysPost::getPostName, post.getPostName());
-        Page<SysPost> page = baseMapper.selectPage(pageQuery.build(), lqw);
+        Page<SysPost> page = baseMapper.selectPage(post.getPage().build(), lqw);
         return TableDataInfo.build(page);
     }
 
@@ -48,6 +47,7 @@ public class SysPostService {
         return baseMapper.selectList(new LambdaQueryWrapper<SysPost>()
             .like(StringUtils.isNotBlank(post.getPostCode()), SysPost::getPostCode, post.getPostCode())
             .eq(post.getIsEnabled() != null, SysPost::getIsEnabled, post.getIsEnabled())
+            .in(post.getIds() != null && post.getIds().length > 0, SysPost::getPostId, post.getIds())
             .like(StringUtils.isNotBlank(post.getPostName()), SysPost::getPostName, post.getPostName()));
     }
 

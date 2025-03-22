@@ -3,7 +3,6 @@ package com.admin.system.controller;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.admin.common.annotation.Log;
 import com.admin.common.core.controller.BaseController;
-import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.R;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
@@ -34,9 +33,9 @@ public class SysConfigController extends BaseController {
      * 获取参数配置列表
      */
     @SaCheckPermission("system:config:list")
-    @GetMapping("/list")
-    public TableDataInfo<SysConfig> list(SysConfig config, PageQuery pageQuery) {
-        return configService.selectPageConfigList(config, pageQuery);
+    @PostMapping("/list")
+    public TableDataInfo<SysConfig> list(@RequestBody SysConfig config) {
+        return configService.selectPageConfigList(config);
     }
 
     /**
@@ -45,7 +44,7 @@ public class SysConfigController extends BaseController {
     @Log(title = "参数管理", businessType = BusinessType.EXPORT)
     @SaCheckPermission("system:config:export")
     @PostMapping("/export")
-    public void export(SysConfig config, HttpServletResponse response) {
+    public void export(@RequestBody SysConfig config, HttpServletResponse response) {
         List<SysConfig> list = configService.selectConfigList(config);
         ExcelUtil.exportExcel(list, "参数数据", SysConfig.class, response);
     }
@@ -56,7 +55,7 @@ public class SysConfigController extends BaseController {
      * @param configId 参数ID
      */
     @SaCheckPermission("system:config:detail")
-    @GetMapping(value = "/{configId}")
+    @PostMapping(value = "/detail/{configId}")
     public R<SysConfig> getInfo(@PathVariable Long configId) {
         return R.ok(configService.selectConfigById(configId));
     }
@@ -66,7 +65,7 @@ public class SysConfigController extends BaseController {
      *
      * @param configKey 参数Key
      */
-    @GetMapping(value = "/configKey/{configKey}")
+    @PostMapping(value = "/configKey/{configKey}")
     public R<Void> getConfigKey(@PathVariable String configKey) {
         return R.ok(configService.selectConfigByKey(configKey));
     }
@@ -76,7 +75,7 @@ public class SysConfigController extends BaseController {
      */
     @SaCheckPermission("system:config:add")
     @Log(title = "参数管理", businessType = BusinessType.INSERT)
-    @PostMapping
+    @PostMapping("/add")
     public R<Void> add(@Validated @RequestBody SysConfig config) {
         if (!configService.checkConfigKeyUnique(config)) {
             return R.fail("新增参数'" + config.getConfigName() + "'失败，参数键名已存在");
@@ -90,7 +89,7 @@ public class SysConfigController extends BaseController {
      */
     @SaCheckPermission("system:config:update")
     @Log(title = "参数管理", businessType = BusinessType.UPDATE)
-    @PutMapping
+    @PostMapping("/update")
     public R<Void> edit(@Validated @RequestBody SysConfig config) {
         if (!configService.checkConfigKeyUnique(config)) {
             return R.fail("修改参数'" + config.getConfigName() + "'失败，参数键名已存在");
@@ -104,7 +103,7 @@ public class SysConfigController extends BaseController {
      */
     @SaCheckPermission("system:config:update")
     @Log(title = "参数管理", businessType = BusinessType.UPDATE)
-    @PutMapping("/updateByKey")
+    @PostMapping("/updateByKey")
     public R<Void> updateByKey(@RequestBody SysConfig config) {
         configService.updateConfig(config);
         return R.ok();
@@ -117,7 +116,7 @@ public class SysConfigController extends BaseController {
      */
     @SaCheckPermission("system:config:delete")
     @Log(title = "参数管理", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{configIds}")
+    @PostMapping("/delete/{configIds}")
     public R<Void> remove(@PathVariable Long[] configIds) {
         configService.deleteConfigByIds(configIds);
         return R.ok();
@@ -128,7 +127,7 @@ public class SysConfigController extends BaseController {
      */
     @SaCheckPermission("system:config:delete")
     @Log(title = "参数管理", businessType = BusinessType.CLEAN)
-    @DeleteMapping("/refreshCache")
+    @PostMapping("/refreshCache")
     public R<Void> refreshCache() {
         configService.resetConfigCache();
         return R.ok();

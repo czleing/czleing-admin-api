@@ -41,15 +41,14 @@ public class SysDictTypeService implements DictService {
     private final SysDictTypeMapper baseMapper;
     private final SysDictDataMapper dictDataMapper;
 
-    public TableDataInfo<SysDictType> selectPageDictTypeList(SysDictType dictType, PageQuery pageQuery) {
-        Map<String, Object> params = dictType.getParams();
+    public TableDataInfo<SysDictType> selectPageDictTypeList(SysDictType dictType) {
         LambdaQueryWrapper<SysDictType> lqw = new LambdaQueryWrapper<SysDictType>()
             .like(StringUtils.isNotBlank(dictType.getDictName()), SysDictType::getDictName, dictType.getDictName())
             .eq(dictType.getIsEnabled() != null, SysDictType::getIsEnabled, dictType.getIsEnabled())
             .like(StringUtils.isNotBlank(dictType.getDictType()), SysDictType::getDictType, dictType.getDictType())
-            .between(params.get("beginTime") != null && params.get("endTime") != null,
-                SysDictType::getCreateTime, params.get("beginTime"), params.get("endTime"));
-        Page<SysDictType> page = baseMapper.selectPage(pageQuery.build(), lqw);
+            .between(dictType.getBeginTime() != null && dictType.getEndTime() != null,
+                SysDictType::getCreateTime, dictType.getBeginTime(), dictType.getEndTime());
+        Page<SysDictType> page = baseMapper.selectPage(dictType.getPage().build(), lqw);
         return TableDataInfo.build(page);
     }
 
@@ -60,13 +59,12 @@ public class SysDictTypeService implements DictService {
      * @return 字典类型集合信息
      */
     public List<SysDictType> selectDictTypeList(SysDictType dictType) {
-        Map<String, Object> params = dictType.getParams();
         return baseMapper.selectList(new LambdaQueryWrapper<SysDictType>()
             .like(StringUtils.isNotBlank(dictType.getDictName()), SysDictType::getDictName, dictType.getDictName())
             .eq(dictType.getIsEnabled() != null, SysDictType::getIsEnabled, dictType.getIsEnabled())
             .like(StringUtils.isNotBlank(dictType.getDictType()), SysDictType::getDictType, dictType.getDictType())
-            .between(params.get("beginTime") != null && params.get("endTime") != null,
-                SysDictType::getCreateTime, params.get("beginTime"), params.get("endTime")));
+            .between(dictType.getBeginTime() != null && dictType.getEndTime() != null,
+                SysDictType::getCreateTime, dictType.getBeginTime(), dictType.getEndTime()));
     }
 
     /**

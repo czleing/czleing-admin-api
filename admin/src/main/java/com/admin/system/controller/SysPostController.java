@@ -3,7 +3,6 @@ package com.admin.system.controller;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.admin.common.annotation.Log;
 import com.admin.common.core.controller.BaseController;
-import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.R;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
@@ -35,8 +34,8 @@ public class SysPostController extends BaseController {
      */
     @SaCheckPermission("system:post:list")
     @PostMapping("/list")
-    public TableDataInfo<SysPost> list(@RequestBody  SysPost post, PageQuery pageQuery) {
-        return postService.selectPagePostList(post, pageQuery);
+    public TableDataInfo<SysPost> list(@RequestBody  SysPost post) {
+        return postService.selectPagePostList(post);
     }
 
     /**

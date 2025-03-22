@@ -3,7 +3,6 @@ package com.admin.system.controller;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.admin.common.annotation.Log;
 import com.admin.common.core.controller.BaseController;
-import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.R;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
@@ -35,8 +34,8 @@ public class SysOperlogController extends BaseController {
      */
     @SaCheckPermission("system:operlog:list")
     @PostMapping("/list")
-    public TableDataInfo<SysOperLog> list(@RequestBody SysOperLog operLog, @RequestBody PageQuery pageQuery) {
-        return operLogService.selectPageOperLogList(operLog, pageQuery);
+    public TableDataInfo<SysOperLog> list(@RequestBody SysOperLog operLog) {
+        return operLogService.selectPageOperLogList(operLog);
     }
 
     /**

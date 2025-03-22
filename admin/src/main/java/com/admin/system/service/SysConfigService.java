@@ -2,19 +2,18 @@ package com.admin.system.service;
 
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.ObjectUtil;
-import com.admin.system.domain.SysConfig;
-import com.admin.system.mapper.SysConfigMapper;
-import com.baomidou.dynamic.datasource.annotation.DS;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.admin.common.constant.CacheNames;
-import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.core.service.ConfigService;
 import com.admin.common.exception.ServiceException;
 import com.admin.common.utils.StringUtils;
 import com.admin.common.utils.redis.CacheUtils;
 import com.admin.common.utils.spring.SpringUtils;
+import com.admin.system.domain.SysConfig;
+import com.admin.system.mapper.SysConfigMapper;
+import com.baomidou.dynamic.datasource.annotation.DS;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
@@ -22,7 +21,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
 /**
  * 参数配置 服务层实现
@@ -35,15 +33,14 @@ public class SysConfigService implements ConfigService {
 
     private final SysConfigMapper baseMapper;
 
-    public TableDataInfo<SysConfig> selectPageConfigList(SysConfig config, PageQuery pageQuery) {
-        Map<String, Object> params = config.getParams();
+    public TableDataInfo<SysConfig> selectPageConfigList(SysConfig config) {
         LambdaQueryWrapper<SysConfig> lqw = new LambdaQueryWrapper<SysConfig>()
             .like(StringUtils.isNotBlank(config.getConfigName()), SysConfig::getConfigName, config.getConfigName())
             .eq(config.getConfigType() != null, SysConfig::getConfigType, config.getConfigType())
             .like(StringUtils.isNotBlank(config.getConfigKey()), SysConfig::getConfigKey, config.getConfigKey())
-            .between(params.get("beginTime") != null && params.get("endTime") != null,
-                SysConfig::getCreateTime, params.get("beginTime"), params.get("endTime"));
-        Page<SysConfig> page = baseMapper.selectPage(pageQuery.build(), lqw);
+            .between(config.getBeginTime() != null && config.getEndTime() != null,
+                SysConfig::getCreateTime, config.getBeginTime(), config.getEndTime());
+        Page<SysConfig> page = baseMapper.selectPage(config.getPage().build(), lqw);
         return TableDataInfo.build(page);
     }
 
@@ -94,13 +91,12 @@ public class SysConfigService implements ConfigService {
      * @return 参数配置集合
      */
     public List<SysConfig> selectConfigList(SysConfig config) {
-        Map<String, Object> params = config.getParams();
         LambdaQueryWrapper<SysConfig> lqw = new LambdaQueryWrapper<SysConfig>()
             .like(StringUtils.isNotBlank(config.getConfigName()), SysConfig::getConfigName, config.getConfigName())
             .eq(config.getConfigType() != null, SysConfig::getConfigType, config.getConfigType())
             .like(StringUtils.isNotBlank(config.getConfigKey()), SysConfig::getConfigKey, config.getConfigKey())
-            .between(params.get("beginTime") != null && params.get("endTime") != null,
-                SysConfig::getCreateTime, params.get("beginTime"), params.get("endTime"));
+            .between(config.getBeginTime() != null && config.getEndTime() != null,
+                SysConfig::getCreateTime, config.getBeginTime(), config.getEndTime());
         return baseMapper.selectList(lqw);
     }
 

@@ -1,7 +1,9 @@
 package com.admin.system.domain;
 
 import com.admin.common.core.domain.BaseEntity;
-import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -24,6 +26,7 @@ public class SysPost extends BaseEntity {
      */
     @TableId(value = "post_id")
     private Long postId;
+
     /**
      * 岗位编码
      */

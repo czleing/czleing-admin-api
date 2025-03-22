@@ -26,13 +26,13 @@ import java.util.List;
 public class SysDictDataService {
 
     private final SysDictDataMapper baseMapper;
-    public TableDataInfo<SysDictData> selectPageDictDataList(SysDictData dictData, PageQuery pageQuery) {
+    public TableDataInfo<SysDictData> selectPageDictDataList(SysDictData dictData) {
         LambdaQueryWrapper<SysDictData> lqw = new LambdaQueryWrapper<SysDictData>()
             .eq(StringUtils.isNotBlank(dictData.getDictType()), SysDictData::getDictType, dictData.getDictType())
             .like(StringUtils.isNotBlank(dictData.getDictLabel()), SysDictData::getDictLabel, dictData.getDictLabel())
             .eq(dictData.getIsEnabled() != null, SysDictData::getIsEnabled, dictData.getIsEnabled())
             .orderByAsc(SysDictData::getDictSort);
-        Page<SysDictData> page = baseMapper.selectPage(pageQuery.build(), lqw);
+        Page<SysDictData> page = baseMapper.selectPage(dictData.getPage().build(), lqw);
         return TableDataInfo.build(page);
     }
 

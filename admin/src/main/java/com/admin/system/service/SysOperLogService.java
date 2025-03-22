@@ -2,15 +2,14 @@ package com.admin.system.service;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ArrayUtil;
-import com.admin.system.domain.SysOperLog;
-import com.admin.system.mapper.SysOperLogMapper;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.event.OperLogEvent;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.utils.StringUtils;
 import com.admin.common.utils.ip.AddressUtils;
+import com.admin.system.domain.SysOperLog;
+import com.admin.system.mapper.SysOperLogMapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Async;
@@ -19,7 +18,6 @@ import org.springframework.stereotype.Service;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 
 /**
  * 操作日志 服务层处理
@@ -45,8 +43,7 @@ public class SysOperLogService {
         operLog.setOperLocation(AddressUtils.getRealAddressByIP(operLog.getOperIp()));
         insertOperlog(operLog);
     }
-    public TableDataInfo<SysOperLog> selectPageOperLogList(SysOperLog operLog, PageQuery pageQuery) {
-        Map<String, Object> params = operLog.getParams();
+    public TableDataInfo<SysOperLog> selectPageOperLogList(SysOperLog operLog) {
         LambdaQueryWrapper<SysOperLog> lqw = new LambdaQueryWrapper<SysOperLog>()
             .like(StringUtils.isNotBlank(operLog.getTitle()), SysOperLog::getTitle, operLog.getTitle())
             .eq(StringUtils.isNotBlank(operLog.getBusinessType()), SysOperLog::getBusinessType, operLog.getBusinessType())
@@ -57,13 +54,13 @@ public class SysOperLogService {
             })
             .eq(StringUtils.isNotBlank(operLog.getStatus()), SysOperLog::getStatus, operLog.getStatus())
             .like(StringUtils.isNotBlank(operLog.getOperName()), SysOperLog::getOperName, operLog.getOperName())
-            .between(params.get("beginTime") != null && params.get("endTime") != null,
-                SysOperLog::getOperTime, params.get("beginTime"), params.get("endTime"));
-        if (StringUtils.isBlank(pageQuery.getOrderByColumn())) {
-            pageQuery.setOrderByColumn("oper_id");
-            pageQuery.setIsAsc("desc");
+            .between(operLog.getBeginTime() != null && operLog.getEndTime() != null,
+                SysOperLog::getOperTime, operLog.getBeginTime(), operLog.getEndTime());
+        if (StringUtils.isBlank(operLog.getPage().getOrderByColumn())) {
+            operLog.getPage().setOrderByColumn("oper_id");
+            operLog.getPage().setIsAsc("desc");
         }
-        Page<SysOperLog> page = baseMapper.selectPage(pageQuery.build(), lqw);
+        Page<SysOperLog> page = baseMapper.selectPage(operLog.getPage().build(), lqw);
         return TableDataInfo.build(page);
     }
 
@@ -84,7 +81,6 @@ public class SysOperLogService {
      * @return 操作日志集合
      */
     public List<SysOperLog> selectOperLogList(SysOperLog operLog) {
-        Map<String, Object> params = operLog.getParams();
         return baseMapper.selectList(new LambdaQueryWrapper<SysOperLog>()
             .like(StringUtils.isNotBlank(operLog.getTitle()), SysOperLog::getTitle, operLog.getTitle())
             .eq(StringUtils.isNotBlank(operLog.getBusinessType()), SysOperLog::getBusinessType, operLog.getBusinessType())
@@ -95,8 +91,8 @@ public class SysOperLogService {
             })
             .eq(StringUtils.isNotBlank(operLog.getStatus()), SysOperLog::getStatus, operLog.getStatus())
             .like(StringUtils.isNotBlank(operLog.getOperName()), SysOperLog::getOperName, operLog.getOperName())
-            .between(params.get("beginTime") != null && params.get("endTime") != null,
-                SysOperLog::getOperTime, params.get("beginTime"), params.get("endTime"))
+            .between(operLog.getBeginTime() != null && operLog.getEndTime() != null,
+                SysOperLog::getOperTime, operLog.getBeginTime(), operLog.getEndTime())
             .orderByDesc(SysOperLog::getOperId));
     }
 

@@ -13,7 +13,10 @@ import com.admin.system.domain.SysCache;
 import lombok.RequiredArgsConstructor;
 import org.redisson.spring.data.connection.RedissonConnectionFactory;
 import org.springframework.data.redis.connection.RedisConnection;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -47,7 +50,7 @@ public class SysCacheController {
      * 获取缓存监控列表
      */
     @SaCheckPermission("monitor:cache:list")
-    @GetMapping()
+    @PostMapping("/list")
     public R<Map<String, Object>> getInfo() throws Exception {
         RedisConnection connection = connectionFactory.getConnection();
         Properties info = connection.info();
@@ -76,7 +79,7 @@ public class SysCacheController {
      * 获取缓存监控缓存名列表
      */
     @SaCheckPermission("monitor:cache:list")
-    @GetMapping("/getNames")
+    @PostMapping("/getNames")
     public R<List<SysCache>> cache() {
         return R.ok(CACHES);
     }
@@ -87,7 +90,7 @@ public class SysCacheController {
      * @param cacheName 缓存名
      */
     @SaCheckPermission("monitor:cache:list")
-    @GetMapping("/getKeys/{cacheName}")
+    @PostMapping("/getKeys/{cacheName}")
     public R<Collection<String>> getCacheKeys(@PathVariable String cacheName) {
         Collection<String> cacheKeys = new HashSet<>(0);
         if (isCacheNames(cacheName)) {
@@ -108,7 +111,7 @@ public class SysCacheController {
      * @param cacheKey  缓存key
      */
     @SaCheckPermission("monitor:cache:list")
-    @GetMapping("/getValue/{cacheName}/{cacheKey}")
+    @PostMapping("/getValue/{cacheName}/{cacheKey}")
     public R<SysCache> getCacheValue(@PathVariable String cacheName, @PathVariable String cacheKey) {
         Object cacheValue;
         if (isCacheNames(cacheName)) {
@@ -126,7 +129,7 @@ public class SysCacheController {
      * @param cacheName 缓存名
      */
     @SaCheckPermission("monitor:cache:list")
-    @DeleteMapping("/clearCacheName/{cacheName}")
+    @PostMapping("/clearCacheName/{cacheName}")
     public R<Void> clearCacheName(@PathVariable String cacheName) {
         if (isCacheNames(cacheName)) {
             CacheUtils.clear(cacheName);
@@ -142,7 +145,7 @@ public class SysCacheController {
      * @param cacheKey key名
      */
     @SaCheckPermission("monitor:cache:list")
-    @DeleteMapping("/clearCacheKey/{cacheName}/{cacheKey}")
+    @PostMapping("/clearCacheKey/{cacheName}/{cacheKey}")
     public R<Void> clearCacheKey(@PathVariable String cacheName, @PathVariable String cacheKey) {
         if (isCacheNames(cacheName)) {
             CacheUtils.evict(cacheName, cacheKey);
@@ -156,7 +159,7 @@ public class SysCacheController {
      * 清理全部缓存监控
      */
     @SaCheckPermission("monitor:cache:list")
-    @DeleteMapping("/clearCacheAll")
+    @PostMapping("/clearCacheAll")
     public R<Void> clearCacheAll() {
         RedisUtils.deleteKeys("*");
         return R.ok();

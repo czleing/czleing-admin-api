@@ -1,5 +1,6 @@
 package com.admin.system.domain;
 
+import com.admin.common.core.domain.BaseEntity;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.TableField;
@@ -23,7 +24,7 @@ import java.util.Map;
 @Data
 @TableName("sys_login_log")
 @ExcelIgnoreUnannotated
-public class SysLoginLog implements Serializable {
+public class SysLoginLog extends BaseEntity implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
@@ -81,11 +82,5 @@ public class SysLoginLog implements Serializable {
      */
     @ExcelProperty(value = "访问时间")
     private Date loginTime;
-
-    /**
-     * 请求参数
-     */
-    @TableField(exist = false)
-    private Map<String, Object> params = new HashMap<>();
 
 }

@@ -13,9 +13,9 @@ import com.admin.common.enums.BusinessType;
 import com.admin.common.utils.poi.ExcelUtil;
 import com.admin.system.domain.SysUserRole;
 import com.admin.system.service.SysDeptService;
+import com.admin.system.service.SysPermissionService;
 import com.admin.system.service.SysRoleService;
 import com.admin.system.service.SysUserService;
-import com.admin.system.service.SysPermissionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -46,8 +46,8 @@ public class SysRoleController extends BaseController {
      */
     @SaCheckPermission("system:role:list")
     @PostMapping("/list")
-    public TableDataInfo<SysRole> list(@RequestBody SysRole role, @RequestBody PageQuery pageQuery) {
-        return roleService.selectPageRoleList(role, pageQuery);
+    public TableDataInfo<SysRole> list(@RequestBody SysRole role) {
+        return roleService.selectPageRoleList(role);
     }
 
     /**

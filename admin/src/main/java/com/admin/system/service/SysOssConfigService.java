@@ -3,21 +3,20 @@ package com.admin.system.service;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
-import com.admin.system.domain.SysOssConfig;
-import com.admin.system.mapper.SysOssConfigMapper;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.admin.common.constant.CacheNames;
-import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.exception.ServiceException;
 import com.admin.common.utils.JsonUtils;
 import com.admin.common.utils.StringUtils;
 import com.admin.common.utils.redis.CacheUtils;
+import com.admin.system.domain.SysOssConfig;
 import com.admin.system.domain.bo.SysOssConfigBo;
 import com.admin.system.domain.vo.SysOssConfigVo;
+import com.admin.system.mapper.SysOssConfigMapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -61,9 +60,9 @@ public class SysOssConfigService {
         return baseMapper.selectVoById(ossConfigId);
     }
 
-    public TableDataInfo<SysOssConfigVo> queryPageList(SysOssConfigBo bo, PageQuery pageQuery) {
+    public TableDataInfo<SysOssConfigVo> queryPageList(SysOssConfigBo bo) {
         LambdaQueryWrapper<SysOssConfig> lqw = buildQueryWrapper(bo);
-        Page<SysOssConfigVo> result = baseMapper.selectVoPage(pageQuery.build(), lqw);
+        Page<SysOssConfigVo> result = baseMapper.selectVoPage(bo.getPage().build(), lqw);
         return TableDataInfo.build(result);
     }
 

@@ -43,7 +43,7 @@
           dictType: '${column.dictType}',
           #end
           #if($column.htmlType == "eDateRange")
-          fieldNames: ['${column.javaField}Start', '${column.javaField}End']
+          fieldNames: ['${column.javaField}Begin', '${column.javaField}End']
           #end
           #if($column.javaField == "isEnabled")
           options: EIsEnabled._list

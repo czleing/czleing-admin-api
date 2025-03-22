@@ -4,6 +4,13 @@ import cn.dev33.satoken.exception.NotLoginException;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
+import com.admin.common.core.domain.entity.SysRole;
+import com.admin.common.core.domain.model.LoginUser;
+import com.admin.common.core.page.TableDataInfo;
+import com.admin.common.exception.ServiceException;
+import com.admin.common.helper.LoginHelper;
+import com.admin.common.utils.StreamUtils;
+import com.admin.common.utils.StringUtils;
 import com.admin.system.domain.SysRoleDept;
 import com.admin.system.domain.SysRoleMenu;
 import com.admin.system.domain.SysUserRole;
@@ -16,14 +23,6 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.admin.common.core.domain.PageQuery;
-import com.admin.common.core.domain.entity.SysRole;
-import com.admin.common.core.domain.model.LoginUser;
-import com.admin.common.core.page.TableDataInfo;
-import com.admin.common.exception.ServiceException;
-import com.admin.common.helper.LoginHelper;
-import com.admin.common.utils.StreamUtils;
-import com.admin.common.utils.StringUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,8 +42,8 @@ public class SysRoleService {
     private final SysRoleMenuMapper roleMenuMapper;
     private final SysUserRoleMapper userRoleMapper;
     private final SysRoleDeptMapper roleDeptMapper;
-    public TableDataInfo<SysRole> selectPageRoleList(SysRole role, PageQuery pageQuery) {
-        Page<SysRole> page = baseMapper.selectPageRoleList(pageQuery.build(), this.buildQueryWrapper(role));
+    public TableDataInfo<SysRole> selectPageRoleList(SysRole role) {
+        Page<SysRole> page = baseMapper.selectPageRoleList(role.getPage().build(), this.buildQueryWrapper(role));
         return TableDataInfo.build(page);
     }
 
@@ -59,15 +58,14 @@ public class SysRoleService {
     }
 
     private Wrapper<SysRole> buildQueryWrapper(SysRole role) {
-        Map<String, Object> params = role.getParams();
         QueryWrapper<SysRole> wrapper = Wrappers.query();
         wrapper.eq("r.is_deleted", false)
             .eq(ObjectUtil.isNotNull(role.getRoleId()), "r.role_id", role.getRoleId())
             .like(StringUtils.isNotBlank(role.getRoleName()), "r.role_name", role.getRoleName())
             .eq(role.getIsEnabled() != null, "r.is_enabled", role.getIsEnabled())
             .like(StringUtils.isNotBlank(role.getRoleKey()), "r.role_key", role.getRoleKey())
-            .between(params.get("beginTime") != null && params.get("endTime") != null,
-                "r.create_time", params.get("beginTime"), params.get("endTime"))
+            .between(role.getBeginTime() != null && role.getEndTime() != null,
+                "r.create_time", role.getBeginTime(), role.getEndTime())
             .orderByAsc("r.role_sort").orderByAsc("r.create_time");
         return wrapper;
     }

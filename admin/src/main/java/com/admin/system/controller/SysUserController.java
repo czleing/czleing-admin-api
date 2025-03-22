@@ -61,8 +61,8 @@ public class SysUserController extends BaseController {
      */
     @SaCheckPermission("system:user:list")
     @PostMapping("/list")
-    public TableDataInfo<SysUser> list(@RequestBody SysUser user, @RequestBody PageQuery pageQuery) {
-        return userService.selectPageUserList(user, pageQuery);
+    public TableDataInfo<SysUser> list(@RequestBody SysUser user) {
+        return userService.selectPageUserList(user);
     }
 
     /**
@@ -70,8 +70,8 @@ public class SysUserController extends BaseController {
      */
     @SaCheckLogin
     @PostMapping("/selectUser")
-    public TableDataInfo<SysUser> selectUser(@RequestBody SysUser user, @RequestBody PageQuery pageQuery) {
-        return userService.selectPageUserList(user, pageQuery);
+    public TableDataInfo<SysUser> selectUser(@RequestBody SysUser user) {
+        return userService.selectPageUserList(user);
     }
 
     /**

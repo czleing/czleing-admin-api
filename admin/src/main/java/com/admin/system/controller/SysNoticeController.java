@@ -4,7 +4,6 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.dev33.satoken.annotation.SaIgnore;
 import com.admin.common.annotation.Log;
 import com.admin.common.core.controller.BaseController;
-import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.R;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
@@ -32,9 +31,9 @@ public class SysNoticeController extends BaseController {
      */
 //    @SaCheckPermission("system:notice:list")
     @SaIgnore
-    @GetMapping("/list")
-    public TableDataInfo<SysNotice> list(SysNotice notice, PageQuery pageQuery) {
-        return noticeService.selectPageNoticeList(notice, pageQuery);
+    @PostMapping("/list")
+    public TableDataInfo<SysNotice> list(@RequestBody SysNotice notice) {
+        return noticeService.selectPageNoticeList(notice);
     }
 
     /**

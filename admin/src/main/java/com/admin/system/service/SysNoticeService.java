@@ -1,12 +1,11 @@
 package com.admin.system.service;
 
+import com.admin.common.core.page.TableDataInfo;
+import com.admin.common.utils.StringUtils;
 import com.admin.system.domain.SysNotice;
 import com.admin.system.mapper.SysNoticeMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.admin.common.core.domain.PageQuery;
-import com.admin.common.core.page.TableDataInfo;
-import com.admin.common.utils.StringUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,13 +22,13 @@ import java.util.List;
 public class SysNoticeService {
 
     private final SysNoticeMapper baseMapper;
-    public TableDataInfo<SysNotice> selectPageNoticeList(SysNotice notice, PageQuery pageQuery) {
+    public TableDataInfo<SysNotice> selectPageNoticeList(SysNotice notice) {
         LambdaQueryWrapper<SysNotice> lqw = new LambdaQueryWrapper<SysNotice>()
             .like(StringUtils.isNotBlank(notice.getNoticeTitle()), SysNotice::getNoticeTitle, notice.getNoticeTitle())
             .eq(StringUtils.isNotBlank(notice.getNoticeType()), SysNotice::getNoticeType, notice.getNoticeType())
             .eq(StringUtils.isNotBlank(notice.getStatus()), SysNotice::getStatus, notice.getStatus())
             .like(StringUtils.isNotBlank(notice.getCreateBy()), SysNotice::getCreateBy, notice.getCreateBy());
-        Page<SysNotice> page = baseMapper.selectPage(pageQuery.build(), lqw);
+        Page<SysNotice> page = baseMapper.selectPage(notice.getPage().build(), lqw);
         return TableDataInfo.build(page);
     }
 

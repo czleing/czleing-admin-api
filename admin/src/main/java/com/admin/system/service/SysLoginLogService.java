@@ -2,17 +2,16 @@ package com.admin.system.service;
 
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
-import com.admin.system.domain.SysLoginLog;
-import com.admin.system.mapper.SysLoginLogMapper;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.admin.common.constant.Constants;
-import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.event.LogininforEvent;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.utils.ServletUtils;
 import com.admin.common.utils.StringUtils;
 import com.admin.common.utils.ip.AddressUtils;
+import com.admin.system.domain.SysLoginLog;
+import com.admin.system.mapper.SysLoginLogMapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
@@ -23,7 +22,6 @@ import javax.servlet.http.HttpServletRequest;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 
 /**
  * 系统访问日志情况信息 服务层处理
@@ -86,19 +84,18 @@ public class SysLoginLogService {
         }
         return "[" + msg.toString() + "]";
     }
-    public TableDataInfo<SysLoginLog> selectPageLogininforList(SysLoginLog logininfor, PageQuery pageQuery) {
-        Map<String, Object> params = logininfor.getParams();
+    public TableDataInfo<SysLoginLog> selectPageLogininforList(SysLoginLog logininfor) {
         LambdaQueryWrapper<SysLoginLog> lqw = new LambdaQueryWrapper<SysLoginLog>()
             .like(StringUtils.isNotBlank(logininfor.getIpaddr()), SysLoginLog::getIpaddr, logininfor.getIpaddr())
             .eq(StringUtils.isNotBlank(logininfor.getStatus()), SysLoginLog::getStatus, logininfor.getStatus())
             .like(StringUtils.isNotBlank(logininfor.getUserName()), SysLoginLog::getUserName, logininfor.getUserName())
-            .between(params.get("beginTime") != null && params.get("endTime") != null,
-                SysLoginLog::getLoginTime, params.get("beginTime"), params.get("endTime"));
-        if (StringUtils.isBlank(pageQuery.getOrderByColumn())) {
-            pageQuery.setOrderByColumn("info_id");
-            pageQuery.setIsAsc("desc");
+            .between(logininfor.getBeginTime() != null && logininfor.getEndTime() != null,
+                SysLoginLog::getLoginTime, logininfor.getBeginTime(), logininfor.getEndTime());
+        if (StringUtils.isBlank(logininfor.getPage().getOrderByColumn())) {
+            logininfor.getPage().setOrderByColumn("info_id");
+            logininfor.getPage().setIsAsc("desc");
         }
-        Page<SysLoginLog> page = baseMapper.selectPage(pageQuery.build(), lqw);
+        Page<SysLoginLog> page = baseMapper.selectPage(logininfor.getPage().build(), lqw);
         return TableDataInfo.build(page);
     }
 
@@ -119,13 +116,12 @@ public class SysLoginLogService {
      * @return 登录记录集合
      */
     public List<SysLoginLog> selectLogininforList(SysLoginLog logininfor) {
-        Map<String, Object> params = logininfor.getParams();
         return baseMapper.selectList(new LambdaQueryWrapper<SysLoginLog>()
             .like(StringUtils.isNotBlank(logininfor.getIpaddr()), SysLoginLog::getIpaddr, logininfor.getIpaddr())
             .eq(StringUtils.isNotBlank(logininfor.getStatus()), SysLoginLog::getStatus, logininfor.getStatus())
             .like(StringUtils.isNotBlank(logininfor.getUserName()), SysLoginLog::getUserName, logininfor.getUserName())
-            .between(params.get("beginTime") != null && params.get("endTime") != null,
-                SysLoginLog::getLoginTime, params.get("beginTime"), params.get("endTime"))
+            .between(logininfor.getBeginTime() != null && logininfor.getEndTime() != null,
+                SysLoginLog::getLoginTime, logininfor.getBeginTime(), logininfor.getEndTime())
             .orderByDesc(SysLoginLog::getInfoId));
     }
 

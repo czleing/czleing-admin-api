@@ -52,6 +52,18 @@ public class ${ClassName}Bo extends ${Entity} {
     private $column.javaType $column.javaField;
 
 #end
+#if($column.queryType == 'BETWEEN')
+    /**
+     * $column.columnComment 开始
+     */
+    private $column.javaType ${column.javaField}Begin;
+
+    /**
+     * $column.columnComment 结束
+     */
+    private $column.javaType ${column.javaField}End;
+
+#end
 #end
 
 }

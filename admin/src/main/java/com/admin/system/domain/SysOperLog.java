@@ -1,18 +1,17 @@
 package com.admin.system.domain;
 
+import com.admin.common.annotation.ExcelDictFormat;
+import com.admin.common.convert.ExcelDictConvert;
+import com.admin.common.core.domain.BaseEntity;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.admin.common.annotation.ExcelDictFormat;
-import com.admin.common.convert.ExcelDictConvert;
 import lombok.Data;
 
 import java.io.Serializable;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * 操作日志记录表 oper_log
@@ -23,7 +22,7 @@ import java.util.Map;
 @Data
 @TableName("sys_oper_log")
 @ExcelIgnoreUnannotated
-public class SysOperLog implements Serializable {
+public class SysOperLog extends BaseEntity implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -132,11 +131,5 @@ public class SysOperLog implements Serializable {
      */
     @ExcelProperty(value = "操作时间")
     private Date operTime;
-
-    /**
-     * 请求参数
-     */
-    @TableField(exist = false)
-    private Map<String, Object> params = new HashMap<>();
 
 }

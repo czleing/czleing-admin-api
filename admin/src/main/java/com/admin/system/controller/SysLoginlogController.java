@@ -4,7 +4,6 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.admin.common.annotation.Log;
 import com.admin.common.constant.CacheConstants;
 import com.admin.common.core.controller.BaseController;
-import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.R;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
@@ -37,8 +36,8 @@ public class SysLoginlogController extends BaseController {
      */
     @SaCheckPermission("system:loginlog:list")
     @PostMapping("/list")
-    public TableDataInfo<SysLoginLog> list(@RequestBody SysLoginLog logininfor, @RequestBody PageQuery pageQuery) {
-        return logininforService.selectPageLogininforList(logininfor, pageQuery);
+    public TableDataInfo<SysLoginLog> list(@RequestBody SysLoginLog logininfor) {
+        return logininforService.selectPageLogininforList(logininfor);
     }
 
     /**

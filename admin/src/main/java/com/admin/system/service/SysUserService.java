@@ -3,16 +3,6 @@ package com.admin.system.service;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.ObjectUtil;
-import com.admin.system.domain.SysPost;
-import com.admin.system.domain.SysUserPost;
-import com.admin.system.domain.SysUserRole;
-import com.admin.system.mapper.*;
-import com.baomidou.mybatisplus.core.conditions.Wrapper;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.admin.common.constant.CacheNames;
 import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.entity.SysDept;
@@ -25,7 +15,16 @@ import com.admin.common.helper.DataBaseHelper;
 import com.admin.common.helper.LoginHelper;
 import com.admin.common.utils.StreamUtils;
 import com.admin.common.utils.StringUtils;
+import com.admin.system.domain.SysPost;
+import com.admin.system.domain.SysUserPost;
+import com.admin.system.domain.SysUserRole;
 import com.admin.system.mapper.*;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
@@ -34,7 +33,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
 /**
  * 用户 业务层处理
@@ -53,8 +51,8 @@ public class SysUserService implements UserService {
     private final SysUserRoleMapper userRoleMapper;
     private final SysUserPostMapper userPostMapper;
 
-    public TableDataInfo<SysUser> selectPageUserList(SysUser user, PageQuery pageQuery) {
-        Page<SysUser> page = baseMapper.selectPageUserList(pageQuery.build(), this.buildQueryWrapper(user));
+    public TableDataInfo<SysUser> selectPageUserList(SysUser user) {
+        Page<SysUser> page = baseMapper.selectPageUserList(user.getPage().build(), this.buildQueryWrapper(user));
         return TableDataInfo.build(page);
     }
 
@@ -69,15 +67,14 @@ public class SysUserService implements UserService {
     }
 
     private Wrapper<SysUser> buildQueryWrapper(SysUser user) {
-        Map<String, Object> params = user.getParams();
         QueryWrapper<SysUser> wrapper = Wrappers.query();
         wrapper.eq("u.is_deleted", false)
             .eq(ObjectUtil.isNotNull(user.getUserId()), "u.user_id", user.getUserId())
             .like(StringUtils.isNotBlank(user.getUserName()), "u.user_name", user.getUserName())
             .eq(user.getIsEnabled() != null, "u.is_enabled", user.getIsEnabled())
             .like(StringUtils.isNotBlank(user.getPhonenumber()), "u.phonenumber", user.getPhonenumber())
-            .between(params.get("beginTime") != null && params.get("endTime") != null,
-                "u.create_time", params.get("beginTime"), params.get("endTime"))
+            .between(user.getBeginTime() != null && user.getEndTime() != null,
+                "u.create_time", user.getBeginTime(), user.getEndTime())
             .in(user.getIds() != null, "u.user_id", user.getIds())
             .and(ObjectUtil.isNotNull(user.getDeptId()), w -> {
                 List<SysDept> deptList = deptMapper.selectList(new LambdaQueryWrapper<SysDept>()
