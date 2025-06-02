@@ -27,10 +27,12 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -68,6 +70,13 @@ public class SysUserService implements UserService {
 
     private Wrapper<SysUser> buildQueryWrapper(SysUser user) {
         QueryWrapper<SysUser> wrapper = Wrappers.query();
+        List<Long> userIds = new ArrayList<>();
+        if (StringUtils.isNotBlank(user.getRoleKey())) {
+            userIds = userRoleMapper.selectUserIdsByRoleKey(user.getRoleKey());
+            if (CollectionUtils.isEmpty(userIds)) {
+                userIds.add(-1l);
+            }
+        }
         wrapper.eq("u.is_deleted", false)
             .eq(ObjectUtil.isNotNull(user.getUserId()), "u.user_id", user.getUserId())
             .like(StringUtils.isNotBlank(user.getUserName()), "u.user_name", user.getUserName())
@@ -76,6 +85,7 @@ public class SysUserService implements UserService {
             .between(user.getBeginTime() != null && user.getEndTime() != null,
                 "u.create_time", user.getBeginTime(), user.getEndTime())
             .in(user.getIds() != null, "u.user_id", user.getIds())
+            .in(CollectionUtils.isNotEmpty(userIds), "u.user_id", userIds)
             .and(ObjectUtil.isNotNull(user.getDeptId()), w -> {
                 List<SysDept> deptList = deptMapper.selectList(new LambdaQueryWrapper<SysDept>()
                     .select(SysDept::getDeptId)

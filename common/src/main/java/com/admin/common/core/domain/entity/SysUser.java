@@ -162,6 +162,12 @@ public class SysUser extends BaseEntity {
      */
     @TableField(exist = false)
     private Long roleId;
+    
+    /**
+     * 数据权限 当前角色标识
+     */
+    @TableField(exist = false)
+    private String roleKey;
 
     public SysUser(Long userId) {
         this.userId = userId;

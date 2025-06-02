@@ -14,4 +14,5 @@ public interface SysUserRoleMapper extends BaseMapperPlus<SysUserRoleMapper, Sys
 
     List<Long> selectUserIdsByRoleId(Long roleId);
 
+    List<Long> selectUserIdsByRoleKey(String roleKey);
 }

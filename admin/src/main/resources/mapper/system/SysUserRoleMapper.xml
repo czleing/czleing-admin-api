@@ -8,4 +8,11 @@
             on u.user_id = sur.user_id and sur.role_id = #{roleId}
     </select>
 
+    <select id="selectUserIdsByRoleKey" resultType="Long">
+        select
+            a.user_id
+        from sys_user_role a
+        inner join sys_role b on b.role_id = a.role_id
+        where b.role_key = #{roleKey}
+    </select>
 </mapper>
