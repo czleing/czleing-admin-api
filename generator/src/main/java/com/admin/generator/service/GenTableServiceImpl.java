@@ -58,7 +58,7 @@ import java.util.zip.ZipOutputStream;
 @Slf4j
 @RequiredArgsConstructor
 @Service
-public class GenTableServiceImpl implements IGenTableService {
+public class GenTableServiceImpl {
 
     private final GenTableMapper baseMapper;
     private final GenTableColumnMapper genTableColumnMapper;
@@ -70,7 +70,6 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param tableId 业务字段编号
      * @return 业务字段集合
      */
-    @Override
     public List<GenTableColumn> selectGenTableColumnListByTableId(Long tableId) {
         return genTableColumnMapper.selectList(new LambdaQueryWrapper<GenTableColumn>()
             .eq(GenTableColumn::getTableId, tableId)
@@ -83,31 +82,27 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param id 业务ID
      * @return 业务信息
      */
-    @Override
     public GenTable selectGenTableById(Long id) {
         GenTable genTable = baseMapper.selectGenTableById(id);
         setTableFromOptions(genTable);
         return genTable;
     }
 
-    @Override
-    public TableDataInfo<GenTable> selectPageGenTableList(GenTable genTable, PageQuery pageQuery) {
-        Page<GenTable> page = baseMapper.selectPage(pageQuery.build(), this.buildGenTableQueryWrapper(genTable));
+    public TableDataInfo<GenTable> selectPageGenTableList(GenTable genTable) {
+        Page<GenTable> page = baseMapper.selectPage(genTable.getPage().build(), this.buildGenTableQueryWrapper(genTable));
         return TableDataInfo.build(page);
     }
 
     private QueryWrapper<GenTable> buildGenTableQueryWrapper(GenTable genTable) {
-        Map<String, Object> params = genTable.getParams();
         QueryWrapper<GenTable> wrapper = Wrappers.query();
         wrapper.like(StringUtils.isNotBlank(genTable.getTableName()), "lower(table_name)", StringUtils.lowerCase(genTable.getTableName()))
             .like(StringUtils.isNotBlank(genTable.getTableComment()), "lower(table_comment)", StringUtils.lowerCase(genTable.getTableComment()))
-            .between(params.get("beginTime") != null && params.get("endTime") != null,
-                "create_time", params.get("beginTime"), params.get("endTime")).orderByDesc("create_time");
+            .between(genTable.getBeginTime() != null && genTable.getEndTime() != null,
+                "create_time", genTable.getBeginTime(), genTable.getEndTime()).orderByDesc("create_time");
         return wrapper;
     }
 
 
-    @Override
     public TableDataInfo<GenTable> selectPageDbTableList(GenTable genTable, PageQuery pageQuery) {
         Page<GenTable> page = baseMapper.selectPageDbTableList(pageQuery.build(), genTable);
         return TableDataInfo.build(page);
@@ -119,7 +114,6 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param tableNames 表名称组
      * @return 数据库表集合
      */
-    @Override
     public List<GenTable> selectDbTableListByNames(String[] tableNames) {
         return baseMapper.selectDbTableListByNames(tableNames);
     }
@@ -129,7 +123,6 @@ public class GenTableServiceImpl implements IGenTableService {
      *
      * @return 表信息集合
      */
-    @Override
     public List<GenTable> selectGenTableAll() {
         return baseMapper.selectGenTableAll();
     }
@@ -141,7 +134,6 @@ public class GenTableServiceImpl implements IGenTableService {
      * @return 结果
      */
     @Transactional(rollbackFor = Exception.class)
-    @Override
     public void updateGenTable(GenTable genTable) {
         String options = JsonUtils.toJsonString(genTable.getParams());
         genTable.setOptions(options);
@@ -164,7 +156,6 @@ public class GenTableServiceImpl implements IGenTableService {
      * @return 结果
      */
     @Transactional(rollbackFor = Exception.class)
-    @Override
     public void deleteGenTableByIds(Long[] tableIds) {
         List<Long> ids = Arrays.asList(tableIds);
         baseMapper.deleteBatchIds(ids);
@@ -177,7 +168,6 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param tableList 导入表列表
      */
     @Transactional(rollbackFor = Exception.class)
-    @Override
     public void importGenTable(List<GenTable> tableList) {
         String operName = LoginHelper.getUsername();
         try {
@@ -209,7 +199,6 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param tableId 表编号
      * @return 预览数据列表
      */
-    @Override
     public Map<String, String> previewCode(Long tableId) {
         Map<String, String> dataMap = new LinkedHashMap<>();
         // 查询表信息
@@ -246,7 +235,6 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param tableName 表名称
      * @return 数据
      */
-    @Override
     public byte[] downloadCode(String tableName) {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         ZipOutputStream zip = new ZipOutputStream(outputStream);
@@ -260,7 +248,6 @@ public class GenTableServiceImpl implements IGenTableService {
      *
      * @param tableName 表名称
      */
-    @Override
     public void generatorCode(String tableName) {
         // 查询表信息
         GenTable table = baseMapper.selectGenTableByName(tableName);
@@ -328,7 +315,6 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param tableName 表名称
      */
     @Transactional(rollbackFor = Exception.class)
-    @Override
     public void synchDb(String tableName) {
         GenTable table = baseMapper.selectGenTableByName(tableName);
         table.setPackageName(table.getPackageName() + "." + table.getModuleName());
@@ -378,7 +364,6 @@ public class GenTableServiceImpl implements IGenTableService {
      * @param tableNames 表数组
      * @return 数据
      */
-    @Override
     public byte[] downloadCode(String[] tableNames) {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         ZipOutputStream zip = new ZipOutputStream(outputStream);
@@ -435,7 +420,6 @@ public class GenTableServiceImpl implements IGenTableService {
      *
      * @param genTable 业务信息
      */
-    @Override
     public void validateEdit(GenTable genTable) {
         if (GenConstants.TPL_TREE.equals(genTable.getTplCategory())) {
             String options = JsonUtils.toJsonString(genTable.getParams());

@@ -11,6 +11,7 @@ import org.apache.commons.lang3.ArrayUtils;
 import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 业务表 gen_table
@@ -202,6 +203,9 @@ public class GenTable extends BaseEntity {
      * 生成Menu（0：不生成；1：生成）
      */
     private Integer genMenu;
+
+    @TableField(exist = false)
+    private Map<String, Object> params;
 
     public boolean isSub() {
         return isSub(this.tplCategory);

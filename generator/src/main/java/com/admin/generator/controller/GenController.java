@@ -11,7 +11,7 @@ import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
 import com.admin.generator.domain.GenTable;
 import com.admin.generator.domain.GenTableColumn;
-import com.admin.generator.service.IGenTableService;
+import com.admin.generator.service.GenTableServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -33,15 +33,15 @@ import java.util.Map;
 @RequestMapping("/tool/gen")
 public class GenController extends BaseController {
 
-    private final IGenTableService genTableService;
+    private final GenTableServiceImpl genTableService;
 
     /**
      * 查询代码生成列表
      */
     @SaCheckPermission("tool:gen:list")
     @PostMapping("/list")
-    public TableDataInfo<GenTable> genList(@RequestBody GenTable genTable, @RequestBody PageQuery pageQuery) {
-        return genTableService.selectPageGenTableList(genTable, pageQuery);
+    public TableDataInfo<GenTable> genList(@RequestBody GenTable genTable) {
+        return genTableService.selectPageGenTableList(genTable);
     }
 
     /**
