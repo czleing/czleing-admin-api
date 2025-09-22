@@ -1,7 +1,7 @@
 package com.admin.system.mapper;
 
+import com.admin.common.core.domain.entity.SysPost;
 import com.admin.common.core.mapper.BaseMapperPlus;
-import com.admin.system.domain.SysPost;
 
 import java.util.List;
 

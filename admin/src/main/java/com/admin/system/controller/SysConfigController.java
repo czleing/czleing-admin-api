@@ -8,6 +8,7 @@ import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
 import com.admin.common.utils.poi.ExcelUtil;
 import com.admin.system.domain.SysConfig;
+import com.admin.system.domain.vo.SysConfigQuery;
 import com.admin.system.service.SysConfigService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
@@ -34,7 +35,7 @@ public class SysConfigController extends BaseController {
      */
     @SaCheckPermission("system:config:list")
     @PostMapping("/list")
-    public TableDataInfo<SysConfig> list(@RequestBody SysConfig config) {
+    public TableDataInfo<SysConfig> list(@RequestBody SysConfigQuery config) {
         return configService.selectPageConfigList(config);
     }
 
@@ -44,7 +45,7 @@ public class SysConfigController extends BaseController {
     @Log(title = "参数管理", businessType = BusinessType.EXPORT)
     @SaCheckPermission("system:config:export")
     @PostMapping("/export")
-    public void export(@RequestBody SysConfig config, HttpServletResponse response) {
+    public void export(@RequestBody SysConfigQuery config, HttpServletResponse response) {
         List<SysConfig> list = configService.selectConfigList(config);
         ExcelUtil.exportExcel(list, "参数数据", SysConfig.class, response);
     }

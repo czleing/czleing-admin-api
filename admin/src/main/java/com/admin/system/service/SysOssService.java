@@ -11,8 +11,7 @@ import com.admin.common.utils.StringUtils;
 import com.admin.common.utils.file.FileUtils;
 import com.admin.common.utils.spring.SpringUtils;
 import com.admin.system.domain.SysOss;
-import com.admin.system.domain.bo.SysOssBo;
-import com.admin.system.domain.vo.SysOssVo;
+import com.admin.system.domain.vo.SysOssQuery;
 import com.admin.system.mapper.SysOssMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
@@ -40,17 +39,17 @@ import java.util.stream.Collectors;
 public class SysOssService implements OssService {
 
     private final SysOssMapper baseMapper;
-    public TableDataInfo<SysOssVo> queryPageList(SysOssBo bo) {
+    public TableDataInfo<SysOssQuery> queryPageList(SysOssQuery bo) {
         LambdaQueryWrapper<SysOss> lqw = buildQueryWrapper(bo);
-        Page<SysOssVo> result = baseMapper.selectVoPage(bo.getPage().build(), lqw);
-        List<SysOssVo> filterResult = result.getRecords().stream().map(this::matchingUrl).collect(Collectors.toList());
+        Page<SysOssQuery> result = baseMapper.selectVoPage(bo.getPage().build(), lqw);
+        List<SysOssQuery> filterResult = result.getRecords().stream().map(this::matchingUrl).collect(Collectors.toList());
         result.setRecords(filterResult);
         return TableDataInfo.build(result);
     }
-    public List<SysOssVo> listByIds(Collection<Long> ossIds) {
-        List<SysOssVo> list = new ArrayList<>();
+    public List<SysOssQuery> listByIds(Collection<Long> ossIds) {
+        List<SysOssQuery> list = new ArrayList<>();
         for (Long id : ossIds) {
-            SysOssVo vo = SpringUtils.getAopProxy(this).getById(id);
+            SysOssQuery vo = SpringUtils.getAopProxy(this).getById(id);
             if (ObjectUtil.isNotNull(vo)) {
                 list.add(this.matchingUrl(vo));
             }
@@ -62,7 +61,7 @@ public class SysOssService implements OssService {
     public String selectUrlByIds(String ossIds) {
         List<String> list = new ArrayList<>();
         for (Long id : StringUtils.splitTo(ossIds, Convert::toLong)) {
-            SysOssVo vo = SpringUtils.getAopProxy(this).getById(id);
+            SysOssQuery vo = SpringUtils.getAopProxy(this).getById(id);
             if (ObjectUtil.isNotNull(vo)) {
                 list.add(this.matchingUrl(vo).getUrl());
             }
@@ -70,25 +69,23 @@ public class SysOssService implements OssService {
         return String.join(StringUtils.SEPARATOR, list);
     }
 
-    private LambdaQueryWrapper<SysOss> buildQueryWrapper(SysOssBo bo) {
+    private LambdaQueryWrapper<SysOss> buildQueryWrapper(SysOssQuery bo) {
         LambdaQueryWrapper<SysOss> lqw = Wrappers.lambdaQuery();
         lqw.like(StringUtils.isNotBlank(bo.getFileName()), SysOss::getFileName, bo.getFileName());
         lqw.like(StringUtils.isNotBlank(bo.getOriginalName()), SysOss::getOriginalName, bo.getOriginalName());
         lqw.eq(StringUtils.isNotBlank(bo.getFileSuffix()), SysOss::getFileSuffix, bo.getFileSuffix());
         lqw.eq(StringUtils.isNotBlank(bo.getUrl()), SysOss::getUrl, bo.getUrl());
-        lqw.between(bo.getBeginTime() != null && bo.getEndTime() != null,
-            SysOss::getCreateTime, bo.getBeginTime(), bo.getEndTime());
         lqw.eq(StringUtils.isNotBlank(bo.getCreateBy()), SysOss::getCreateBy, bo.getCreateBy());
         lqw.eq(StringUtils.isNotBlank(bo.getService()), SysOss::getService, bo.getService());
         return lqw;
     }
 
     @Cacheable(cacheNames = CacheNames.SYS_OSS, key = "#ossId")
-    public SysOssVo getById(Long ossId) {
+    public SysOssQuery getById(Long ossId) {
         return baseMapper.selectVoById(ossId);
     }
     public void download(Long ossId, HttpServletResponse response) throws IOException {
-        SysOssVo sysOss = SpringUtils.getAopProxy(this).getById(ossId);
+        SysOssQuery sysOss = SpringUtils.getAopProxy(this).getById(ossId);
         if (ObjectUtil.isNull(sysOss)) {
             throw new ServiceException("文件数据不存在!");
         }
@@ -104,7 +101,7 @@ public class SysOssService implements OssService {
         //    throw new ServiceException(e.getMessage());
         //}
     }
-    public SysOssVo upload(MultipartFile file) {
+    public SysOssQuery upload(MultipartFile file) {
         String originalfileName = file.getOriginalFilename();
         String suffix = StringUtils.substring(originalfileName, originalfileName.lastIndexOf("."), originalfileName.length());
         //todo
@@ -123,7 +120,7 @@ public class SysOssService implements OssService {
         //oss.setOriginalName(originalfileName);
         //oss.setService(storage.getConfigKey());
         baseMapper.insert(oss);
-        SysOssVo sysOssVo = new SysOssVo();
+        SysOssQuery sysOssVo = new SysOssQuery();
         BeanCopyUtils.copy(oss, sysOssVo);
         return this.matchingUrl(sysOssVo);
     }
@@ -145,7 +142,7 @@ public class SysOssService implements OssService {
      * @param oss OSS对象
      * @return oss 匹配Url的OSS对象
      */
-    private SysOssVo matchingUrl(SysOssVo oss) {
+    private SysOssQuery matchingUrl(SysOssQuery oss) {
         //OssClient storage = OssFactory.instance(oss.getService());
         //// 仅修改桶类型为 private 的URL，临时URL时长为120s
         //if (AccessPolicyType.PRIVATE == storage.getAccessPolicy()) {

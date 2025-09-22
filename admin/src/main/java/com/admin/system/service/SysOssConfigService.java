@@ -11,7 +11,7 @@ import com.admin.common.utils.StringUtils;
 import com.admin.common.utils.redis.CacheUtils;
 import com.admin.system.domain.SysOssConfig;
 import com.admin.system.domain.bo.SysOssConfigBo;
-import com.admin.system.domain.vo.SysOssConfigVo;
+import com.admin.system.domain.vo.SysOssConfigQuery;
 import com.admin.system.mapper.SysOssConfigMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -56,18 +56,18 @@ public class SysOssConfigService {
         }
     }
 
-    public SysOssConfigVo queryById(Long ossConfigId) {
+    public SysOssConfigQuery queryById(Long ossConfigId) {
         return baseMapper.selectVoById(ossConfigId);
     }
 
-    public TableDataInfo<SysOssConfigVo> queryPageList(SysOssConfigBo bo) {
+    public TableDataInfo<SysOssConfigQuery> queryPageList(SysOssConfigQuery bo) {
         LambdaQueryWrapper<SysOssConfig> lqw = buildQueryWrapper(bo);
-        Page<SysOssConfigVo> result = baseMapper.selectVoPage(bo.getPage().build(), lqw);
+        Page<SysOssConfigQuery> result = baseMapper.selectVoPage(bo.getPage().build(), lqw);
         return TableDataInfo.build(result);
     }
 
 
-    private LambdaQueryWrapper<SysOssConfig> buildQueryWrapper(SysOssConfigBo bo) {
+    private LambdaQueryWrapper<SysOssConfig> buildQueryWrapper(SysOssConfigQuery bo) {
         LambdaQueryWrapper<SysOssConfig> lqw = Wrappers.lambdaQuery();
         lqw.eq(StringUtils.isNotBlank(bo.getConfigKey()), SysOssConfig::getConfigKey, bo.getConfigKey());
         lqw.like(StringUtils.isNotBlank(bo.getBucketName()), SysOssConfig::getBucketName, bo.getBucketName());

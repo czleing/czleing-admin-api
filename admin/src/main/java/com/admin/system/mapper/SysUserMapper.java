@@ -1,5 +1,6 @@
 package com.admin.system.mapper;
 
+import com.admin.common.core.domain.vo.SysUserQuery;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.toolkit.Constants;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -16,7 +17,7 @@ import java.util.List;
  *
  * @author Lion Li
  */
-public interface SysUserMapper extends BaseMapperPlus<SysUserMapper, SysUser, SysUser> {
+public interface SysUserMapper extends BaseMapperPlus<SysUserMapper, SysUser, SysUserQuery> {
 
     @DataPermission({
         @DataColumn(key = "deptName", value = "d.dept_id"),

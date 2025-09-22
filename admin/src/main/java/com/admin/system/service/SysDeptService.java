@@ -4,6 +4,7 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.lang.tree.Tree;
 import cn.hutool.core.util.ObjectUtil;
+import com.admin.common.core.domain.vo.SysDeptQuery;
 import com.admin.system.mapper.SysDeptMapper;
 import com.admin.system.mapper.SysRoleMapper;
 import com.admin.system.mapper.SysUserMapper;
@@ -49,7 +50,7 @@ public class SysDeptService implements DeptService {
      * @param dept 部门信息
      * @return 部门信息集合
      */
-    public List<SysDept> selectDeptList(SysDept dept) {
+    public List<SysDept> selectDeptList(SysDeptQuery dept) {
         LambdaQueryWrapper<SysDept> lqw = new LambdaQueryWrapper<>();
         lqw.eq(SysDept::getIsDeleted, false)
             .eq(ObjectUtil.isNotNull(dept.getDeptId()), SysDept::getDeptId, dept.getDeptId())
@@ -67,7 +68,7 @@ public class SysDeptService implements DeptService {
      * @param dept 部门信息
      * @return 部门树信息集合
      */
-    public List<Tree<Long>> selectDeptTreeList(SysDept dept) {
+    public List<Tree<Long>> selectDeptTreeList(SysDeptQuery dept) {
         List<SysDept> depts = this.selectDeptList(dept);
         return buildDeptTreeSelect(depts);
     }
@@ -191,7 +192,7 @@ public class SysDeptService implements DeptService {
      */
     public void checkDeptDataScope(Long deptId) {
         if (!LoginHelper.isAdmin()) {
-            SysDept dept = new SysDept();
+            SysDeptQuery dept = new SysDeptQuery();
             dept.setDeptId(deptId);
             List<SysDept> depts = this.selectDeptList(dept);
             if (CollUtil.isEmpty(depts)) {

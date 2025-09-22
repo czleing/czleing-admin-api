@@ -13,6 +13,8 @@ import com.admin.common.core.domain.R;
 import com.admin.common.core.domain.entity.SysDept;
 import com.admin.common.core.domain.entity.SysRole;
 import com.admin.common.core.domain.entity.SysUser;
+import com.admin.common.core.domain.vo.SysDeptQuery;
+import com.admin.common.core.domain.vo.SysUserQuery;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
 import com.admin.common.excel.ExcelResult;
@@ -60,7 +62,7 @@ public class SysUserController extends BaseController {
      */
     @SaCheckPermission("system:user:list")
     @PostMapping("/list")
-    public TableDataInfo<SysUser> list(@RequestBody SysUser user) {
+    public TableDataInfo<SysUser> list(@RequestBody SysUserQuery user) {
         return userService.selectPageUserList(user);
     }
 
@@ -69,7 +71,7 @@ public class SysUserController extends BaseController {
      */
     @SaCheckLogin
     @PostMapping("/selectUser")
-    public TableDataInfo<SysUser> selectUser(@RequestBody SysUser user) {
+    public TableDataInfo<SysUser> selectUser(@RequestBody SysUserQuery user) {
         return userService.selectPageUserList(user);
     }
 
@@ -79,7 +81,7 @@ public class SysUserController extends BaseController {
     @Log(title = "用户管理", businessType = BusinessType.EXPORT)
     @SaCheckPermission("system:user:export")
     @PostMapping("/export")
-    public void export(@RequestBody SysUser user, HttpServletResponse response) {
+    public void export(@RequestBody SysUserQuery user, HttpServletResponse response) {
         List<SysUser> list = userService.selectUserList(user);
         List<SysUserExportVo> listVo = BeanUtil.copyToList(list, SysUserExportVo.class);
         for (int i = 0; i < list.size(); i++) {
@@ -250,7 +252,7 @@ public class SysUserController extends BaseController {
      */
     @SaCheckPermission("system:user:list")
     @PostMapping("/deptTree")
-    public R<List<Tree<Long>>> deptTree(@RequestBody SysDept dept) {
+    public R<List<Tree<Long>>> deptTree(@RequestBody SysDeptQuery dept) {
         return R.ok(deptService.selectDeptTreeList(dept));
     }
 

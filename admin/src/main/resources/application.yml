@@ -1,9 +1,9 @@
 # 项目相关配置
-ruoyi:
+admin:
   # 名称
-  name: Base-Api
+  name: base-api
   # 版本
-  version: ${ruoyi-plus.version}
+  version: 1.0
   # 版权年份
   copyrightYear: 2024
   # 实例演示开关
@@ -50,7 +50,7 @@ user:
 # Spring配置
 spring:
   application:
-    name: ${ruoyi.name}
+    name: ${admin.name}
   # 资源信息
   messages:
     # 国际化资源文件路径
@@ -80,6 +80,9 @@ spring:
       indent_output: false
       # 忽略无法转换的对象
       fail_on_empty_beans: false
+    mapper:
+      AUTO_DETECT_IS_GETTERS: false  # 关键配置：禁用isXxx()方法的自动检测
+      AUTO_DETECT_GETTERS: true      # 启用getXxx()方法的检测
     deserialization:
       # 允许对象忽略json中不存在的属性
       fail_on_unknown_properties: false
@@ -184,28 +187,6 @@ mybatis-encryptor:
   publicKey:
   privateKey:
 
-# Swagger配置
-swagger:
-  info:
-    # 标题
-    title: '标题：${ruoyi.name}后台管理系统_接口文档'
-    # 描述
-    description: '描述：用于管理集团旗下公司的人员信息,具体包括XXX,XXX模块...'
-    # 版本
-    version: '版本号: ${ruoyi-plus.version}'
-    # 作者信息
-    contact:
-      name: zhangsan
-      email: zhangsan@qq.com
-      url: http://localhost/ruoyi-plus
-  components:
-    # 鉴权方式配置
-    security-schemes:
-      apiKey:
-        type: APIKEY
-        in: HEADER
-        name: ${sa-token.token-name}
-
 springdoc:
   api-docs:
     # 是否开启接口文档
@@ -213,14 +194,28 @@ springdoc:
   swagger-ui:
     # 持久化认证数据
     persistAuthorization: true
+  paths-to-exclude: /demo/**, /tool/**
+  info:
+    # 标题
+    title: '标题：${admin.name}后台管理系统接口文档'
+    # 描述
+    description: '描述：用于管理XXX...'
+    # 版本
+    version: '版本号: ${admin.version}'
+  components:
+    # 鉴权方式配置
+    security-schemes:
+      apiKey:
+        type: APIKEY
+        in: HEADER
+        name: ${sa-token.token-name}
   #这里定义了两个分组，可定义多个，也可以不定义
   group-configs:
-    - group: 1.系统模块
+    - group: 1.业务模块
       packages-to-scan: com.admin
-    - group: 2.代码生成模块
-      packages-to-scan: com.admin.generator
-    - group: 3.演示模块
-      packages-to-scan: com.admin.demo
+      packages-to-exclude: com.admin.system,com.admin.common,com.admin.auth
+    - group: 2.系统模块
+      packages-to-scan: com.admin.system,com.admin.common,com.admin.auth
 
 # 防止XSS攻击
 xss:

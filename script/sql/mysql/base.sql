@@ -28,7 +28,7 @@ CREATE TABLE `sys_user` (
 --
 -- 初始化用户表数据
 --
-INSERT INTO `sys_user` VALUES (1,103,'admin','超级管理员','sys_user','','15888888888','1','','$2a$10$N7oK7lo3wU3Q9a..6NBwBuqHU.aPjSKJ60VeAShBetUyFDiJKOxg.',1,0,'127.0.0.1','2024-02-22 14:05:37','admin','2023-11-23 11:34:38','admin','2024-02-22 14:05:37','管理员'),(1759874766193635330,1760201103181643777,'developer','开发人员','sys_user','123@qq.com','13800138000','1','','$2a$10$zQxR0NQDT5uD85znOHMn1.JXec/KPJm.LSCBxKaDnVyjOoI/EueW2',0,0,'',NULL,'admin','2024-02-20 17:36:56','admin','2024-02-22 15:11:20','开发人员');
+INSERT INTO `sys_user` VALUES (1,103,'admin','超级管理员','sys_user','','15888888888','1','','$2a$10$zQxR0NQDT5uD85znOHMn1.JXec/KPJm.LSCBxKaDnVyjOoI/EueW2',1,0,'127.0.0.1','2024-02-22 14:05:37','admin','2023-11-23 11:34:38','admin','2024-02-22 14:05:37','管理员'),(1759874766193635330,1760201103181643777,'developer','开发人员','sys_user','123@qq.com','13800138000','1','','$2a$10$zQxR0NQDT5uD85znOHMn1.JXec/KPJm.LSCBxKaDnVyjOoI/EueW2',0,0,'',NULL,'admin','2024-02-20 17:36:56','admin','2024-02-22 15:11:20','开发人员');
 
 --
 -- 2、部门表
@@ -91,7 +91,7 @@ CREATE TABLE `sys_menu` (
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `sort`, `path`, `component`, `query_param`, `is_frame`, `is_cache`, `menu_type`, `is_hidden`, `is_enabled`, `permission`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `need_login`) VALUES
 (1, '系统管理', 0, 99, 'system', 'RouterView', '', 0, 0, 'M', 0, 1, '', 'SettingFilled', 'admin', '2023-11-23 11:34:39', 'admin', '2024-02-19 16:13:14', '系统管理目录', 1),
 (2, '系统监控', 0, 97, 'monitor', 'RouterView', '', 0, 0, 'M', 0, 0, '', '', 'admin', '2023-11-23 11:34:39', 'admin', '2025-01-06 15:12:15', '系统监控目录', 1),
-(3, '系统工具', 0, 98, 'tool', '', '', 0, 0, 'M', 0, 1, '', 'ToolOutlined', 'admin', '2023-11-23 11:34:39', 'admin', '2025-01-10 17:25:51', '系统工具目录', 1),
+(3, '系统工具', 0, 98, 'tool', '', '', 0, 0, 'M', 0, 0, '', 'ToolOutlined', 'admin', '2023-11-23 11:34:39', 'admin', '2025-01-10 17:25:51', '系统工具目录', 1),
 (100, '用户管理', 1, 1, 'user', 'modules/system/user/index', '', 0, 1, 'C', 0, 1, 'system:user:list', 'TeamOutlined', 'admin', '2023-11-23 11:34:39', 'admin', '2024-02-19 16:14:18', '用户管理菜单', 1),
 (101, '角色管理', 1, 2, 'role', 'modules/system/role/index', '', 0, 1, 'C', 0, 1, 'system:role:list', 'SolutionOutlined', 'admin', '2023-11-23 11:34:39', 'admin', '2024-02-19 16:15:24', '角色管理菜单', 1),
 (102, '菜单管理', 1, 3, 'menu', 'modules/system/menu/index', '', 0, 1, 'C', 0, 1, 'system:menu:list', 'BarsOutlined', 'admin', '2023-11-23 11:34:39', 'admin', '2024-02-19 16:16:06', '菜单管理菜单', 1),
@@ -104,7 +104,6 @@ INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `sort`, `path`, `co
 (109, '在线用户', 2, 1, 'online', 'monitor/online/index', '', 0, 0, 'C', 0, 0, 'monitor:online:list', '', 'admin', '2023-11-23 11:34:40', 'admin', '2025-01-06 15:05:36', '在线用户菜单', 1),
 (112, '缓存列表', 2, 6, 'cacheList', 'monitor/cache/list', '', 0, 0, 'C', 0, 0, 'monitor:cache:list', '', 'admin', '2023-11-23 11:34:40', 'admin', '2025-01-06 15:05:43', '缓存列表菜单', 1),
 (113, '缓存监控', 2, 5, 'cache', 'monitor/cache/index', '', 0, 0, 'C', 0, 0, 'monitor:cache:list', '', 'admin', '2023-11-23 11:34:40', 'admin', '2025-01-06 15:05:40', '缓存监控菜单', 1),
-(115, '代码生成', 3, 2, 'gen', 'modules/tool/gen/index', '', 0, 1, 'C', 0, 1, 'tool:gen:list', 'CodeOutlined', 'admin', '2023-11-23 11:34:40', 'admin', '2024-03-18 22:53:40', '代码生成菜单', 1),
 (118, '文件管理', 1, 10, 'oss', 'system/oss/index', '', 0, 0, 'C', 0, 0, 'system:oss:list', '', 'admin', '2023-11-23 11:34:40', 'admin', '2024-01-28 19:48:29', '文件管理菜单', 1),
 (500, '操作日志', 108, 1, 'operate', 'modules/system/log/operate-log/index', '', 0, 0, 'C', 0, 1, 'system:operlog:list', '', 'admin', '2023-11-23 11:34:41', 'admin', '2025-01-10 17:58:29', '操作日志菜单', 1),
 (501, '登录日志', 108, 2, 'login', 'modules/system/log/login-log/index', '', 0, 0, 'C', 0, 1, 'monitor:loginlog:list', '', 'admin', '2023-11-23 11:34:41', 'admin', '2025-01-10 17:58:37', '登录日志菜单', 1),
@@ -157,12 +156,6 @@ INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `sort`, `path`, `co
 (1100, '在线查询', 109, 1, NULL, '', '', 0, 0, 'F', 0, 1, 'monitor:online:detail', '', 'admin', '2023-11-23 11:34:43', '', NULL, '', 1),
 (1101, '批量强退', 109, 2, NULL, '', '', 0, 0, 'F', 0, 1, 'monitor:online:batchLogout', '', 'admin', '2023-11-23 11:34:43', '', NULL, '', 1),
 (1102, '单条强退', 109, 3, NULL, '', '', 0, 0, 'F', 0, 1, 'monitor:online:forceLogout', '', 'admin', '2023-11-23 11:34:43', '', NULL, '', 1),
-(1120, '生成查询', 115, 1, NULL, '', '', 0, 0, 'F', 0, 1, 'tool:gen:detail', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
-(1121, '生成修改', 115, 2, NULL, '', '', 0, 0, 'F', 0, 1, 'tool:gen:update', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
-(1122, '生成删除', 115, 3, NULL, '', '', 0, 0, 'F', 0, 1, 'tool:gen:delete', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
-(1123, '导入代码', 115, 4, NULL, '', '', 0, 0, 'F', 0, 1, 'tool:gen:import', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
-(1124, '预览代码', 115, 5, NULL, '', '', 0, 0, 'F', 0, 1, 'tool:gen:preview', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
-(1125, '生成代码', 115, 6, NULL, '', '', 0, 0, 'F', 0, 1, 'tool:gen:code', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
 (1130, '文件查询', 118, 1, NULL, '', '', 0, 0, 'F', 0, 1, 'system:oss:detail', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
 (1131, '文件上传', 118, 2, NULL, '', '', 0, 0, 'F', 0, 1, 'system:oss:upload', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
 (1132, '文件下载', 118, 3, NULL, '', '', 0, 0, 'F', 0, 1, 'system:oss:download', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),

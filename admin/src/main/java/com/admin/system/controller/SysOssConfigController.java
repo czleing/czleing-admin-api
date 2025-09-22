@@ -11,7 +11,7 @@ import com.admin.common.core.validate.EditGroup;
 import com.admin.common.core.validate.QueryGroup;
 import com.admin.common.enums.BusinessType;
 import com.admin.system.domain.bo.SysOssConfigBo;
-import com.admin.system.domain.vo.SysOssConfigVo;
+import com.admin.system.domain.vo.SysOssConfigQuery;
 import com.admin.system.service.SysOssConfigService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
@@ -41,7 +41,7 @@ public class SysOssConfigController extends BaseController {
      */
     @SaCheckPermission("system:oss:list")
     @PostMapping("/list")
-    public TableDataInfo<SysOssConfigVo> list(@Validated(QueryGroup.class) @RequestBody SysOssConfigBo bo) {
+    public TableDataInfo<SysOssConfigQuery> list(@Validated(QueryGroup.class) @RequestBody SysOssConfigQuery bo) {
         return iSysOssConfigService.queryPageList(bo);
     }
 
@@ -52,7 +52,7 @@ public class SysOssConfigController extends BaseController {
      */
     @SaCheckPermission("system:oss:detail")
     @PostMapping("/detail/{ossConfigId}")
-    public R<SysOssConfigVo> getInfo(@NotNull(message = "主键不能为空")
+    public R<SysOssConfigQuery> getInfo(@NotNull(message = "主键不能为空")
                                      @PathVariable Long ossConfigId) {
         return R.ok(iSysOssConfigService.queryById(ossConfigId));
     }

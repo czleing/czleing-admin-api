@@ -6,6 +6,7 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.admin.common.core.domain.entity.SysRole;
 import com.admin.common.core.domain.model.LoginUser;
+import com.admin.common.core.domain.vo.SysRoleQuery;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.exception.ServiceException;
 import com.admin.common.helper.LoginHelper;
@@ -42,7 +43,7 @@ public class SysRoleService {
     private final SysRoleMenuMapper roleMenuMapper;
     private final SysUserRoleMapper userRoleMapper;
     private final SysRoleDeptMapper roleDeptMapper;
-    public TableDataInfo<SysRole> selectPageRoleList(SysRole role) {
+    public TableDataInfo<SysRole> selectPageRoleList(SysRoleQuery role) {
         Page<SysRole> page = baseMapper.selectPageRoleList(role.getPage().build(), this.buildQueryWrapper(role));
         return TableDataInfo.build(page);
     }
@@ -64,8 +65,6 @@ public class SysRoleService {
             .like(StringUtils.isNotBlank(role.getRoleName()), "r.role_name", role.getRoleName())
             .eq(role.getIsEnabled() != null, "r.is_enabled", role.getIsEnabled())
             .like(StringUtils.isNotBlank(role.getRoleKey()), "r.role_key", role.getRoleKey())
-            .between(role.getBeginTime() != null && role.getEndTime() != null,
-                "r.create_time", role.getBeginTime(), role.getEndTime())
             .orderByAsc("r.role_sort").orderByAsc("r.create_time");
         return wrapper;
     }

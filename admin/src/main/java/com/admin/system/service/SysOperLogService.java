@@ -7,6 +7,7 @@ import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.utils.StringUtils;
 import com.admin.common.utils.ip.AddressUtils;
 import com.admin.system.domain.SysOperLog;
+import com.admin.system.domain.vo.SysOperLogQuery;
 import com.admin.system.mapper.SysOperLogMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -43,7 +44,7 @@ public class SysOperLogService {
         operLog.setOperLocation(AddressUtils.getRealAddressByIP(operLog.getOperIp()));
         insertOperlog(operLog);
     }
-    public TableDataInfo<SysOperLog> selectPageOperLogList(SysOperLog operLog) {
+    public TableDataInfo<SysOperLog> selectPageOperLogList(SysOperLogQuery operLog) {
         LambdaQueryWrapper<SysOperLog> lqw = new LambdaQueryWrapper<SysOperLog>()
             .like(StringUtils.isNotBlank(operLog.getTitle()), SysOperLog::getTitle, operLog.getTitle())
             .eq(StringUtils.isNotBlank(operLog.getBusinessType()), SysOperLog::getBusinessType, operLog.getBusinessType())
@@ -54,8 +55,8 @@ public class SysOperLogService {
             })
             .eq(StringUtils.isNotBlank(operLog.getStatus()), SysOperLog::getStatus, operLog.getStatus())
             .like(StringUtils.isNotBlank(operLog.getOperName()), SysOperLog::getOperName, operLog.getOperName())
-            .between(operLog.getBeginTime() != null && operLog.getEndTime() != null,
-                SysOperLog::getOperTime, operLog.getBeginTime(), operLog.getEndTime());
+            .between(operLog.getOperTimeBegin() != null && operLog.getOperTimeEnd() != null,
+                SysOperLog::getOperTime, operLog.getOperTimeBegin(), operLog.getOperTimeEnd());
         if (StringUtils.isBlank(operLog.getPage().getOrderByColumn())) {
             operLog.getPage().setOrderByColumn("oper_id");
             operLog.getPage().setIsAsc("desc");
@@ -80,7 +81,7 @@ public class SysOperLogService {
      * @param operLog 操作日志对象
      * @return 操作日志集合
      */
-    public List<SysOperLog> selectOperLogList(SysOperLog operLog) {
+    public List<SysOperLog> selectOperLogList(SysOperLogQuery operLog) {
         return baseMapper.selectList(new LambdaQueryWrapper<SysOperLog>()
             .like(StringUtils.isNotBlank(operLog.getTitle()), SysOperLog::getTitle, operLog.getTitle())
             .eq(StringUtils.isNotBlank(operLog.getBusinessType()), SysOperLog::getBusinessType, operLog.getBusinessType())
@@ -91,8 +92,8 @@ public class SysOperLogService {
             })
             .eq(StringUtils.isNotBlank(operLog.getStatus()), SysOperLog::getStatus, operLog.getStatus())
             .like(StringUtils.isNotBlank(operLog.getOperName()), SysOperLog::getOperName, operLog.getOperName())
-            .between(operLog.getBeginTime() != null && operLog.getEndTime() != null,
-                SysOperLog::getOperTime, operLog.getBeginTime(), operLog.getEndTime())
+            .between(operLog.getOperTimeBegin() != null && operLog.getOperTimeEnd() != null,
+                SysOperLog::getOperTime, operLog.getOperTimeBegin(), operLog.getOperTimeEnd())
             .orderByDesc(SysOperLog::getOperId));
     }
 

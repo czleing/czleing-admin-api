@@ -6,6 +6,7 @@ import com.admin.common.core.controller.BaseController;
 import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.R;
 import com.admin.common.core.domain.entity.SysDictType;
+import com.admin.common.core.domain.vo.SysDictTypeQuery;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
 import com.admin.common.utils.poi.ExcelUtil;
@@ -35,7 +36,7 @@ public class SysDictTypeController extends BaseController {
      */
     @SaCheckPermission("system:dict:list")
     @PostMapping("/list")
-    public TableDataInfo<SysDictType> list(@RequestBody SysDictType dictType) {
+    public TableDataInfo<SysDictType> list(@RequestBody SysDictTypeQuery dictType) {
         return dictTypeService.selectPageDictTypeList(dictType);
     }
 
@@ -45,7 +46,7 @@ public class SysDictTypeController extends BaseController {
     @Log(title = "字典类型", businessType = BusinessType.EXPORT)
     @SaCheckPermission("system:dict:export")
     @PostMapping("/export")
-    public void export(SysDictType dictType, HttpServletResponse response) {
+    public void export(SysDictTypeQuery dictType, HttpServletResponse response) {
         List<SysDictType> list = dictTypeService.selectDictTypeList(dictType);
         ExcelUtil.exportExcel(list, "字典类型", SysDictType.class, response);
     }

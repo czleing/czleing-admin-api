@@ -40,11 +40,6 @@
             <groupId>com.admin</groupId>
             <artifactId>generator</artifactId>
         </dependency>
-
-        <dependency>
-            <groupId>com.admin</groupId>
-            <artifactId>demo</artifactId>
-        </dependency>
     </dependencies>
 
     <build>

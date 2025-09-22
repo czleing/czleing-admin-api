@@ -9,6 +9,7 @@ import com.admin.common.utils.ServletUtils;
 import com.admin.common.utils.StringUtils;
 import com.admin.common.utils.ip.AddressUtils;
 import com.admin.system.domain.SysLoginLog;
+import com.admin.system.domain.vo.SysLoginLogQuery;
 import com.admin.system.mapper.SysLoginLogMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -84,13 +85,13 @@ public class SysLoginLogService {
         }
         return "[" + msg.toString() + "]";
     }
-    public TableDataInfo<SysLoginLog> selectPageLogininforList(SysLoginLog logininfor) {
+    public TableDataInfo<SysLoginLog> selectPageLogininforList(SysLoginLogQuery logininfor) {
         LambdaQueryWrapper<SysLoginLog> lqw = new LambdaQueryWrapper<SysLoginLog>()
             .like(StringUtils.isNotBlank(logininfor.getIpaddr()), SysLoginLog::getIpaddr, logininfor.getIpaddr())
             .eq(StringUtils.isNotBlank(logininfor.getStatus()), SysLoginLog::getStatus, logininfor.getStatus())
             .like(StringUtils.isNotBlank(logininfor.getUserName()), SysLoginLog::getUserName, logininfor.getUserName())
-            .between(logininfor.getBeginTime() != null && logininfor.getEndTime() != null,
-                SysLoginLog::getLoginTime, logininfor.getBeginTime(), logininfor.getEndTime());
+            .between(logininfor.getLoginTimeBegin() != null && logininfor.getLoginTimeEnd() != null,
+                SysLoginLog::getLoginTime, logininfor.getLoginTimeBegin(), logininfor.getLoginTimeEnd());
         if (StringUtils.isBlank(logininfor.getPage().getOrderByColumn())) {
             logininfor.getPage().setOrderByColumn("info_id");
             logininfor.getPage().setIsAsc("desc");
@@ -115,13 +116,13 @@ public class SysLoginLogService {
      * @param logininfor 访问日志对象
      * @return 登录记录集合
      */
-    public List<SysLoginLog> selectLogininforList(SysLoginLog logininfor) {
+    public List<SysLoginLog> selectLogininforList(SysLoginLogQuery logininfor) {
         return baseMapper.selectList(new LambdaQueryWrapper<SysLoginLog>()
             .like(StringUtils.isNotBlank(logininfor.getIpaddr()), SysLoginLog::getIpaddr, logininfor.getIpaddr())
             .eq(StringUtils.isNotBlank(logininfor.getStatus()), SysLoginLog::getStatus, logininfor.getStatus())
             .like(StringUtils.isNotBlank(logininfor.getUserName()), SysLoginLog::getUserName, logininfor.getUserName())
-            .between(logininfor.getBeginTime() != null && logininfor.getEndTime() != null,
-                SysLoginLog::getLoginTime, logininfor.getBeginTime(), logininfor.getEndTime())
+            .between(logininfor.getLoginTimeBegin() != null && logininfor.getLoginTimeEnd() != null,
+                SysLoginLog::getLoginTime, logininfor.getLoginTimeBegin(), logininfor.getLoginTimeEnd())
             .orderByDesc(SysLoginLog::getInfoId));
     }
 

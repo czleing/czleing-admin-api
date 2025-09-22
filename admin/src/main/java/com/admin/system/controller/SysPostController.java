@@ -4,10 +4,11 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.admin.common.annotation.Log;
 import com.admin.common.core.controller.BaseController;
 import com.admin.common.core.domain.R;
+import com.admin.common.core.domain.entity.SysPost;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
 import com.admin.common.utils.poi.ExcelUtil;
-import com.admin.system.domain.SysPost;
+import com.admin.system.domain.vo.SysPostQuery;
 import com.admin.system.service.SysPostService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
@@ -34,7 +35,7 @@ public class SysPostController extends BaseController {
      */
     @SaCheckPermission("system:post:list")
     @PostMapping("/list")
-    public TableDataInfo<SysPost> list(@RequestBody  SysPost post) {
+    public TableDataInfo<SysPost> list(@RequestBody SysPostQuery post) {
         return postService.selectPagePostList(post);
     }
 
@@ -44,7 +45,7 @@ public class SysPostController extends BaseController {
     @Log(title = "岗位管理", businessType = BusinessType.EXPORT)
     @SaCheckPermission("system:post:export")
     @PostMapping("/export")
-    public void export(@RequestBody SysPost post, HttpServletResponse response) {
+    public void export(@RequestBody SysPostQuery post, HttpServletResponse response) {
         List<SysPost> list = postService.selectPostList(post);
         ExcelUtil.exportExcel(list, "岗位数据", SysPost.class, response);
     }

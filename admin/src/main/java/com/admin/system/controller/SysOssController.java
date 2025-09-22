@@ -9,8 +9,7 @@ import com.admin.common.core.domain.R;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.core.validate.QueryGroup;
 import com.admin.common.enums.BusinessType;
-import com.admin.system.domain.bo.SysOssBo;
-import com.admin.system.domain.vo.SysOssVo;
+import com.admin.system.domain.vo.SysOssQuery;
 import com.admin.system.service.SysOssService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
@@ -44,7 +43,7 @@ public class SysOssController extends BaseController {
      */
     @SaCheckPermission("system:oss:list")
     @PostMapping("/list")
-    public TableDataInfo<SysOssVo> list(@Validated(QueryGroup.class) @RequestBody SysOssBo bo) {
+    public TableDataInfo<SysOssQuery> list(@Validated(QueryGroup.class) @RequestBody SysOssQuery bo) {
         return iSysOssService.queryPageList(bo);
     }
 
@@ -55,9 +54,9 @@ public class SysOssController extends BaseController {
      */
     @SaCheckPermission("system:oss:list")
     @PostMapping("/listByIds/{ossIds}")
-    public R<List<SysOssVo>> listByIds(@NotEmpty(message = "主键不能为空")
+    public R<List<SysOssQuery>> listByIds(@NotEmpty(message = "主键不能为空")
                                        @PathVariable Long[] ossIds) {
-        List<SysOssVo> list = iSysOssService.listByIds(Arrays.asList(ossIds));
+        List<SysOssQuery> list = iSysOssService.listByIds(Arrays.asList(ossIds));
         return R.ok(list);
     }
 
@@ -73,7 +72,7 @@ public class SysOssController extends BaseController {
         if (ObjectUtil.isNull(file)) {
             return R.fail("上传文件不能为空");
         }
-        SysOssVo oss = iSysOssService.upload(file);
+        SysOssQuery oss = iSysOssService.upload(file);
         Map<String, String> map = new HashMap<>(2);
         map.put("url", oss.getUrl());
         map.put("fileName", oss.getOriginalName());

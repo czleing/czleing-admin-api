@@ -10,7 +10,7 @@ import com.admin.common.enums.BusinessType;
 import com.admin.common.helper.LoginHelper;
 import com.admin.common.utils.StringUtils;
 import com.admin.common.utils.file.MimeTypeUtils;
-import com.admin.system.domain.vo.SysOssVo;
+import com.admin.system.domain.vo.SysOssQuery;
 import com.admin.system.service.SysOssService;
 import com.admin.system.service.SysUserService;
 import lombok.RequiredArgsConstructor;
@@ -112,7 +112,7 @@ public class SysProfileController extends BaseController {
             if (!StringUtils.equalsAnyIgnoreCase(extension, MimeTypeUtils.IMAGE_EXTENSION)) {
                 return R.fail("文件格式不正确，请上传" + Arrays.toString(MimeTypeUtils.IMAGE_EXTENSION) + "格式");
             }
-            SysOssVo oss = iSysOssService.upload(avatarfile);
+            SysOssQuery oss = iSysOssService.upload(avatarfile);
             String avatar = oss.getUrl();
             if (userService.updateUserAvatar(getUsername(), avatar)) {
                 ajax.put("imgUrl", avatar);

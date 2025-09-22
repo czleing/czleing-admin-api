@@ -3,6 +3,7 @@ package com.admin.system.service;
 import cn.dev33.satoken.context.SaHolder;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
+import com.admin.common.core.domain.vo.SysDictTypeQuery;
 import com.admin.system.mapper.SysDictDataMapper;
 import com.admin.system.mapper.SysDictTypeMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -41,7 +42,7 @@ public class SysDictTypeService implements DictService {
     private final SysDictTypeMapper baseMapper;
     private final SysDictDataMapper dictDataMapper;
 
-    public TableDataInfo<SysDictType> selectPageDictTypeList(SysDictType dictType) {
+    public TableDataInfo<SysDictType> selectPageDictTypeList(SysDictTypeQuery dictType) {
         LambdaQueryWrapper<SysDictType> lqw = new LambdaQueryWrapper<SysDictType>()
             .like(StringUtils.isNotBlank(dictType.getDictName()), SysDictType::getDictName, dictType.getDictName())
             .eq(dictType.getIsEnabled() != null, SysDictType::getIsEnabled, dictType.getIsEnabled())
@@ -58,7 +59,7 @@ public class SysDictTypeService implements DictService {
      * @param dictType 字典类型信息
      * @return 字典类型集合信息
      */
-    public List<SysDictType> selectDictTypeList(SysDictType dictType) {
+    public List<SysDictType> selectDictTypeList(SysDictTypeQuery dictType) {
         return baseMapper.selectList(new LambdaQueryWrapper<SysDictType>()
             .like(StringUtils.isNotBlank(dictType.getDictName()), SysDictType::getDictName, dictType.getDictName())
             .eq(dictType.getIsEnabled() != null, SysDictType::getIsEnabled, dictType.getIsEnabled())

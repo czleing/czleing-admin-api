@@ -1,11 +1,12 @@
 package com.admin.system.service;
 
 import cn.hutool.core.util.ObjectUtil;
+import com.admin.common.core.domain.entity.SysPost;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.exception.ServiceException;
 import com.admin.common.utils.StringUtils;
-import com.admin.system.domain.SysPost;
 import com.admin.system.domain.SysUserPost;
+import com.admin.system.domain.vo.SysPostQuery;
 import com.admin.system.mapper.SysPostMapper;
 import com.admin.system.mapper.SysUserPostMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -28,7 +29,7 @@ public class SysPostService {
     private final SysPostMapper baseMapper;
     private final SysUserPostMapper userPostMapper;
 
-    public TableDataInfo<SysPost> selectPagePostList(SysPost post) {
+    public TableDataInfo<SysPost> selectPagePostList(SysPostQuery post) {
         LambdaQueryWrapper<SysPost> lqw = new LambdaQueryWrapper<SysPost>()
             .like(StringUtils.isNotBlank(post.getPostCode()), SysPost::getPostCode, post.getPostCode())
             .eq(post.getIsEnabled() != null, SysPost::getIsEnabled, post.getIsEnabled())
@@ -43,7 +44,7 @@ public class SysPostService {
      * @param post 岗位信息
      * @return 岗位信息集合
      */
-    public List<SysPost> selectPostList(SysPost post) {
+    public List<SysPost> selectPostList(SysPostQuery post) {
         return baseMapper.selectList(new LambdaQueryWrapper<SysPost>()
             .like(StringUtils.isNotBlank(post.getPostCode()), SysPost::getPostCode, post.getPostCode())
             .eq(post.getIsEnabled() != null, SysPost::getIsEnabled, post.getIsEnabled())

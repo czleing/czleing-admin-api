@@ -5,9 +5,10 @@ import com.admin.common.annotation.Log;
 import com.admin.common.core.controller.BaseController;
 import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.R;
-import com.admin.common.core.domain.entity.SysDept;
 import com.admin.common.core.domain.entity.SysRole;
 import com.admin.common.core.domain.entity.SysUser;
+import com.admin.common.core.domain.vo.SysDeptQuery;
+import com.admin.common.core.domain.vo.SysRoleQuery;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
 import com.admin.common.utils.poi.ExcelUtil;
@@ -46,7 +47,7 @@ public class SysRoleController extends BaseController {
      */
     @SaCheckPermission("system:role:list")
     @PostMapping("/list")
-    public TableDataInfo<SysRole> list(@RequestBody SysRole role) {
+    public TableDataInfo<SysRole> list(@RequestBody SysRoleQuery role) {
         return roleService.selectPageRoleList(role);
     }
 
@@ -221,7 +222,7 @@ public class SysRoleController extends BaseController {
     public R<Map<String, Object>> roleDeptTreeselect(@PathVariable("roleId") Long roleId) {
         Map<String, Object> ajax = new HashMap<>();
         ajax.put("checkedKeys", deptService.selectDeptListByRoleId(roleId));
-        ajax.put("depts", deptService.selectDeptTreeList(new SysDept()));
+        ajax.put("depts", deptService.selectDeptTreeList(new SysDeptQuery()));
         return R.ok(ajax);
     }
 }

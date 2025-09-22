@@ -7,6 +7,7 @@ import com.admin.common.core.controller.BaseController;
 import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.R;
 import com.admin.common.core.domain.entity.SysDictData;
+import com.admin.common.core.domain.vo.SysDictDataQuery;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
 import com.admin.common.utils.poi.ExcelUtil;
@@ -39,7 +40,7 @@ public class SysDictDataController extends BaseController {
      */
     @SaCheckPermission("system:dict:list")
     @PostMapping("/list")
-    public TableDataInfo<SysDictData> list(@RequestBody SysDictData dictData) {
+    public TableDataInfo<SysDictData> list(@RequestBody SysDictDataQuery dictData) {
         return dictDataService.selectPageDictDataList(dictData);
     }
 
@@ -49,7 +50,7 @@ public class SysDictDataController extends BaseController {
     @Log(title = "字典数据", businessType = BusinessType.EXPORT)
     @SaCheckPermission("system:dict:export")
     @PostMapping("/export")
-    public void export(@RequestBody SysDictData dictData, HttpServletResponse response) {
+    public void export(@RequestBody SysDictDataQuery dictData, HttpServletResponse response) {
         List<SysDictData> list = dictDataService.selectDictDataList(dictData);
         ExcelUtil.exportExcel(list, "字典数据", SysDictData.class, response);
     }

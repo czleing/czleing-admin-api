@@ -7,6 +7,7 @@ import com.admin.common.annotation.Log;
 import com.admin.common.core.controller.BaseController;
 import com.admin.common.core.domain.R;
 import com.admin.common.core.domain.entity.SysDept;
+import com.admin.common.core.domain.vo.SysDeptQuery;
 import com.admin.common.enums.BusinessType;
 import com.admin.common.utils.StringUtils;
 import com.admin.system.service.SysDeptService;
@@ -34,7 +35,7 @@ public class SysDeptController extends BaseController {
      */
     @SaCheckPermission("system:dept:list")
     @PostMapping("/list")
-    public R<List<SysDept>> list(SysDept dept) {
+    public R<List<SysDept>> list(SysDeptQuery dept) {
         List<SysDept> depts = deptService.selectDeptList(dept);
         return R.ok(depts);
     }
@@ -44,7 +45,7 @@ public class SysDeptController extends BaseController {
      */
     @SaCheckPermission("system:dept:list")
     @PostMapping("/tree")
-    public R<List<Tree<Long>>> deptTree(@RequestBody SysDept dept) {
+    public R<List<Tree<Long>>> deptTree(@RequestBody SysDeptQuery dept) {
         return R.ok(deptService.selectDeptTreeList(dept));
     }
 
@@ -56,7 +57,7 @@ public class SysDeptController extends BaseController {
     @SaCheckPermission("system:dept:list")
     @PostMapping("/list/exclude/{deptId}")
     public R<List<SysDept>> excludeChild(@PathVariable(value = "deptId", required = false) Long deptId) {
-        List<SysDept> depts = deptService.selectDeptList(new SysDept());
+        List<SysDept> depts = deptService.selectDeptList(new SysDeptQuery());
         depts.removeIf(d -> d.getDeptId().equals(deptId)
             || StringUtils.splitList(d.getAncestors()).contains(Convert.toStr(deptId)));
         return R.ok(depts);

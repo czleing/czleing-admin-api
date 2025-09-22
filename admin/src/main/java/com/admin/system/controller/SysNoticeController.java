@@ -8,6 +8,7 @@ import com.admin.common.core.domain.R;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
 import com.admin.system.domain.SysNotice;
+import com.admin.system.domain.vo.SysNoticeQuery;
 import com.admin.system.service.SysNoticeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
@@ -32,7 +33,7 @@ public class SysNoticeController extends BaseController {
 //    @SaCheckPermission("system:notice:list")
     @SaIgnore
     @PostMapping("/list")
-    public TableDataInfo<SysNotice> list(@RequestBody SysNotice notice) {
+    public TableDataInfo<SysNotice> list(@RequestBody SysNoticeQuery notice) {
         return noticeService.selectPageNoticeList(notice);
     }
 

@@ -1,5 +1,6 @@
 package com.admin.generator.controller;
 
+import cn.dev33.satoken.annotation.SaCheckLogin;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.core.io.IoUtil;
@@ -11,6 +12,7 @@ import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.enums.BusinessType;
 import com.admin.generator.domain.GenTable;
 import com.admin.generator.domain.GenTableColumn;
+import com.admin.generator.domain.vo.GenTableQuery;
 import com.admin.generator.service.GenTableServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
@@ -38,9 +40,9 @@ public class GenController extends BaseController {
     /**
      * 查询代码生成列表
      */
-    @SaCheckPermission("tool:gen:list")
+    @SaCheckLogin
     @PostMapping("/list")
-    public TableDataInfo<GenTable> genList(@RequestBody GenTable genTable) {
+    public TableDataInfo<GenTable> genList(@RequestBody GenTableQuery genTable) {
         return genTableService.selectPageGenTableList(genTable);
     }
 
@@ -48,7 +50,7 @@ public class GenController extends BaseController {
      * 详情
      * @param tableId 表ID
      */
-    @SaCheckPermission("tool:gen:detail")
+    @SaCheckLogin
     @PostMapping(value = "/detail/{tableId}")
     public R<Map<String, Object>> getInfo(@PathVariable Long tableId) {
         GenTable detail = genTableService.selectGenTableById(tableId);
@@ -64,7 +66,7 @@ public class GenController extends BaseController {
     /**
      * 查询数据库列表
      */
-    @SaCheckPermission("tool:gen:list")
+    @SaCheckLogin
     @PostMapping("/db/list")
     public TableDataInfo<GenTable> dataList(@RequestBody GenTable genTable, @RequestBody PageQuery pageQuery) {
         return genTableService.selectPageDbTableList(genTable, pageQuery);
@@ -75,7 +77,7 @@ public class GenController extends BaseController {
      *
      * @param tableId 表ID
      */
-    @SaCheckPermission("tool:gen:list")
+    @SaCheckLogin
     @PostMapping(value = "/column/{tableId}")
     public TableDataInfo<GenTableColumn> columnList(Long tableId) {
         TableDataInfo<GenTableColumn> dataInfo = new TableDataInfo<>();
@@ -88,7 +90,7 @@ public class GenController extends BaseController {
     /**
      * 导入表结构（保存）
      */
-    @SaCheckPermission("tool:gen:import")
+    @SaCheckLogin
     @Log(title = "代码生成", businessType = BusinessType.IMPORT)
     @PostMapping("/importTable")
     public R<Void> importTableSave(@RequestBody Map<String, String> params) {
@@ -102,7 +104,7 @@ public class GenController extends BaseController {
     /**
      * 修改保存代码生成业务
      */
-    @SaCheckPermission("tool:gen:update")
+    @SaCheckLogin
     @Log(title = "代码生成", businessType = BusinessType.UPDATE)
     @PostMapping("/update")
     public R<Void> editSave(@Validated @RequestBody GenTable genTable) {
@@ -116,7 +118,7 @@ public class GenController extends BaseController {
      *
      * @param tableIds 表ID串
      */
-    @SaCheckPermission("tool:gen:delete")
+    @SaCheckLogin
     @Log(title = "代码生成", businessType = BusinessType.DELETE)
     @PostMapping("/delete/{tableIds}")
     public R<Void> remove(@PathVariable Long[] tableIds) {
@@ -129,7 +131,7 @@ public class GenController extends BaseController {
      *
      * @param tableId 表ID
      */
-    @SaCheckPermission("tool:gen:preview")
+    @SaCheckLogin
     @PostMapping("/preview/{tableId}")
     public R<Map<String, String>> preview(@PathVariable("tableId") Long tableId) throws IOException {
         Map<String, String> dataMap = genTableService.previewCode(tableId);
@@ -141,7 +143,7 @@ public class GenController extends BaseController {
      *
      * @param tableName 表名
      */
-    @SaCheckPermission("tool:gen:code")
+    @SaCheckLogin
     @Log(title = "代码生成", businessType = BusinessType.GENCODE)
     @PostMapping("/download/{tableName}")
     public void download(HttpServletResponse response, @PathVariable("tableName") String tableName) throws IOException {
@@ -154,7 +156,7 @@ public class GenController extends BaseController {
      *
      * @param tableName 表名
      */
-    @SaCheckPermission("tool:gen:code")
+    @SaCheckLogin
     @Log(title = "代码生成", businessType = BusinessType.GENCODE)
     @PostMapping("/genCode/{tableName}")
     public R<Void> genCode(@PathVariable("tableName") String tableName) {
@@ -167,7 +169,7 @@ public class GenController extends BaseController {
      *
      * @param tableName 表名
      */
-    @SaCheckPermission("tool:gen:update")
+    @SaCheckLogin
     @Log(title = "代码生成", businessType = BusinessType.UPDATE)
     @PostMapping("/synchDb/{tableName}")
     public R<Void> synchDb(@PathVariable("tableName") String tableName) {
@@ -180,7 +182,7 @@ public class GenController extends BaseController {
      *
      * @param tables 表名串
      */
-    @SaCheckPermission("tool:gen:code")
+    @SaCheckLogin
     @Log(title = "代码生成", businessType = BusinessType.GENCODE)
     @PostMapping("/batchGenCode")
     public void batchGenCode(HttpServletResponse response, String tables) throws IOException {

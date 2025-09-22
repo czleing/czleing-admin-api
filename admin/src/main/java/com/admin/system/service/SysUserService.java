@@ -6,8 +6,10 @@ import cn.hutool.core.util.ObjectUtil;
 import com.admin.common.constant.CacheNames;
 import com.admin.common.core.domain.PageQuery;
 import com.admin.common.core.domain.entity.SysDept;
+import com.admin.common.core.domain.entity.SysPost;
 import com.admin.common.core.domain.entity.SysRole;
 import com.admin.common.core.domain.entity.SysUser;
+import com.admin.common.core.domain.vo.SysUserQuery;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.core.service.UserService;
 import com.admin.common.exception.ServiceException;
@@ -15,7 +17,6 @@ import com.admin.common.helper.DataBaseHelper;
 import com.admin.common.helper.LoginHelper;
 import com.admin.common.utils.StreamUtils;
 import com.admin.common.utils.StringUtils;
-import com.admin.system.domain.SysPost;
 import com.admin.system.domain.SysUserPost;
 import com.admin.system.domain.SysUserRole;
 import com.admin.system.mapper.*;
@@ -53,7 +54,7 @@ public class SysUserService implements UserService {
     private final SysUserRoleMapper userRoleMapper;
     private final SysUserPostMapper userPostMapper;
 
-    public TableDataInfo<SysUser> selectPageUserList(SysUser user) {
+    public TableDataInfo<SysUser> selectPageUserList(SysUserQuery user) {
         Page<SysUser> page = baseMapper.selectPageUserList(user.getPage().build(), this.buildQueryWrapper(user));
         return TableDataInfo.build(page);
     }
@@ -64,11 +65,11 @@ public class SysUserService implements UserService {
      * @param user 用户信息
      * @return 用户信息集合信息
      */
-    public List<SysUser> selectUserList(SysUser user) {
+    public List<SysUser> selectUserList(SysUserQuery user) {
         return baseMapper.selectUserList(this.buildQueryWrapper(user));
     }
 
-    private Wrapper<SysUser> buildQueryWrapper(SysUser user) {
+    private Wrapper<SysUser> buildQueryWrapper(SysUserQuery user) {
         QueryWrapper<SysUser> wrapper = Wrappers.query();
         List<Long> userIds = new ArrayList<>();
         if (StringUtils.isNotBlank(user.getRoleKey())) {
@@ -82,8 +83,6 @@ public class SysUserService implements UserService {
             .like(StringUtils.isNotBlank(user.getUserName()), "u.user_name", user.getUserName())
             .eq(user.getIsEnabled() != null, "u.is_enabled", user.getIsEnabled())
             .like(StringUtils.isNotBlank(user.getPhonenumber()), "u.phonenumber", user.getPhonenumber())
-            .between(user.getBeginTime() != null && user.getEndTime() != null,
-                "u.create_time", user.getBeginTime(), user.getEndTime())
             .in(user.getIds() != null, "u.user_id", user.getIds())
             .in(CollectionUtils.isNotEmpty(userIds), "u.user_id", userIds)
             .and(ObjectUtil.isNotNull(user.getDeptId()), w -> {
@@ -245,7 +244,7 @@ public class SysUserService implements UserService {
      */
     public void checkUserDataScope(Long userId) {
         if (!LoginHelper.isAdmin()) {
-            SysUser user = new SysUser();
+            SysUserQuery user = new SysUserQuery();
             user.setUserId(userId);
             List<SysUser> users = this.selectUserList(user);
             if (CollUtil.isEmpty(users)) {

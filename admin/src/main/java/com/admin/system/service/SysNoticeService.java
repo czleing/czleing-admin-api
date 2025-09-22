@@ -3,6 +3,7 @@ package com.admin.system.service;
 import com.admin.common.core.page.TableDataInfo;
 import com.admin.common.utils.StringUtils;
 import com.admin.system.domain.SysNotice;
+import com.admin.system.domain.vo.SysNoticeQuery;
 import com.admin.system.mapper.SysNoticeMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -22,7 +23,7 @@ import java.util.List;
 public class SysNoticeService {
 
     private final SysNoticeMapper baseMapper;
-    public TableDataInfo<SysNotice> selectPageNoticeList(SysNotice notice) {
+    public TableDataInfo<SysNotice> selectPageNoticeList(SysNoticeQuery notice) {
         LambdaQueryWrapper<SysNotice> lqw = new LambdaQueryWrapper<SysNotice>()
             .like(StringUtils.isNotBlank(notice.getNoticeTitle()), SysNotice::getNoticeTitle, notice.getNoticeTitle())
             .eq(StringUtils.isNotBlank(notice.getNoticeType()), SysNotice::getNoticeType, notice.getNoticeType())

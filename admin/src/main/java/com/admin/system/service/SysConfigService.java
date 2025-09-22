@@ -10,6 +10,7 @@ import com.admin.common.utils.StringUtils;
 import com.admin.common.utils.redis.CacheUtils;
 import com.admin.common.utils.spring.SpringUtils;
 import com.admin.system.domain.SysConfig;
+import com.admin.system.domain.vo.SysConfigQuery;
 import com.admin.system.mapper.SysConfigMapper;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -33,7 +34,7 @@ public class SysConfigService implements ConfigService {
 
     private final SysConfigMapper baseMapper;
 
-    public TableDataInfo<SysConfig> selectPageConfigList(SysConfig config) {
+    public TableDataInfo<SysConfig> selectPageConfigList(SysConfigQuery config) {
         LambdaQueryWrapper<SysConfig> lqw = new LambdaQueryWrapper<SysConfig>()
             .like(StringUtils.isNotBlank(config.getConfigName()), SysConfig::getConfigName, config.getConfigName())
             .eq(config.getConfigType() != null, SysConfig::getConfigType, config.getConfigType())
@@ -90,7 +91,7 @@ public class SysConfigService implements ConfigService {
      * @param config 参数配置信息
      * @return 参数配置集合
      */
-    public List<SysConfig> selectConfigList(SysConfig config) {
+    public List<SysConfig> selectConfigList(SysConfigQuery config) {
         LambdaQueryWrapper<SysConfig> lqw = new LambdaQueryWrapper<SysConfig>()
             .like(StringUtils.isNotBlank(config.getConfigName()), SysConfig::getConfigName, config.getConfigName())
             .eq(config.getConfigType() != null, SysConfig::getConfigType, config.getConfigType())
@@ -160,7 +161,7 @@ public class SysConfigService implements ConfigService {
      * 加载参数缓存数据
      */
     public void loadingConfigCache() {
-        List<SysConfig> configsList = selectConfigList(new SysConfig());
+        List<SysConfig> configsList = selectConfigList(new SysConfigQuery());
         configsList.forEach(config ->
             CacheUtils.put(CacheNames.SYS_CONFIG, config.getConfigKey(), config.getConfigValue()));
     }

@@ -4,6 +4,7 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.io.IoUtil;
 import cn.hutool.core.lang.Dict;
 import cn.hutool.core.util.ObjectUtil;
+import com.admin.generator.domain.vo.GenTableQuery;
 import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -88,12 +89,12 @@ public class GenTableServiceImpl {
         return genTable;
     }
 
-    public TableDataInfo<GenTable> selectPageGenTableList(GenTable genTable) {
+    public TableDataInfo<GenTable> selectPageGenTableList(GenTableQuery genTable) {
         Page<GenTable> page = baseMapper.selectPage(genTable.getPage().build(), this.buildGenTableQueryWrapper(genTable));
         return TableDataInfo.build(page);
     }
 
-    private QueryWrapper<GenTable> buildGenTableQueryWrapper(GenTable genTable) {
+    private QueryWrapper<GenTable> buildGenTableQueryWrapper(GenTableQuery genTable) {
         QueryWrapper<GenTable> wrapper = Wrappers.query();
         wrapper.like(StringUtils.isNotBlank(genTable.getTableName()), "lower(table_name)", StringUtils.lowerCase(genTable.getTableName()))
             .like(StringUtils.isNotBlank(genTable.getTableComment()), "lower(table_comment)", StringUtils.lowerCase(genTable.getTableComment()))

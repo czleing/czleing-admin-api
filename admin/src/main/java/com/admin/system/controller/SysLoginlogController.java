@@ -10,6 +10,7 @@ import com.admin.common.enums.BusinessType;
 import com.admin.common.utils.poi.ExcelUtil;
 import com.admin.common.utils.redis.RedisUtils;
 import com.admin.system.domain.SysLoginLog;
+import com.admin.system.domain.vo.SysLoginLogQuery;
 import com.admin.system.service.SysLoginLogService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
@@ -36,7 +37,7 @@ public class SysLoginlogController extends BaseController {
      */
     @SaCheckPermission("system:loginlog:list")
     @PostMapping("/list")
-    public TableDataInfo<SysLoginLog> list(@RequestBody SysLoginLog logininfor) {
+    public TableDataInfo<SysLoginLog> list(@RequestBody SysLoginLogQuery logininfor) {
         return logininforService.selectPageLogininforList(logininfor);
     }
 
@@ -46,7 +47,7 @@ public class SysLoginlogController extends BaseController {
     @Log(title = "登录日志", businessType = BusinessType.EXPORT)
     @SaCheckPermission("system:loginlog:export")
     @PostMapping("/export")
-    public void export(@RequestBody SysLoginLog logininfor, HttpServletResponse response) {
+    public void export(@RequestBody SysLoginLogQuery logininfor, HttpServletResponse response) {
         List<SysLoginLog> list = logininforService.selectLogininforList(logininfor);
         ExcelUtil.exportExcel(list, "登录日志", SysLoginLog.class, response);
     }

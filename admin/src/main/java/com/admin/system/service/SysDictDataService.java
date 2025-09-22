@@ -1,5 +1,6 @@
 package com.admin.system.service;
 
+import com.admin.common.core.domain.vo.SysDictDataQuery;
 import com.admin.system.mapper.SysDictDataMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -26,7 +27,7 @@ import java.util.List;
 public class SysDictDataService {
 
     private final SysDictDataMapper baseMapper;
-    public TableDataInfo<SysDictData> selectPageDictDataList(SysDictData dictData) {
+    public TableDataInfo<SysDictData> selectPageDictDataList(SysDictDataQuery dictData) {
         LambdaQueryWrapper<SysDictData> lqw = new LambdaQueryWrapper<SysDictData>()
             .eq(StringUtils.isNotBlank(dictData.getDictType()), SysDictData::getDictType, dictData.getDictType())
             .like(StringUtils.isNotBlank(dictData.getDictLabel()), SysDictData::getDictLabel, dictData.getDictLabel())
@@ -42,7 +43,7 @@ public class SysDictDataService {
      * @param dictData 字典数据信息
      * @return 字典数据集合信息
      */
-    public List<SysDictData> selectDictDataList(SysDictData dictData) {
+    public List<SysDictData> selectDictDataList(SysDictDataQuery dictData) {
         return baseMapper.selectList(new LambdaQueryWrapper<SysDictData>()
             .eq(StringUtils.isNotBlank(dictData.getDictType()), SysDictData::getDictType, dictData.getDictType())
             .like(StringUtils.isNotBlank(dictData.getDictLabel()), SysDictData::getDictLabel, dictData.getDictLabel())
