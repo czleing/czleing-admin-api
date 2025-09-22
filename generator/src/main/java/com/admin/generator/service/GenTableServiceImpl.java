@@ -252,10 +252,14 @@ public class GenTableServiceImpl {
     public void generatorCode(String tableName) {
         // 查询表信息
         GenTable table = baseMapper.selectGenTableByName(tableName);
-        table.setPackageName(table.getPackageName() + "." + table.getModuleName());
-        if (Constants.SUCCESS.equals(table.getStatus())) {
-            throw new ServiceException("代码已生成");
+        List<Long> oldMenuIds = new ArrayList<>();
+        if (table.getMenuIdsJson() != null) {
+            oldMenuIds = JsonUtils.parseArray(table.getMenuIdsJson(), Long.class);
         }
+        table.setPackageName(table.getPackageName() + "." + table.getModuleName());
+//        if (Constants.SUCCESS.equals(table.getStatus())) {
+//            throw new ServiceException("代码已生成");
+//        }
         if (StringUtils.isBlank(table.getMenuIdsJson())) {
             List<Long> menuIds = new ArrayList<>();
             for (int i = 0; i < 7; i++) {
@@ -290,7 +294,7 @@ public class GenTableServiceImpl {
                     path = (pagePath + "/").replace("//", "/") + VelocityUtils.getFilePath(template, table);
                 } else if (template.contains("sql.vm")) {
                     if (table.getParentMenuId() != null) {
-                        baseMapper.deleteByMenuIds(table.getMenuIds());
+                        baseMapper.deleteByMenuIds(oldMenuIds);
                         baseMapper.genMenu(sw.toString());
                         continue;
                     }
