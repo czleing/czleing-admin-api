@@ -1,0 +1,36 @@
+package ${packageName}.domain.vo;
+
+import com.admin.common.core.domain.PageQuery;
+import ${packageName}.domain.${ClassName};
+import lombok.Data;
+
+
+/**
+ * 查询对象 ${tableName}
+ *
+ * @author ${author}
+ * @date ${datetime}
+ */
+
+@Data
+public class ${ClassName}Query extends ${ClassName} {
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * ids，按勾选导出时使用
+     */
+    private Long[] ids;
+
+    /**
+     * 分页对象
+     */
+    private PageQuery page;
+
+    public PageQuery getPage() {
+        if (page == null) {
+            page = new PageQuery();
+        }
+        return page;
+    }
+
+}
