@@ -90,7 +90,7 @@ public class GenUtils {
             column.setIsEdit(GenConstants.REQUIRE);
         }
         // BO对象 默认是否必填勾选
-        if (!arraysContains(GenConstants.COLUMNNAME_NOT_EDIT, columnName)) {
+        if (!arraysContains(GenConstants.COLUMN_NOT_REQUIRE, columnName)) {
             column.setIsRequired(GenConstants.REQUIRE);
         }
         // VO对象 默认返回勾选

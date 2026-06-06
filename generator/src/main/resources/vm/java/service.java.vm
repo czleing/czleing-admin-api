@@ -10,8 +10,8 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import ${packageName}.domain.vo.${ClassName}Query;
 import ${packageName}.domain.bo.${ClassName}Bo;
-import ${packageName}.domain.vo.${ClassName}Vo;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.mapper.${ClassName}Mapper;
 import com.admin.common.utils.StringUtils;
@@ -35,7 +35,7 @@ public class ${ClassName}Service {
     /**
      * 查询${functionName}
      */
-    public ${ClassName}Vo queryById(${pkColumn.javaType} ${pkColumn.javaField}){
+    public ${ClassName} queryById(${pkColumn.javaType} ${pkColumn.javaField}){
         return baseMapper.selectVoById(${pkColumn.javaField});
     }
 
@@ -43,7 +43,7 @@ public class ${ClassName}Service {
     /**
      * 查询${functionName}列表
      */
-    public TableDataInfo<${ClassName}Vo> queryPageList(${ClassName}Bo bo) {
+    public TableDataInfo<${ClassName}Vo> queryPageList(${ClassName}Query bo) {
         LambdaQueryWrapper<${ClassName}> lqw = buildQueryWrapper(bo);
         Page<${ClassName}Vo> result = baseMapper.selectVoPage(bo.getPage().build(), lqw);
         return TableDataInfo.build(result);
@@ -53,12 +53,20 @@ public class ${ClassName}Service {
     /**
      * 查询${functionName}列表
      */
-    public List<${ClassName}Vo> queryList(${ClassName}Bo bo) {
+    public List<${ClassName}Vo> queryList(${ClassName}Query bo) {
         LambdaQueryWrapper<${ClassName}> lqw = buildQueryWrapper(bo);
         return baseMapper.selectVoList(lqw);
     }
 
-    private LambdaQueryWrapper<${ClassName}> buildQueryWrapper(${ClassName}Bo bo) {
+    /**
+     * 查询${functionName}列表
+     */
+    public List<${ClassName}> queryList(${ClassName} bo) {
+        return queryList(BeanUtil.toBean(bo, ${ClassName}Query.class));
+    }
+
+
+    private LambdaQueryWrapper<${ClassName}> buildQueryWrapper(${ClassName}Query bo) {
         LambdaQueryWrapper<${ClassName}> lqw = Wrappers.lambdaQuery();
 #foreach($column in $columns)
 #if($column.query)
@@ -77,12 +85,12 @@ public class ${ClassName}Service {
         lqw.$mpMethod($condition, ${ClassName}::get$AttrName, bo.get$AttrName());
 #else
         lqw.between(bo.get${AttrName}Begin() != null && bo.get${AttrName}End() != null,
-            ${ClassName}::get${AttrName}End ,bo.get${AttrName}Begin(), bo.get${AttrName}End());
+            ${ClassName}::get${AttrName} ,bo.get${AttrName}Begin(), bo.get${AttrName}End());
 #end
 #end
 #end
 #set($pk=$pkColumn.javaField.substring(0,1).toUpperCase() + ${pkColumn.javaField.substring(1)})
-        lqw.in(bo.getIds() != null && bo.getIds().length > 0, ${ClassName}::get$pk, bo.getIds())
+        lqw.in(bo.getIds() != null && bo.getIds().length > 0, ${ClassName}::get$pk, bo.getIds());
         return lqw;
     }
 

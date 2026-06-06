@@ -35,7 +35,7 @@ public class ${ClassName} extends ${Entity} {
     /**
      * $column.columnComment
      */
-#if($column.javaField=='delFlag')
+#if($column.javaField=='isDeleted')
     @TableLogic
 #end
 #if($column.javaField=='version')

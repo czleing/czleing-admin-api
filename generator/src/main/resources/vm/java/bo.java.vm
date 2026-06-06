@@ -3,8 +3,8 @@ package ${packageName}.domain.bo;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import javax.validation.constraints.*;
-import com.admin.common.core.domain.*;
 import com.admin.common.core.validate.*;
+import java.io.Serializable;
 
 
 #foreach ($import in $importList)
@@ -20,15 +20,12 @@ import ${import};
  * @author ${author}
  * @date ${datetime}
  */
-#if($table.crud || $table.sub)
-#set($Entity="BaseEntity")
-#elseif($table.tree)
+#if($table.tree)
 #set($Entity="TreeEntity<${ClassName}Bo>")
 #end
 
 @Data
-@EqualsAndHashCode(callSuper = true)
-public class ${ClassName}Bo extends ${Entity} {
+public class ${ClassName}Bo implements Serializable {
 
 #foreach ($column in $columns)
 #if(!$table.isSuperColumn($column.javaField) && ($column.query || $column.insert || $column.edit))

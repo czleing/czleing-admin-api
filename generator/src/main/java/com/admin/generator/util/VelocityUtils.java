@@ -143,6 +143,7 @@ public class VelocityUtils {
         if (Integer.valueOf(1).equals(table.getGenService())) {
             templates.add("vm/java/domain.java.vm");
             templates.add("vm/java/vo.java.vm");
+            templates.add("vm/java/query.java.vm");
             templates.add("vm/java/bo.java.vm");
             templates.add("vm/java/mapper.java.vm");
             templates.add("vm/java/service.java.vm");
@@ -161,7 +162,7 @@ public class VelocityUtils {
             }
         }
         if (Integer.valueOf(1).equals(table.getGenPage())) {
-//            templates.add("vm/js/api.js.vm");
+            // templates.add("vm/vue/zh-cn.js.vm");
             templates.add("vm/vue/index.vue.vm");
         }
         if (GenConstants.TPL_SUB.equals(tplCategory)) {
@@ -195,6 +196,9 @@ public class VelocityUtils {
         if (template.contains("vo.java.vm")) {
             fileName = StringUtils.format("{}/domain/vo/{}Vo.java", javaPath, className);
         }
+        if (template.contains("query.java.vm")) {
+            fileName = StringUtils.format("{}/domain/vo/{}Query.java", javaPath, className);
+        }
         if (template.contains("bo.java.vm")) {
             fileName = StringUtils.format("{}/domain/bo/{}Bo.java", javaPath, className);
         }
@@ -212,6 +216,8 @@ public class VelocityUtils {
             fileName = businessName + "Menu.sql";
         } else if (template.contains("index.vue.vm")) {
             fileName = StringUtils.format("{}/src/views/modules/{}/{}/index.vue", vuePath, moduleName, businessName);
+        // } else if (template.contains("zh-cn.js.vm")) {
+        //    fileName = StringUtils.format("{}/src/views/modules/{}/{}/langs/zh-cn.js", vuePath, moduleName, businessName);
         }
         return fileName;
     }
@@ -389,7 +395,7 @@ public class VelocityUtils {
         // 业务名称 xxxXxx
         String businessName = genTable.getBusinessName();
         // 前端业务名称 xxx-xxx
-        String business_name = businessName.replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase();
+//        String business_name = businessName.replaceAll("([a-z])([A-Z])", "$1-$2").toLowerCase();
 
         String codePath = PROJECT_PATH + StringUtils.replace(packageName, ".", "/");
         String mybatisPath = MYBATIS_PATH + moduleName;
@@ -419,7 +425,7 @@ public class VelocityUtils {
         } else if (template.contains("sql.vm")) {
             fileName = businessName + "Menu.sql";
         } else if (template.contains("index.vue.vm")) {
-            fileName = StringUtils.format("src/views/modules/{}/{}/index.vue", moduleName, business_name);
+            fileName = StringUtils.format("src/views/modules/{}/{}/index.vue", moduleName, businessName);
         }
         return fileName;
     }
