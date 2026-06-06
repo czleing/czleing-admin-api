@@ -105,7 +105,7 @@
 #end
       {
         title: '操作',
-        actionShowNum: 2, // 展示操作按钮数量，剩余的将收进更多里
+        actionShowNum: 4, // 展示操作按钮数量，剩余的将收进更多里
         action: ({ record }) => {
           const btns = [
             // 预设：edit, detail, delete, toggle

@@ -294,7 +294,9 @@ public class GenTableServiceImpl {
                     path = (pagePath + "/").replace("//", "/") + VelocityUtils.getFilePath(template, table);
                 } else if (template.contains("sql.vm")) {
                     if (table.getParentMenuId() != null) {
-                        baseMapper.deleteByMenuIds(oldMenuIds);
+                        if (oldMenuIds.size() > 0) {
+                            baseMapper.deleteByMenuIds(oldMenuIds);
+                        }
                         baseMapper.genMenu(sw.toString());
                         continue;
                     }

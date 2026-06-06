@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import ${packageName}.domain.vo.${ClassName}Query;
 import ${packageName}.domain.bo.${ClassName}Bo;
+import ${packageName}.domain.bo.${ClassName}Vo;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.mapper.${ClassName}Mapper;
 import com.admin.common.utils.StringUtils;
@@ -35,7 +36,7 @@ public class ${ClassName}Service {
     /**
      * 查询${functionName}
      */
-    public ${ClassName} queryById(${pkColumn.javaType} ${pkColumn.javaField}){
+    public ${ClassName}Vo queryById(${pkColumn.javaType} ${pkColumn.javaField}){
         return baseMapper.selectVoById(${pkColumn.javaField});
     }
 
@@ -61,7 +62,7 @@ public class ${ClassName}Service {
     /**
      * 查询${functionName}列表
      */
-    public List<${ClassName}> queryList(${ClassName} bo) {
+    public List<${ClassName}Vo> queryList(${ClassName} bo) {
         return queryList(BeanUtil.toBean(bo, ${ClassName}Query.class));
     }
 
