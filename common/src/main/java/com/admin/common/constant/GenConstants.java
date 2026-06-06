@@ -70,19 +70,19 @@ public interface GenConstants {
     /**
      * BO对象 不需要添加字段
      */
-    String[] COLUMNNAME_NOT_ADD = {"create_by", "create_time", "is_deleted", "update_by",
+    String[] COLUMNNAME_NOT_ADD = {"create_by", "create_time", "is_deleted", "is_enabled", "update_by",
         "update_time", "version"};
 
     /**
      * BO对象 不需要编辑字段
      */
-    String[] COLUMNNAME_NOT_EDIT = {"create_by", "create_time", "is_deleted", "update_by",
+    String[] COLUMNNAME_NOT_EDIT = {"create_by", "create_time", "is_deleted", "is_enabled", "update_by",
         "update_time", "version"};
 
     /**
      * BO对象 非必填字段
      */
-    String[] COLUMN_NOT_REQUIRE = {"create_by", "create_time", "is_deleted", "update_by",
+    String[] COLUMN_NOT_REQUIRE = {"create_by", "create_time", "is_deleted", "is_enabled", "update_by",
             "update_time", "version", "remark"};
 
     /**
