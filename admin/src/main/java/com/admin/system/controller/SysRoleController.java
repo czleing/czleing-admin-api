@@ -219,10 +219,7 @@ public class SysRoleController extends BaseController {
      */
     @SaCheckPermission("system:role:list")
     @PostMapping(value = "/deptTree/{roleId}")
-    public R<Map<String, Object>> roleDeptTreeselect(@PathVariable("roleId") Long roleId) {
-        Map<String, Object> ajax = new HashMap<>();
-        ajax.put("checkedKeys", deptService.selectDeptListByRoleId(roleId));
-        ajax.put("depts", deptService.selectDeptTreeList(new SysDeptQuery()));
-        return R.ok(ajax);
+    public R<List<Long>> roleDeptTreeselect(@PathVariable("roleId") Long roleId) {
+        return R.ok(deptService.selectDeptListByRoleId(roleId));
     }
 }

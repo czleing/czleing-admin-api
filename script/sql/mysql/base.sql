@@ -188,7 +188,6 @@ INSERT INTO sys_dict_type VALUES
 	 (7,'通知类型','sys_notice_type',1,'admin','2023-11-23 11:34:54','admin','2024-02-19 10:09:16','通知类型列表'),
 	 (9,'操作类型','sys_oper_type',1,'admin','2023-11-23 11:34:54','admin','2024-02-19 10:09:19','操作类型列表'),
 	 (10,'成功状态','sys_common_status',1,'admin','2023-11-23 11:34:55','admin','2024-02-19 10:19:46','成功、失败'),
-	 (11,'字典标签类型','sys_tag_type',1,'admin','2024-03-13 22:31:48','admin','2024-03-13 22:31:48','显示的颜色'),
 	 (12,'代码生成状态','gen_status',1,'admin','2024-04-05 16:26:27','admin','2024-04-05 16:26:27','0：未生成，1：已生成');
 
 
@@ -234,11 +233,6 @@ INSERT INTO sys_dict_data VALUES
 	 (27,1,'成功','1','sys_common_status','','success',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:47:11','正常状态'),
 	 (28,2,'失败','0','sys_common_status','','error',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:47:19','停用状态'),
 	 (29,99,'其他','0','sys_oper_type','','default',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:56:02','其他操作'),
-	 (30,2,'进行中','processing','sys_tag_type',NULL,'processing',0,1,'admin','2024-03-13 22:32:33','admin','2024-03-13 22:51:42',NULL),
-	 (31,3,'成功','success','sys_tag_type',NULL,'success',0,1,'admin','2024-03-13 22:33:09','admin','2024-03-13 22:51:57',NULL),
-	 (32,5,'错误','error','sys_tag_type',NULL,'error',0,1,'admin','2024-03-13 22:39:07','admin','2024-03-13 22:54:03',NULL),
-	 (33,4,'警告','warning','sys_tag_type',NULL,'warning',0,1,'admin','2024-03-13 22:39:30','admin','2024-03-13 22:53:56',NULL),
-	 (34,1,'默认','default','sys_tag_type',NULL,'default',0,1,'admin','2024-03-13 22:41:57','admin','2024-03-13 22:51:32',NULL),
 	 (35,1,'未生成','0','gen_status',NULL,'processing',0,1,'admin','2024-04-05 16:43:25','admin','2024-04-05 16:43:25',NULL),
 	 (36,2,'已生成','1','gen_status',NULL,'success',0,1,'admin','2024-04-05 16:45:12','admin','2024-04-05 16:45:12',NULL);
 
