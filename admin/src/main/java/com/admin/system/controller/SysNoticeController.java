@@ -30,7 +30,7 @@ public class SysNoticeController extends BaseController {
     /**
      * 获取通知公告列表
      */
-//    @SaCheckPermission("system:notice:list")
+    @SaCheckPermission("system:notice:list")
     @SaIgnore
     @PostMapping("/list")
     public TableDataInfo<SysNotice> list(@RequestBody SysNoticeQuery notice) {
@@ -42,9 +42,8 @@ public class SysNoticeController extends BaseController {
      *
      * @param noticeId 公告ID
      */
-//    @SaCheckPermission("system:notice:detail")
-    @SaIgnore
-    @GetMapping(value = "/{noticeId}")
+    @SaCheckPermission("system:notice:detail")
+    @PostMapping(value = "/detail/{noticeId}")
     public R<SysNotice> getInfo(@PathVariable Long noticeId) {
         return R.ok(noticeService.selectNoticeById(noticeId));
     }
@@ -54,7 +53,7 @@ public class SysNoticeController extends BaseController {
      */
     @SaCheckPermission("system:notice:add")
     @Log(title = "通知公告", businessType = BusinessType.INSERT)
-    @PostMapping
+    @PostMapping(value = "/add")
     public R<Void> add(@Validated @RequestBody SysNotice notice) {
         return toAjax(noticeService.insertNotice(notice));
     }
@@ -64,7 +63,7 @@ public class SysNoticeController extends BaseController {
      */
     @SaCheckPermission("system:notice:update")
     @Log(title = "通知公告", businessType = BusinessType.UPDATE)
-    @PutMapping
+    @PostMapping(value = "/update")
     public R<Void> edit(@Validated @RequestBody SysNotice notice) {
         return toAjax(noticeService.updateNotice(notice));
     }
@@ -76,7 +75,7 @@ public class SysNoticeController extends BaseController {
      */
     @SaCheckPermission("system:notice:delete")
     @Log(title = "通知公告", businessType = BusinessType.DELETE)
-    @DeleteMapping("/{noticeIds}")
+    @PostMapping("/delete/{noticeIds}")
     public R<Void> remove(@PathVariable Long[] noticeIds) {
         return toAjax(noticeService.deleteNoticeByIds(noticeIds));
     }
