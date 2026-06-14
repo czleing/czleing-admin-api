@@ -30,6 +30,7 @@ import com.admin.system.service.SysPostService;
 import com.admin.system.service.SysRoleService;
 import com.admin.system.service.SysUserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -56,6 +57,9 @@ public class SysUserController extends BaseController {
     private final SysRoleService roleService;
     private final SysPostService postService;
     private final SysDeptService deptService;
+
+    @Value("${user.password.default}")
+    private String defaultPassword;
 
     /**
      * 获取用户列表
@@ -197,11 +201,12 @@ public class SysUserController extends BaseController {
     @SaCheckPermission("system:user:resetPwd")
     @Log(title = "用户管理", businessType = BusinessType.UPDATE)
     @PostMapping("/resetPwd")
-    public R<Void> resetPwd(@RequestBody SysUser user) {
+    public R<String> resetPwd(@RequestBody SysUser user) {
         userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
-        user.setPassword(BCrypt.hashpw(user.getPassword()));
-        return toAjax(userService.resetPwd(user));
+        user.setPassword(BCrypt.hashpw(defaultPassword));
+        userService.resetPwd(user);
+        return R.ok("重置成功", defaultPassword);
     }
 
     /**

@@ -46,6 +46,8 @@ user:
     maxRetryCount: 5
     # 密码锁定时间（默认10分钟）
     lockTime: 10
+    # 默认密码，重置密码
+    default: 123456
 
 # Spring配置
 spring:
