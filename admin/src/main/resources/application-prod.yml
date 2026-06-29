@@ -109,3 +109,13 @@ sms:
   signName: 测试
   # 腾讯专用
   sdkAppId:
+
+ldap:
+    url: xxxxx
+    base: xxxxx
+    manager-dn: xxxxx
+    manager-password: xxxxx
+    root-ou: xxxxx # 根组织单元
+    retry-count: 3
+
+#startup: true

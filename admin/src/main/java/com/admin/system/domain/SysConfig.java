@@ -1,10 +1,14 @@
 package com.admin.system.domain;
 
+import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
 import com.alibaba.excel.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.admin.common.core.domain.BaseEntity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -65,4 +69,10 @@ public class SysConfig extends BaseEntity {
      */
     private String remark;
 
+    /** 是否删除 */
+    @TableLogic
+    @JsonProperty
+    @ExcelIgnore
+    @JsonIgnore
+    private Boolean isDeleted;
 }

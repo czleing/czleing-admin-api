@@ -7,11 +7,7 @@ import org.apache.commons.lang3.time.DateFormatUtils;
 import java.lang.management.ManagementFactory;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
+import java.time.*;
 import java.util.Date;
 
 /**
@@ -158,6 +154,36 @@ public class DateUtils extends org.apache.commons.lang3.time.DateUtils {
         // 计算差多少秒//输出结果
         // long sec = diff % nd % nh % nm / ns;
         return day + "天" + hour + "小时" + min + "分钟";
+    }
+
+    /**
+     * 获取时间差，到秒
+     * @param endDate
+     * @param nowDate
+     * @return
+     */
+    public static String getDateTimePoor(Date endDate, Date nowDate) {
+        long sec = Math.round((endDate.getTime() - nowDate.getTime()) / 1000);
+        StringBuilder timeDiffDesc = new StringBuilder();
+        int day = Math.round(sec / 60 / 60 / 24);
+        int hour = Math.round(sec / 60 / 60);
+        int hourLeft = hour % 24;
+        int min = Math.round(sec / 60);
+        int minLeft = min % 60;
+        sec = sec % 60;
+        if (day > 0) {
+            timeDiffDesc.append(day + "天");
+        }
+        if (hourLeft > 0) {
+            timeDiffDesc.append(hourLeft + "小时");
+        }
+        if (minLeft > 0) {
+            timeDiffDesc.append(minLeft + "分钟");
+        }
+        if (sec > 0 || (sec == 0 && (day + hourLeft + minLeft) == 0)) {
+            timeDiffDesc.append(sec + "秒");
+        }
+        return timeDiffDesc.toString();
     }
 
     /**

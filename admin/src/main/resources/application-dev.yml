@@ -129,3 +129,13 @@ sms:
     sdkAppId: appid
     #地域信息默认为 ap-guangzhou 如无特殊改变可不用设置
     territory: ap-guangzhou
+
+ldap:
+    url: xxxxx
+    base: xxxxx
+    manager-dn: xxxxx
+    manager-password: xxxxx
+    root-ou: xxxxx # 根组织单元
+    retry-count: 3
+
+#startup: true

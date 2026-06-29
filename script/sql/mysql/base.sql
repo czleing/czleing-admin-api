@@ -114,29 +114,35 @@ INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `sort`, `path`, `co
 (1005, '用户导出', 100, 5, '', '', '', 0, 0, 'F', 0, 1, 'system:user:export', '', 'admin', '2023-11-23 11:34:41', '', NULL, '', 1),
 (1006, '用户导入', 100, 6, '', '', '', 0, 0, 'F', 0, 1, 'system:user:import', '', 'admin', '2023-11-23 11:34:41', '', NULL, '', 1),
 (1007, '重置密码', 100, 7, '', '', '', 0, 0, 'F', 0, 1, 'system:user:resetPwd', '', 'admin', '2023-11-23 11:34:41', '', NULL, '', 1),
+(1008, '启/禁用', 100, 8, '', '', '', 0, 0, 'F', 0, 1, 'system:user:toggle', '', 'admin', '2023-11-23 11:34:41', '', NULL, '', 1),
 (1010, '角色查询', 101, 1, '', '', '', 0, 0, 'F', 0, 1, 'system:role:detail', '', 'admin', '2023-11-23 11:34:41', '', NULL, '', 1),
 (1011, '角色新增', 101, 2, '', '', '', 0, 0, 'F', 0, 1, 'system:role:add', '', 'admin', '2023-11-23 11:34:41', '', NULL, '', 1),
 (1012, '角色修改', 101, 3, '', '', '', 0, 0, 'F', 0, 1, 'system:role:update', '', 'admin', '2023-11-23 11:34:41', '', NULL, '', 1),
 (1013, '角色删除', 101, 4, '', '', '', 0, 0, 'F', 0, 1, 'system:role:delete', '', 'admin', '2023-11-23 11:34:41', '', NULL, '', 1),
 (1014, '角色导出', 101, 5, '', '', '', 0, 0, 'F', 0, 1, 'system:role:export', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
+(1015, '启/禁用', 101, 6, '', '', '', 0, 0, 'F', 0, 1, 'system:role:toggle', '', 'admin', '2023-11-23 11:34:41', '', NULL, '', 1),
 (1020, '菜单查询', 102, 1, '', '', '', 0, 0, 'F', 0, 1, 'system:menu:detail', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1021, '菜单新增', 102, 2, '', '', '', 0, 0, 'F', 0, 1, 'system:menu:add', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1022, '菜单修改', 102, 3, '', '', '', 0, 0, 'F', 0, 1, 'system:menu:update', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1023, '菜单删除', 102, 4, '', '', '', 0, 0, 'F', 0, 1, 'system:menu:delete', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
+(1024, '启/禁用', 102, 5, '', '', '', 0, 0, 'F', 0, 1, 'system:menu:toggle', '', 'admin', '2023-11-23 11:34:41', '', NULL, '', 1),
 (1030, '部门查询', 103, 1, '', '', '', 0, 0, 'F', 0, 1, 'system:dept:detail', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1031, '部门新增', 103, 2, '', '', '', 0, 0, 'F', 0, 1, 'system:dept:add', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1032, '部门修改', 103, 3, '', '', '', 0, 0, 'F', 0, 1, 'system:dept:update', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1033, '部门删除', 103, 4, '', '', '', 0, 0, 'F', 0, 1, 'system:dept:delete', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
+(1034, '启/禁用', 103, 5, '', '', '', 0, 0, 'F', 0, 1, 'system:dept:toggle', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1040, '岗位查询', 104, 1, '', '', '', 0, 0, 'F', 0, 1, 'system:post:detail', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1041, '岗位新增', 104, 2, '', '', '', 0, 0, 'F', 0, 1, 'system:post:add', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1042, '岗位修改', 104, 3, '', '', '', 0, 0, 'F', 0, 1, 'system:post:update', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1043, '岗位删除', 104, 4, '', '', '', 0, 0, 'F', 0, 1, 'system:post:delete', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1044, '岗位导出', 104, 5, '', '', '', 0, 0, 'F', 0, 1, 'system:post:export', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
+(1045, '岗位导出', 104, 6, '', '', '', 0, 0, 'F', 0, 1, 'system:post:toggle', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1050, '字典查询', 105, 1, NULL, '', '', 0, 0, 'F', 0, 1, 'system:dict:detail', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1051, '字典新增', 105, 2, NULL, '', '', 0, 0, 'F', 0, 1, 'system:dict:add', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1052, '字典修改', 105, 3, NULL, '', '', 0, 0, 'F', 0, 1, 'system:dict:update', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1053, '字典删除', 105, 4, NULL, '', '', 0, 0, 'F', 0, 1, 'system:dict:delete', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1054, '字典导出', 105, 5, NULL, '', '', 0, 0, 'F', 0, 1, 'system:dict:export', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
+(1055, '启/禁用', 105, 6, NULL, '', '', 0, 0, 'F', 0, 1, 'system:dict:toggle', '', 'admin', '2023-11-23 11:34:42', '', NULL, '', 1),
 (1060, '参数查询', 106, 1, NULL, '', '', 0, 0, 'F', 0, 0, 'system:config:detail', '', 'admin', '2023-11-23 11:34:43', '', NULL, '', 1),
 (1061, '参数新增', 106, 2, NULL, '', '', 0, 0, 'F', 0, 0, 'system:config:add', '', 'admin', '2023-11-23 11:34:43', '', NULL, '', 1),
 (1062, '参数修改', 106, 3, NULL, '', '', 0, 0, 'F', 0, 0, 'system:config:update', '', 'admin', '2023-11-23 11:34:43', '', NULL, '', 1),
@@ -161,7 +167,18 @@ INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `sort`, `path`, `co
 (1132, '文件下载', 118, 3, NULL, '', '', 0, 0, 'F', 0, 1, 'system:oss:download', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
 (1133, '文件删除', 118, 4, NULL, '', '', 0, 0, 'F', 0, 1, 'system:oss:delete', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
 (1134, '配置添加', 118, 5, NULL, '', '', 0, 0, 'F', 0, 1, 'system:oss:add', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
-(1135, '配置编辑', 118, 6, NULL, '', '', 0, 0, 'F', 0, 1, 'system:oss:update', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1);
+(1135, '配置编辑', 118, 6, NULL, '', '', 0, 0, 'F', 0, 1, 'system:oss:update', '', 'admin', '2023-11-23 11:34:44', '', NULL, '', 1),
+(1136, '定时任务管理', 1, 11, 'job', 'modules/system/job/index', NULL, 0, 0, 'C', 0, 1, 'system:job:list', 'ClockCircleOutlined', 'admin', '2026-06-28 23:10:51', 'admin', '2026-06-28 23:11:59', '', 1);
+(1137, '定时任务详情', 1136, 1, '', '', '', 0, 0, 'F', 0, 1, 'system:job:detail', '', 'admin', '2026-06-28 23:13:07', 'admin', '2026-06-28 23:14:56', '', 1);
+(1138, '定时任务新增', 1136, 2, '', '', '', 0, 0, 'F', 0, 1, 'system:job:add', '', 'admin', '2026-06-28 23:14:06', 'admin', '2026-06-28 23:14:06', '', 1);
+(1139, '定时任务修改', 1136, 3, '', '', '', 0, 0, 'F', 0, 1, 'system:job:update', '', 'admin', '2026-06-28 23:14:38', 'admin', '2026-06-28 23:14:38', '', 1);
+(1140, '定时任务删除', 1136, 4, '', '', '', 0, 0, 'F', 0, 1, 'system:job:delete', '', 'admin', '2026-06-28 23:15:23', 'admin', '2026-06-28 23:15:23', '', 1);
+(1141, '定时任务运行', 1136, 5, '', '', '', 0, 0, 'F', 0, 1, 'system:job:run', '', 'admin', '2026-06-28 23:16:02', 'admin', '2026-06-28 23:16:02', '', 1);
+(1142, '定时任务启/禁用', 1136, 6, '', '', '', 0, 0, 'F', 0, 1, 'system:job:toggle', '', 'admin', '2026-06-28 23:17:13', 'admin', '2026-06-28 23:17:13', '', 1);
+(1143, '定时任务日志管理', 1, 12, 'job/log', 'modules/system/job/log/index', NULL, 0, 0, 'C', 0, 1, 'system:jobLog:list', 'FieldTimeOutlined', 'admin', '2026-06-29 21:44:15', 'admin', '2026-06-29 21:44:42', '', 1);
+(1144, '定时任务日志详情', 1143, 1, '', '', '', 0, 0, 'F', 0, 1, 'system:jobLog:detail', '', 'admin', '2026-06-29 21:45:27', 'admin', '2026-06-29 21:48:01', '', 1);
+(1145, '定时任务日志导出', 1143, 2, '', '', '', 0, 0, 'F', 0, 1, 'system:jobLog:export', '', 'admin', '2026-06-29 21:46:57', 'admin', '2026-06-29 21:47:52', '', 1);
+(1146, '定时任务日志删除', 1143, 3, '', '', '', 0, 0, 'F', 0, 1, 'system:jobLog:delete', '', 'admin', '2026-06-29 21:47:42', 'admin', '2026-06-29 21:47:42', '', 1);
 
 --
 -- 4、字典类型表
@@ -188,7 +205,8 @@ INSERT INTO sys_dict_type VALUES
 	 (7,'通知类型','sys_notice_type',1,'admin','2023-11-23 11:34:54','admin','2024-02-19 10:09:16','通知类型列表'),
 	 (9,'操作类型','sys_oper_type',1,'admin','2023-11-23 11:34:54','admin','2024-02-19 10:09:19','操作类型列表'),
 	 (10,'成功状态','sys_common_status',1,'admin','2023-11-23 11:34:55','admin','2024-02-19 10:19:46','成功、失败'),
-	 (12,'代码生成状态','gen_status',1,'admin','2024-04-05 16:26:27','admin','2024-04-05 16:26:27','0：未生成，1：已生成');
+	 (12,'代码生成状态','gen_status',1,'admin','2024-04-05 16:26:27','admin','2024-04-05 16:26:27','0：未生成，1：已生成'),
+	 (13,'定时任务组名','sys_job_group',1,'admin','2024-04-05 16:26:27','admin','2024-04-05 16:26:27','');
 
 
 --
@@ -234,7 +252,8 @@ INSERT INTO sys_dict_data VALUES
 	 (28,2,'失败','0','sys_common_status','','error',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:47:19','停用状态'),
 	 (29,99,'其他','0','sys_oper_type','','default',0,1,'admin','2023-11-23 11:34:56','admin','2024-03-13 22:56:02','其他操作'),
 	 (35,1,'未生成','0','gen_status',NULL,'processing',0,1,'admin','2024-04-05 16:43:25','admin','2024-04-05 16:43:25',NULL),
-	 (36,2,'已生成','1','gen_status',NULL,'success',0,1,'admin','2024-04-05 16:45:12','admin','2024-04-05 16:45:12',NULL);
+	 (36,2,'已生成','1','gen_status',NULL,'success',0,1,'admin','2024-04-05 16:45:12','admin','2024-04-05 16:45:12',NULL),
+	 (37,1,'组1','1','sys_job_group',NULL,'gold', 0, 1, 'admin', '2026-06-28 20:39:26', 'admin', '2026-06-28 20:39:26', NULL);
 
 
 --
@@ -300,13 +319,14 @@ CREATE TABLE `sys_config` (
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '更新者',
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '备注',
+  `is_deleted` tinyint(1) DEFAULT '0' COMMENT '是否删除',
   PRIMARY KEY (`config_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='参数配置表';
 
 --
 -- 初始化参数配置
 --
-INSERT INTO `sys_config` VALUES (2,'用户管理-账号初始密码','sys.user.initPassword','123456',1,'admin','2023-11-23 11:34:57','',NULL,'初始化密码 123456'),(4,'账号自助-验证码开关','sys.account.captchaEnabled','true',1,'admin','2023-11-23 11:34:57','',NULL,'是否开启验证码功能（true开启，false关闭）');
+INSERT INTO `sys_config` VALUES (2,'用户管理-账号初始密码','sys.user.initPassword','123456',1,'admin','2023-11-23 11:34:57','',NULL,'初始化密码 123456','0'),(4,'账号自助-验证码开关','sys.account.captchaEnabled','true',1,'admin','2023-11-23 11:34:57','',NULL,'是否开启验证码功能（true开启，false关闭）','0');
 
 --
 -- 10、系统访问记录
@@ -343,13 +363,9 @@ CREATE TABLE `sys_notice` (
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '更新者',
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '备注',
+  `is_deleted` tinyint(1) DEFAULT '0' COMMENT '是否删除',
   PRIMARY KEY (`notice_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='通知公告表';
-
---
--- 初始化通知公告表
---
-INSERT INTO `sys_notice` VALUES (1,'温馨提醒：2018-07-01 新版本发布啦','2',_binary '新版本内容','0','admin','2023-11-23 11:34:57','',NULL,'管理员'),(2,'维护通知：2018-07-01 系统凌晨维护','1',_binary '维护内容','0','admin','2023-11-23 11:34:57','',NULL,'管理员'),(1729037886785384449,'关于召开《中国人民共和国产品》','1',_binary '<p>关于召开《中国人民共和国产品》</p>','0','admin','2023-11-27 15:22:11','admin','2023-11-27 15:22:11',NULL);
 
 --
 -- 12、操作日志记录
@@ -393,6 +409,8 @@ CREATE TABLE `sys_oss` (
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '更新人',
   `service` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'minio' COMMENT '服务商',
+  `is_deleted` tinyint(1) DEFAULT '0' COMMENT '是否删除(0:否，1:是)',
+  `remark` varchar(255) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`oss_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='OSS对象存储表';
 
@@ -418,13 +436,14 @@ CREATE TABLE `sys_oss_config` (
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '' COMMENT '更新者',
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '备注',
+  `is_deleted` tinyint(1) DEFAULT '0' COMMENT '是否删除(0:否，1:是)',
   PRIMARY KEY (`oss_config_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='对象存储配置表';
 
 --
 -- 初始化对象存储配置表
 --
-INSERT INTO `sys_oss_config` VALUES (1,'minio','ruoyi','ruoyi123','ruoyi','','127.0.0.1:9000','','N','','1','0','','admin','2023-11-23 11:34:58','admin','2023-11-23 11:34:58',NULL),(2,'qiniu','XXXXXXXXXXXXXXX','XXXXXXXXXXXXXXX','ruoyi','','s3-cn-north-1.qiniucs.com','','N','','1','1','','admin','2023-11-23 11:34:58','admin','2023-11-23 11:34:58',NULL),(3,'aliyun','XXXXXXXXXXXXXXX','XXXXXXXXXXXXXXX','ruoyi','','oss-cn-beijing.aliyuncs.com','','N','','1','1','','admin','2023-11-23 11:34:58','admin','2023-11-23 11:34:58',NULL),(4,'qcloud','XXXXXXXXXXXXXXX','XXXXXXXXXXXXXXX','ruoyi-1250000000','','cos.ap-beijing.myqcloud.com','','N','ap-beijing','1','1','','admin','2023-11-23 11:34:58','admin','2023-11-23 11:34:58',NULL),(5,'image','ruoyi','ruoyi123','ruoyi','image','127.0.0.1:9000','','N','','1','1','','admin','2023-11-23 11:34:58','admin','2023-11-23 11:34:58',NULL);
+INSERT INTO `sys_oss_config` VALUES (1,'minio','ruoyi','ruoyi123','ruoyi','','127.0.0.1:9000','','N','','1','0','','admin','2023-11-23 11:34:58','admin','2023-11-23 11:34:58',NULL,'0'),(2,'qiniu','XXXXXXXXXXXXXXX','XXXXXXXXXXXXXXX','ruoyi','','s3-cn-north-1.qiniucs.com','','N','','1','1','','admin','2023-11-23 11:34:58','admin','2023-11-23 11:34:58',NULL,'0'),(3,'aliyun','XXXXXXXXXXXXXXX','XXXXXXXXXXXXXXX','ruoyi','','oss-cn-beijing.aliyuncs.com','','N','','1','1','','admin','2023-11-23 11:34:58','admin','2023-11-23 11:34:58',NULL,'0'),(4,'qcloud','XXXXXXXXXXXXXXX','XXXXXXXXXXXXXXX','ruoyi-1250000000','','cos.ap-beijing.myqcloud.com','','N','ap-beijing','1','1','','admin','2023-11-23 11:34:58','admin','2023-11-23 11:34:58',NULL,'0'),(5,'image','ruoyi','ruoyi123','ruoyi','image','127.0.0.1:9000','','N','','1','1','','admin','2023-11-23 11:34:58','admin','2023-11-23 11:34:58',NULL,'0');
 
 --
 -- 15、岗位信息表
@@ -508,7 +527,6 @@ CREATE TABLE `gen_table` (
 --
 -- 19、代码生成业务表字段
 --
-
 CREATE TABLE `gen_table_column` (
   `column_id` bigint NOT NULL COMMENT '编号',
   `table_id` bigint DEFAULT NULL COMMENT '归属表编号',
@@ -534,3 +552,47 @@ CREATE TABLE `gen_table_column` (
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`column_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='代码生成业务表字段';
+
+--
+-- 20、定时任务表
+--
+CREATE TABLE `sys_job` (
+  `id` bigint NOT NULL COMMENT '任务ID',
+  `job_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '任务名称',
+  `job_group` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'DEFAULT' COMMENT '任务组名',
+  `invoke_target` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调用目标字符串',
+  `cron_expression` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT 'cron执行表达式',
+  `misfire_policy` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '3' COMMENT '计划执行错误策略（1立即执行 2执行一次 3放弃执行）',
+  `concurrent` tinyint(1) DEFAULT '1' COMMENT '是否并发执行',
+  `is_enabled` tinyint(1) DEFAULT '1' COMMENT '是否启用',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '创建者',
+  `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '更新者',
+  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '备注信息',
+  `is_deleted` tinyint(1) DEFAULT '0' COMMENT '更新时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='定时任务调度表';
+
+
+--
+-- 21、定时任务记录表
+--
+
+CREATE TABLE `sys_job_log` (
+  `id` bigint NOT NULL COMMENT '任务日志ID',
+  `job_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '任务名称',
+  `job_group` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '任务组名',
+  `invoke_target` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调用目标字符串',
+  `job_message` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '日志信息',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '1' COMMENT '执行状态（字典：sys_common_statu，1成功 0失败）',
+  `exception_info` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '异常信息',
+  `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+  `start_time` datetime DEFAULT NULL,
+  `stop_time` datetime DEFAULT NULL,
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '创建者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '更新者',
+  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='定时任务调度日志表';
