@@ -6,10 +6,10 @@
     <packaging>pom</packaging>
 
     <groupId>com.admin</groupId>
-    <artifactId>base-api</artifactId>
+    <artifactId>czleing-admin-api</artifactId>
     <version>1.0.0</version>
 
-    <name>base-api</name>
+    <name>czleing-admin-api</name>
     <description>后台管理系统</description>
 
     <properties>
