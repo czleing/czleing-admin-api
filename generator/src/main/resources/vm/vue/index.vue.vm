@@ -38,6 +38,11 @@
         #else
         type: EControlType.${column.htmlType},
         #end
+        #if($column.htmlType == "eEditor" or $column.htmlType == "eTextarea" or $column.htmlType == "eTable")
+        singleLine: true,
+        labelCol: { span: 4 },
+        wrapperCol: { span: 20 },
+        #end
         props: {
           #if($column.dictType && "" != $column.dictType)
           dictType: '${column.dictType}',

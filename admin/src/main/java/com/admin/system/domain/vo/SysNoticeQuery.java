@@ -9,7 +9,7 @@ import lombok.Data;
  * 查询对象 sys_notice
  *
  * @author admin
- * @date 2025-06-20
+ * @date 2026-07-12
  */
 
 @Data
@@ -20,16 +20,6 @@ public class SysNoticeQuery extends SysNotice {
      * ids，按勾选导出时使用
      */
     private Long[] ids;
-
-    /**
-     * 是否已读
-     */
-    private Boolean isRead;
-
-    /**
-     * 前端不需要传
-     */
-    private String userName;
 
     /**
      * 分页对象

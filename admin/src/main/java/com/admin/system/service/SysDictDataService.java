@@ -118,6 +118,12 @@ public class SysDictDataService {
         }
         throw new ServiceException("操作失败");
     }
+
+    /**
+     * 启、禁用
+     * @param dict
+     * @return
+     */
     public int toggle(SysDictData dict) {
         if (dict == null || dict.getDictCode() == null) {
             throw new ServiceException("字典id不能为空");
@@ -129,7 +135,9 @@ public class SysDictDataService {
         SysDictData update = new SysDictData();
         update.setDictCode(entity.getDictCode());
         update.setIsEnabled(!entity.getIsEnabled());
-        return baseMapper.updateById(update);
+        int res = baseMapper.updateById(update);
+        CacheUtils.evict(CacheNames.SYS_DICT, entity.getDictType());
+        return res;
     }
 
 }

@@ -12,7 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import ${packageName}.domain.vo.${ClassName}Query;
 import ${packageName}.domain.bo.${ClassName}Bo;
-import ${packageName}.domain.bo.${ClassName}Vo;
+import ${packageName}.domain.vo.${ClassName}Vo;
 import ${packageName}.domain.${ClassName};
 import ${packageName}.mapper.${ClassName}Mapper;
 import com.admin.common.utils.StringUtils;

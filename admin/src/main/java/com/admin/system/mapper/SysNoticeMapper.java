@@ -1,13 +1,15 @@
 package com.admin.system.mapper;
 
-import com.admin.common.core.mapper.BaseMapperPlus;
 import com.admin.system.domain.SysNotice;
+import com.admin.system.domain.vo.SysNoticeVo;
+import com.admin.common.core.mapper.BaseMapperPlus;
 
 /**
- * 通知公告表 数据层
+ * 通知公告Mapper接口
  *
- * @author Lion Li
+ * @author admin
+ * @date 2026-07-12
  */
-public interface SysNoticeMapper extends BaseMapperPlus<SysNoticeMapper, SysNotice, SysNotice> {
+public interface SysNoticeMapper extends BaseMapperPlus<SysNoticeMapper, SysNotice, SysNoticeVo> {
 
 }

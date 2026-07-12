@@ -1,23 +1,34 @@
 package com.admin.system.controller;
 
+import java.util.List;
+import java.util.Arrays;
+
+import lombok.RequiredArgsConstructor;
+import javax.servlet.http.HttpServletResponse;
+import javax.validation.constraints.*;
 import cn.dev33.satoken.annotation.SaCheckPermission;
-import cn.dev33.satoken.annotation.SaIgnore;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.validation.annotation.Validated;
+import com.admin.common.annotation.RepeatSubmit;
 import com.admin.common.annotation.Log;
 import com.admin.common.core.controller.BaseController;
 import com.admin.common.core.domain.R;
-import com.admin.common.core.page.TableDataInfo;
+import com.admin.common.core.validate.AddGroup;
+import com.admin.common.core.validate.EditGroup;
 import com.admin.common.enums.BusinessType;
-import com.admin.system.domain.SysNotice;
+import com.admin.common.utils.poi.ExcelUtil;
 import com.admin.system.domain.vo.SysNoticeQuery;
+import com.admin.system.domain.SysNotice;
+import com.admin.system.domain.vo.SysNoticeVo;
+import com.admin.system.domain.bo.SysNoticeBo;
 import com.admin.system.service.SysNoticeService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import com.admin.common.core.page.TableDataInfo;
 
 /**
- * 公告 信息操作处理
+ * 通知公告
  *
- * @author Lion Li
+ * @author admin
+ * @date 2026-07-12
  */
 @Validated
 @RequiredArgsConstructor
@@ -25,27 +36,38 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/system/notice")
 public class SysNoticeController extends BaseController {
 
-    private final SysNoticeService noticeService;
+    private final SysNoticeService sysNoticeService;
 
     /**
-     * 获取通知公告列表
+     * 查询通知公告列表
      */
     @SaCheckPermission("system:notice:list")
-    @SaIgnore
     @PostMapping("/list")
-    public TableDataInfo<SysNotice> list(@RequestBody SysNoticeQuery notice) {
-        return noticeService.selectPageNoticeList(notice);
+    public TableDataInfo<SysNoticeVo> list(@RequestBody SysNoticeQuery bo) {
+        return sysNoticeService.queryPageList(bo);
     }
 
     /**
-     * 根据通知公告编号获取详细信息
+     * 导出通知公告列表
+     */
+    @SaCheckPermission("system:notice:export")
+    @Log(title = "通知公告", businessType = BusinessType.EXPORT)
+    @PostMapping("/export")
+    public void export(@RequestBody SysNoticeQuery bo, HttpServletResponse response) {
+        List<SysNoticeVo> list = sysNoticeService.queryList(bo);
+        ExcelUtil.exportExcel(list, "通知公告", SysNoticeVo.class, response);
+    }
+
+    /**
+     * 获取通知公告详细信息
      *
-     * @param noticeId 公告ID
+     * @param id 主键
      */
     @SaCheckPermission("system:notice:detail")
-    @PostMapping(value = "/detail/{noticeId}")
-    public R<SysNotice> getInfo(@PathVariable Long noticeId) {
-        return R.ok(noticeService.selectNoticeById(noticeId));
+    @PostMapping("/detail/{id}")
+    public R<SysNoticeVo> getInfo(@NotNull(message = "主键不能为空")
+                                     @PathVariable Long id) {
+        return R.ok(sysNoticeService.queryById(id));
     }
 
     /**
@@ -53,9 +75,10 @@ public class SysNoticeController extends BaseController {
      */
     @SaCheckPermission("system:notice:add")
     @Log(title = "通知公告", businessType = BusinessType.INSERT)
-    @PostMapping(value = "/add")
-    public R<Void> add(@Validated @RequestBody SysNotice notice) {
-        return toAjax(noticeService.insertNotice(notice));
+    @RepeatSubmit()
+    @PostMapping("/add")
+    public R<Void> add(@Validated(AddGroup.class) @RequestBody SysNoticeBo bo) {
+        return toAjax(sysNoticeService.insertByBo(bo));
     }
 
     /**
@@ -63,20 +86,32 @@ public class SysNoticeController extends BaseController {
      */
     @SaCheckPermission("system:notice:update")
     @Log(title = "通知公告", businessType = BusinessType.UPDATE)
-    @PostMapping(value = "/update")
-    public R<Void> edit(@Validated @RequestBody SysNotice notice) {
-        return toAjax(noticeService.updateNotice(notice));
+    @RepeatSubmit()
+    @PostMapping("/update")
+    public R<Void> edit(@Validated(EditGroup.class) @RequestBody SysNoticeBo bo) {
+        return toAjax(sysNoticeService.updateByBo(bo));
+    }
+
+    /**
+     * 启/禁用通知公告
+     */
+    @SaCheckPermission("system:notice:toggle")
+    @Log(title = "通知公告", businessType = BusinessType.UPDATE)
+    @PostMapping("/toggle")
+    public R<Void> toggle(@RequestBody SysNotice entity) {
+        return toAjax(sysNoticeService.toggle(entity));
     }
 
     /**
      * 删除通知公告
      *
-     * @param noticeIds 公告ID串
+     * @param ids 主键串
      */
     @SaCheckPermission("system:notice:delete")
     @Log(title = "通知公告", businessType = BusinessType.DELETE)
-    @PostMapping("/delete/{noticeIds}")
-    public R<Void> remove(@PathVariable Long[] noticeIds) {
-        return toAjax(noticeService.deleteNoticeByIds(noticeIds));
+    @PostMapping("/delete/{ids}")
+    public R<Void> remove(@NotEmpty(message = "主键不能为空")
+                          @PathVariable Long[] ids) {
+        return toAjax(sysNoticeService.deleteWithValidByIds(Arrays.asList(ids), true));
     }
 }
