@@ -106,7 +106,7 @@ public class SysPostController extends BaseController {
     /**
      * 获取岗位选择框列表
      */
-    @PostMapping("/optionselect")
+    @PostMapping("/select")
     public R<List<SysPost>> optionselect() {
         List<SysPost> posts = postService.selectPostAll();
         return R.ok(posts);
