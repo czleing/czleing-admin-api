@@ -17,7 +17,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
         <maven-jar-plugin.version>3.2.2</maven-jar-plugin.version>
-        <base-api.version>1.0.0</base-api.version>
+        <czleing-admin-api.version>1.0.0</czleing-admin-api.version>
         <spring-boot.version>2.7.11</spring-boot.version>
         <spring-boot.mybatis>2.2.2</spring-boot.mybatis>
         <springdoc.version>1.6.15</springdoc.version>
@@ -257,14 +257,14 @@
             <dependency>
                 <groupId>com.admin</groupId>
                 <artifactId>common</artifactId>
-                <version>${base-api.version}</version>
+                <version>${czleing-admin-api.version}</version>
             </dependency>
 
             <!-- 代码生成-->
             <dependency>
                 <groupId>com.admin</groupId>
                 <artifactId>generator</artifactId>
-                <version>${base-api.version}</version>
+                <version>${czleing-admin-api.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
