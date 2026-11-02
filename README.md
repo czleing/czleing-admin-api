@@ -1,13 +1,13 @@
 # czleing-admin-api
 ## czleing-admin 后台管理系统接口服务
-### 基于[若依-单体-后端服务](https://gitee.com/y_project/RuoYi)修改
+#### 基于[若依-单体-后端服务](https://gitee.com/y_project/RuoYi)修改
 
 ## 相关项目
 | 项目 | 说明 | 地址 |
 | --- | --- | --- |
 | czleing-admin | js 版本前端 | [gitee](https://gitee.com/czleing/czleing-admin.git) \| [github](https://github.com/czleing/czleing-admin.git) |
-| czleing-admin-pro(当前项目) | ts 版本前端，工程化能力增强 | [gitee](https://gitee.com/czleing/czleing-admin-pro.git) \| [github](https://github.com/czleing/czleing-admin-pro.git) |
-| czleing-admin-api | spring-boot 单体后端服务 | [gitee](https://gitee.com/czleing/czleing-admin-api.git) \| [github](https://github.com/czleing/czleing-admin-api.git) |
+| czleing-admin-pro | ts 版本前端，工程化能力增强 | [gitee](https://gitee.com/czleing/czleing-admin-pro.git) \| [github](https://github.com/czleing/czleing-admin-pro.git) |
+| czleing-admin-api(当前项目) | spring-boot 单体后端服务 | [gitee](https://gitee.com/czleing/czleing-admin-api.git) \| [github](https://github.com/czleing/czleing-admin-api.git) |
 
 ## 基于若依单体后端服务，做了一些修改，如下：
 - 化繁为简，去掉了 Restfull 规范，统一使用 Post 请求
@@ -25,7 +25,7 @@
 - 其他bug修复及优化
 
 ## 注意事项
-#### 1、数据库设计注意事项
+### 1、数据库设计注意事项
 - 是否类字段类型使用 `tinyint(1)`，对应 java 里使用 `Boolean`
 - 用于 CRUD 的表必须加以下字段： `create_by`, `create_time`, `update_by`, `update_time`，需要逻辑删除则需加 `is_deleted` 字段
 - 需关联字典的字段，统一使用字符类型 `varchar(xx)`
