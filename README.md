@@ -1,8 +1,15 @@
 # czleing-admin-api
+## czleing-admin 后台管理系统接口服务
 ### 基于[若依-单体-后端服务](https://gitee.com/y_project/RuoYi)修改
-### czleing-admin 后台管理系统接口服务
 
-### 基于若依单体后端服务，做了一些修改，规范了一些字段类型、命名和使用方式，如下：
+## 相关项目
+| 项目 | 说明 | 地址 |
+| --- | --- | --- |
+| czleing-admin | js 版本前端 | [gitee](https://gitee.com/czleing/czleing-admin.git) \| [github](https://github.com/czleing/czleing-admin.git) |
+| czleing-admin-pro(当前项目) | ts 版本前端，工程化能力增强 | [gitee](https://gitee.com/czleing/czleing-admin-pro.git) \| [github](https://github.com/czleing/czleing-admin-pro.git) |
+| czleing-admin-api | spring-boot 单体后端服务 | [gitee](https://gitee.com/czleing/czleing-admin-api.git) \| [github](https://github.com/czleing/czleing-admin-api.git) |
+
+## 基于若依单体后端服务，做了一些修改，如下：
 - 化繁为简，去掉了 Restfull 规范，统一使用 Post 请求
 - 去掉多余的 Service 接口层 IXxxService，特定场景需要再加
 - 简化目录结构，删减目录层级，调整分类逻辑，不再按文件类型划分目录，改为按模块划分，相同模块的资源 controller\service\mapper 放在一起
@@ -17,7 +24,7 @@
 - 整合了分页参数和日期范围到统一的参数接收类中，不再独立从URL中和Map中接收，并统一查询参数中日期范围字段的命名方式(xxxBegin、xxxEnd)
 - 其他bug修复及优化
 
-### 注意事项
+## 注意事项
 #### 1、数据库设计注意事项
 - 是否类字段类型使用 `tinyint(1)`，对应 java 里使用 `Boolean`
 - 用于 CRUD 的表必须加以下字段： `create_by`, `create_time`, `update_by`, `update_time`，需要逻辑删除则需加 `is_deleted` 字段
